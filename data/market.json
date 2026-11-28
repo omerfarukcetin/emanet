@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T16:31:48.908Z",
+ "updatedAt": "2026-11-28T16:40:29.382Z",
  "fx": {
   "EUR": 55.5956,
   "USD": 50.7842,
@@ -133,15 +133,15 @@
    "pc": 9.21
   },
   "kripto:ETH": {
-   "p": 1645.86,
+   "p": 1647.73,
    "cur": "USD",
-   "t": "2026-11-28T16:30:29.000Z",
+   "t": "2026-11-28T16:40:16.000Z",
    "pc": 1661.04
   },
   "kripto:XRP": {
-   "p": 0.9385,
+   "p": 0.938,
    "cur": "USD",
-   "t": "2026-11-28T16:30:28.000Z",
+   "t": "2026-11-28T16:40:15.000Z",
    "pc": 0.948
   },
   "abd:SCHG": {
@@ -163,13 +163,10 @@
    "pc": 49.68
   }
  },
- "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "KPA: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KLU: fon fiyatı alınamadı (fetch failed)",
-  "ZPO: fon fiyatı alınamadı (fetch failed)",
-  "KPA: fon fiyatı alınamadı (fetch failed)"
+  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
 }
