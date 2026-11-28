@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-11-28T18:28:47.707Z",
+ "updatedAt": "2026-11-28T18:30:39.958Z",
  "fx": {
-  "EUR": 55.6472,
-  "USD": 50.787,
-  "GBP": 66.639986,
-  "CHF": 60.770354,
+  "EUR": 55.5956,
+  "USD": 50.7842,
+  "GBP": 66.5704,
+  "CHF": 60.7319,
   "JPY": 0.318334,
   "RUB": 0.6187,
   "SAR": 13.5372,
   "AED": 13.8343,
-  "CAD": 35.65251,
-  "AUD": 33.867031,
-  "CNY": 7.632093,
-  "DKK": 7.445792,
-  "SEK": 4.964953,
-  "NOK": 5.207962,
+  "CAD": 35.648,
+  "AUD": 33.7613,
+  "CNY": 7.6314,
+  "DKK": 7.4311,
+  "SEK": 4.9485,
+  "NOK": 5.181,
   "KWD": 162.6799,
   "QAR": 14.475,
   "AZN": 29.8731,
   "GEL": 19.6078,
   "BGN": 28.9337,
-  "RON": 10.413574,
+  "RON": 10.4015,
   "KZT": 0.1109
  },
  "gold": {
@@ -133,15 +133,15 @@
    "pc": 9.21
   },
   "kripto:ETH": {
-   "p": 1644.66,
+   "p": 1644.78,
    "cur": "USD",
-   "t": "2026-11-28T18:28:33.000Z",
+   "t": "2026-11-28T18:30:12.000Z",
    "pc": 1661.04
   },
   "kripto:XRP": {
-   "p": 0.9365,
+   "p": 0.9367,
    "cur": "USD",
-   "t": "2026-11-28T18:28:31.000Z",
+   "t": "2026-11-28T18:30:11.000Z",
    "pc": 0.948
   },
   "abd:SCHG": {
@@ -163,9 +163,8 @@
    "pc": 49.68
   }
  },
- "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "KPA: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)"
