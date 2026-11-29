@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T06:20:27.888Z",
+ "updatedAt": "2026-11-29T06:31:13.628Z",
  "fx": {
   "EUR": 55.5956,
   "USD": 50.7842,
@@ -133,15 +133,15 @@
    "pc": 9.21
   },
   "kripto:ETH": {
-   "p": 1648.97,
+   "p": 1651.17,
    "cur": "USD",
-   "t": "2026-11-29T06:20:12.000Z",
+   "t": "2026-11-29T06:30:13.000Z",
    "pc": 1646
   },
   "kripto:XRP": {
-   "p": 0.9335,
+   "p": 0.9346,
    "cur": "USD",
-   "t": "2026-11-29T06:20:13.000Z",
+   "t": "2026-11-29T06:30:11.000Z",
    "pc": 0.939
   },
   "abd:SCHG": {
@@ -167,6 +167,8 @@
  "errors": [
   "KPA: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "KLU: fon fiyatı alınamadı (fetch failed)",
+  "ZPO: fon fiyatı alınamadı (fetch failed)"
  ]
 }
