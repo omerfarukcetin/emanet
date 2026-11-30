@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.32";
+const APP_VERSION="3.33";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -69,7 +69,7 @@ function hTabFind(iso){const L=hTab();if(!L)return null;let i=-1;for(let k=0;k<L
   const b=L[i],nx=L[i+1],d=Math.round((Date.parse(iso)-Date.parse(b.s))/864e5)+1,nm=b.m===12?[b.y+1,1]:[b.y,b.m+1];
   if(nx&&nx.y===nm[0]&&nx.m===nm[1])return iso<nx.s?{y:b.y,m:b.m,d}:null;
   return d<=29?{y:b.y,m:b.m,d}:null}
-async function loadHicri(){for(const u of marketUrls().map(x=>x.replace("market.json","hicri.json"))){try{const d=await getJSON(u);if(d&&d.starts){const ch=!HTAB||JSON.stringify(HTAB.starts)!==JSON.stringify(d.starts);HTAB=d;try{localStorage.setItem("emanet-hicri",JSON.stringify(d))}catch(e){}if(ch&&ready)render();return}}catch(e){}}}
+async function loadHicri(){for(const u of marketUrls().map(x=>x.replace("market.json","hicri.json"))){try{const d=await getJSON(u);if(d&&d.starts){const ch=!HTAB||JSON.stringify(HTAB.starts)!==JSON.stringify(d.starts);HTAB=d;try{localStorage.setItem("emanet-hicri",JSON.stringify(d))}catch(e){}if(ch&&ready)renderSoon();return}}catch(e){}}}
 function toH(iso){const t=hTabFind(iso);if(t)return t;const p=HF.formatToParts(new Date(iso+"T00:00:00Z"));const g=t=>+((p.find(x=>x.type===t)||{}).value||"").replace(/\D/g,"");return{y:g("year"),m:g("month"),d:g("day")}}
 function fromH(y,m,d){
   {const L=hTab(),b=L&&L.find(x=>x.y===y&&x.m===m);if(b){const iso=new Date(Date.parse(b.s)+(d-1)*864e5).toISOString().slice(0,10),h=hTabFind(iso);if(h&&h.y===y&&h.m===m&&h.d===d)return iso;if(d>29)return fromH(y,m,29)}}
@@ -763,12 +763,12 @@ async function loadMarket(announce){
 }
 let bench=null,tech=null;
 async function loadTech(){for(const u of marketUrls().map(x=>x.replace("market.json","tech.json"))){try{const d=await getJSON(u);if(d&&d.s){tech=d;return}}catch(e){}}}
-async function loadClose(){for(const u of marketUrls().map(x=>x.replace("market.json","close.json"))){try{const d=await getJSON(u);if(d&&d.d){if(d.prev&&d.prev.p&&+d.prev.p["gold:gram"]>0)for(const[k,f]of Object.entries(AYAR))if(!(+d.prev.p["gold:"+k]>0))d.prev.p["gold:"+k]=d.prev.p["gold:gram"]*f;const ch=JSON.stringify(d.prev)!==JSON.stringify(closeD&&closeD.prev)||!closeD||closeD.d!==d.d;closeD=d;if(ch&&ready)render();return}}catch(e){}}}
+async function loadClose(){for(const u of marketUrls().map(x=>x.replace("market.json","close.json"))){try{const d=await getJSON(u);if(d&&d.d){if(d.prev&&d.prev.p&&+d.prev.p["gold:gram"]>0)for(const[k,f]of Object.entries(AYAR))if(!(+d.prev.p["gold:"+k]>0))d.prev.p["gold:"+k]=d.prev.p["gold:gram"]*f;const ch=JSON.stringify(d.prev)!==JSON.stringify(closeD&&closeD.prev)||!closeD||closeD.d!==d.d;closeD=d;if(ch&&ready)renderSoon();return}}catch(e){}}}
 let benchBusy=false;
-async function loadBench(){if(benchBusy)return;benchBusy=true;try{for(const u of marketUrls().map(x=>x.replace("market.json","bench.json"))){try{const d=await getJSON(u);if(d&&d.xu100){d._at=Date.now();bench=d;if(ready&&(view.tab==="portfoy"||view.tab==="takip"))render();return}}catch(e){}}}finally{benchBusy=false}}
+async function loadBench(){if(benchBusy)return;benchBusy=true;try{for(const u of marketUrls().map(x=>x.replace("market.json","bench.json"))){try{const d=await getJSON(u);if(d&&d.xu100){d._at=Date.now();bench=d;if(ready&&(view.tab==="portfoy"||view.tab==="takip"))renderSoon();return}}catch(e){}}}finally{benchBusy=false}}
 /* piyasa haberleri (data/news.json, yarım saatte bir): {t:{altin:[{t,s,u,d}]...}, th:{altin:[[tema,adet]]...}} */
 let news=null,newsBusy=false;
-async function loadNews(){if(newsBusy)return;newsBusy=true;try{for(const u of marketUrls().map(x=>x.replace("market.json","news.json"))){try{const d=await getJSON(u);if(d&&d.t){d._at=Date.now();const ch=!news||news.updatedAt!==d.updatedAt;news=d;if(ch&&ready&&(view.tab==="takip"||view.tab==="ozet"))render();return}}catch(e){}}}finally{newsBusy=false}}
+async function loadNews(){if(newsBusy)return;newsBusy=true;try{for(const u of marketUrls().map(x=>x.replace("market.json","news.json"))){try{const d=await getJSON(u);if(d&&d.t){d._at=Date.now();const ch=!news||news.updatedAt!==d.updatedAt;news=d;if(ch&&ready&&(view.tab==="takip"||view.tab==="ozet"))renderSoon();return}}catch(e){}}}finally{newsBusy=false}}
 const newsStale=()=>!news||Date.now()-(news._at||0)>10*6e4;
 const NEWS_T=[{k:"altin",n:"Altın",m:"xau"},{k:"gumus",n:"Gümüş",m:"xag"},{k:"btc",n:"Bitcoin",m:"btc"},{k:"bist",n:"BIST 100",m:"xu100"},{k:"dolar",n:"Dolar",m:"usd"},{k:"petrol",n:"Petrol",m:"brent"}];
 /* günlük değişim bu eşiği aşarsa "sert hareket" sayılır (%) */
@@ -876,8 +876,9 @@ async function onLogin(user){
   if(owner&&owner!==user.id){state=null;try{localStorage.removeItem(LS)}catch(e){}}
   try{localStorage.setItem(OWN,user.id);localStorage.removeItem(GUEST)}catch(e){}
   hideAuth();mode="cloud";setSync("cloud","Eşitleniyor…");
-  if(!state)skeleton();
-  await pull(true);
+  /* önbellekte veri varsa beklemeden göster; buluttan gelene kadar dokunuşlar kapalı (çakışma olmasın) */
+  if(!state)skeleton();else{try{applyPrefs();document.body.classList.add("booting");render()}catch(e){}}
+  try{await pull(true)}finally{document.body.classList.remove("booting")}
   ready=true;applyPrefs();if(state&&state.updatedAt)snapshotSave();render();handleGo();loadShares();setTimeout(()=>{fillFx();syncWatch()},0);
 }
 /* ---------- uygulama kilidi (yalnızca bu cihaz) ----------
@@ -1168,8 +1169,10 @@ function li(o){
   return `<div class="row li${o.rowCls?" "+o.rowCls:""}"${o.style?` style="${o.style}"`:""} title="${String(o.title||"").replace(/<[^>]+>/g,"").replace(/"/g,"&quot;")}" ${o.act?`role="button" tabindex="0" data-act="${o.act}" data-id="${o.id||""}"${o.pf?` data-pf="${o.pf}"`:""}`:""}>${o.mark||""}<div class="main"><div class="t">${o.title}</div>${o.sub?`<div class="s">${o.sub}</div>`:""}${o.extra||""}</div><div class="end">${o.amount!=null?`<div class="num am ${o.cls||""}">${o.amount}</div>`:""}${o.trail||""}</div></div>`;
 }
 const subTabs=()=>`<div class="seg full subtabs" role="group" aria-label="Bölüm">${(view.tab==="portfoy"||view.tab==="takip"?[["portfoy","Portföy"],["takip","Takip listesi"]]:[["akis","Bütçe"],["borc","Borç ve alacak"]]).map(([k,l])=>`<button data-tab="${k}" aria-pressed="${view.tab===k}">${l}</button>`).join("")}</div>`;
+/* arka planda gelen veriler (endeks, haber, takvim) ekranı art arda yeniden çizmesin: aynı karede tek çizim */
+let rsq=0;function renderSoon(){if(!rsq)rsq=requestAnimationFrame(()=>{rsq=0;if(ready)render()})}
 function render(){
-  injectShared();
+  injectShared();queueMicrotask(trApply);
   /* telefonda 5 öğe: Özet, Portföy, +, Bütçe, Zekât. Borç, Bütçe ekranının içindeki sekmedir (geniş ekranda kenar çubuğunda da durur). */
   const cur=k=>view.tab===k||(k==="akis"&&(view.tab==="rapor"||(view.tab==="borc"&&!wide())))||(k==="portfoy"&&view.tab==="takip");
   const tabBtn=([k,l])=>`<button data-tab="${k}" ${k==="borc"?'class="only-wide"':""} ${cur(k)?'aria-current="page"':""}>${I[k]}<span>${l}</span></button>`;
@@ -1299,8 +1302,13 @@ function rOzet(){
   P.due=`${onMain&&upcoming.length?`<section class="card side"><div class="sec" style="margin-bottom:6px"><h2>Yaklaşan vadeler</h2><button class="btn ghost sm" data-tab="borc">Tümü${ic(I.right,14)}</button></div><div class="list">${upcoming.map(debtRow).join("")}</div></section>`:""}`;
   P.fam=mp&&others>0?familyCard(mp):"";
   P.piyasa=piyasaStrip();
-  const ord=ozOrder(),hide=new Set(S().ozHide||[]);
-  return top+ord.filter(k=>!hide.has(k)).map(k=>P[k]+(k==="assets"?P.note:"")).join("")+`<div class="oz-edit"><button class="btn ghost sm" data-act="ozcards">${ic(I.sliders,14)}Özet kartlarını düzenle</button></div>`;
+  const ord=ozOrder(),hide=new Set(S().ozHide||[]),vis=ord.filter(k=>!hide.has(k));
+  // kısa görünüm (varsayılan): yalnızca "Bugün dikkat" ve "Varlıklar"; diğer kartlar tek dokunuşla açılır
+  const short=S().ozShort!==false,rest=vis.filter(k=>!OZ_SHORT.includes(k)&&P[k]),open=!short||view.ozMore;
+  const name=k=>(OZ_CARDS.find(c=>c[0]===k)||[])[1];
+  return top+vis.filter(k=>open||OZ_SHORT.includes(k)).map(k=>P[k]+(k==="assets"?P.note:"")).join("")+
+    (short&&rest.length?`<button class="card oz-more" data-act="ozmore" aria-expanded="${open}"><span><b>${open?"Kısa görünüme dön":"Diğer kartlar ("+rest.length+")"}</b><small>${open?"Yalnızca Bugün dikkat ve Varlıklar kalsın":rest.map(name).join(" · ")}</small></span>${ic(open?I.up:I.down,16)}</button>`:"")+
+    `<div class="oz-edit"><button class="btn ghost sm" data-act="ozcards">${ic(I.sliders,14)}Özet kartlarını düzenle</button></div>`;
 }
 
 /* Portföylerin sırası: üstteki düğmeler, kaydırma ve Aile özeti bu sırayı izler */
@@ -1330,6 +1338,7 @@ function kindOrderSheet(present){
     sh.querySelector("[data-done]").onclick=closeSheet});
 }
 /* Özet kartlarının sırası ve görünürlüğü (Ayarlar > Görünüm ya da Özet'in altındaki bağlantı) */
+const OZ_SHORT=["attn","assets"];
 const OZ_CARDS=[["attn","Bugün dikkat"],["piyasa","Piyasa şeridi"],["assets","Varlıklar"],["fam","Aile özeti"],["flow","Nakit akışı"],["goals","Birikim hedefleri"],["due","Yaklaşan vadeler"]];
 /* kayan şerit: parmak üstündeyken dursun */
 ["pointerdown","pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,e=>{const st=e.target.closest&&e.target.closest(".pstrip.move");if(st)st.classList.toggle("hold",ev==="pointerdown")},{passive:true}));
@@ -1348,7 +1357,9 @@ function piyasaStrip(){if(!bench||Date.now()-(bench._at||0)>5*6e4)setTimeout(loa
   return `<section class="card pstrip${mv?" move":""}" data-tab="takip" role="link" tabindex="0" aria-label="Piyasa · takip listesini aç"><div class="ps-row">${mv?`<div class="ps-track" style="--dur:${Math.max(16,items.length*5)}s"><span class="ps-half">${html}</span><span class="ps-half" aria-hidden="true">${html}</span></div>`:html}</div><span class="ps-go" aria-hidden="true">${ic(I.right,16)}</span></section>`}
 function ozCardsSheet(){
   const o=ozOrder(),hide=new Set(S().ozHide||[]);
-  openSheet(`<h3>Özet kartları</h3><div class="sub" style="margin-bottom:10px">Okları kullanarak sırayı değiştirin; anahtarla kartı gizleyin ya da gösterin.</div>
+  openSheet(`<h3>Özet kartları</h3>
+    <div class="ozc" style="margin-bottom:12px"><div class="ozc-r"><b>Kısa görünüm<br><small class="sub" style="font-weight:400">Özet'te yalnızca Bugün dikkat ve Varlıklar görünür; diğerleri "Diğer kartlar" ile açılır.</small></b><label class="toggle"><input type="checkbox" data-short="1" ${S().ozShort!==false?"checked":""} aria-label="Kısa görünüm"><span></span></label></div></div>
+    <div class="sub" style="margin-bottom:10px">Okları kullanarak sırayı değiştirin; anahtarla kartı gizleyin ya da gösterin.</div>
     <div class="ozc">${o.map((k,i)=>`<div class="ozc-r ${hide.has(k)?"off":""}"><b>${(OZ_CARDS.find(c=>c[0]===k)||[])[1]}</b>
       <button type="button" class="icon-btn sm" data-mv="${k}" data-d="-1" aria-label="Yukarı taşı" ${i===0?"disabled":""}>${ic(I.up,16)}</button>
       <button type="button" class="icon-btn sm" data-mv="${k}" data-d="1" aria-label="Aşağı taşı" ${i===o.length-1?"disabled":""}>${ic(I.down,16)}</button>
@@ -1356,6 +1367,7 @@ function ozCardsSheet(){
     <div class="actions"><button type="button" class="btn ghost" data-reset="1">Varsayılana dön</button><button type="button" class="btn primary" data-done="1">Tamam</button></div>`,sh=>{
     sh.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const o=ozOrder(),i=o.indexOf(b.dataset.mv),j=i+ +b.dataset.d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];S().ozOrder=o;commit();ozCardsSheet()});
     sh.querySelectorAll("[data-sh]").forEach(c=>c.onchange=()=>{const h=new Set(S().ozHide||[]);c.checked?h.delete(c.dataset.sh):h.add(c.dataset.sh);S().ozHide=[...h];commit();c.closest(".ozc-r").classList.toggle("off",!c.checked)});
+    sh.querySelector("[data-short]").onchange=e=>{S().ozShort=e.target.checked;view.ozMore=false;commit(e.target.checked?"Kısa görünüm açık":"Tüm kartlar gösteriliyor")};
     sh.querySelector("[data-reset]").onclick=()=>{delete S().ozOrder;delete S().ozHide;commit("Özet varsayılan düzene döndü");ozCardsSheet()};
     sh.querySelector("[data-done]").onclick=closeSheet});
 }
@@ -1805,9 +1817,9 @@ function rPortfoy(){
   ${hs.length?histCard((cur?[cur]:vis).map(p=>p.id),"Değer geçmişi"):""}
   ${closed.length?foldCard("kapanan",closedCard(closed,multi),`<span class="sub">${closed.length} varlık</span>`):""}
   ${hs.length?foldCard("bench",benchCard((cur?[cur]:vis).map(p=>p.id)),(b=>b?`<span class="num ${b.items[0].v>=0?"pos-t":"neg-t"}">${fmtPct(b.items[0].v)}</span>`:"")(benchCalc((cur?[cur]:vis).map(p=>p.id),view.hRange||90))):""}
-  ${(()=>{const all=[];hsAll.forEach(h=>{const ph=h._pf.holdings.find(x=>x.id===h.id)||h;(ph.trades||[]).forEach(t=>all.push({h:ph,t,pf:h._pf.id}))});
-    if(!all.length)return"";all.sort((a,b)=>(b.t.date||"").localeCompare(a.t.date||""));const N=view.trN||15;
-    return foldCard("islemler",`<section class="card"><div class="sec" style="margin-bottom:6px"><h2>İşlemler</h2><span class="sub">${all.length} kayıt</span></div><div class="list">${all.slice(0,N).map(x=>tradeRow(x.h,x.t,true,x.pf)).join("")}</div>${all.length>N?`<div style="text-align:center;margin-top:8px"><button class="btn sm" data-act="more-tr">Daha fazla göster</button></div>`:""}</section>`,`<span class="sub">${all.length} kayıt</span>`)})()}
+  ${(()=>{const all=[];(cur?[cur]:vis).forEach(p=>p.holdings.forEach(ph=>(ph.trades||[]).forEach(t=>all.push({h:ph,t,pf:p.id,pn:p.name}))));
+    if(!all.length)return"";all.sort((a,b)=>(b.t.date||"").localeCompare(a.t.date||""));
+    return foldCard("islemler",trCard(all,multi&&!cur),`<span class="sub">${all.length} kayıt</span>`)})()}
   ${hsAll.length||closed.length?`<button class="card yr-link" data-act="yearrep" data-id="${cur?cur.id:""}"><span>${mkIcon(I.doc||I.repeat,"--c5")}</span><span class="t"><b>${todayISO().slice(0,4)} yıl sonu raporu</b><small>Satışlar, gerçekleşen kâr/zarar, temettüler, komisyonlar ve beyanname</small></span>${ic(I.right,16)}</button>`:""}
   ${multi&&AUTO()?`<p class="sub" style="margin:0">Fiyatlar ${marketWhen()} (otomatik)</p>`:""}`;
 }
@@ -2508,10 +2520,16 @@ function rZekat(){
     <div style="display:flex;gap:8px;flex-wrap:wrap">${z.reached?`<button class="btn sm primary" data-act="hawl-today">Bugünü zekât günü yap</button>`:""}<button class="btn sm" data-act="zset">Tarih gir</button></div>`}
   </section>
   </div>
-  <section class="card side"><div class="sec" style="margin-bottom:6px"><h2>Ödenen zekâtlar</h2></div>
+  <section class="card side"><div class="sec" style="margin-bottom:6px"><h2>Ödenen zekâtlar</h2><button class="btn ghost sm noprint" data-act="zakat-pay">${ic(I.plus,14)}Ödeme ekle</button></div>
+    ${z.reached&&z.due>0?(()=>{const pc=Math.min(100,z.paid/z.due*100),per=z.hawl?state.zakatPaid.filter(p=>p.pf===z.owner&&p.date>=z.hawl.start&&p.date<z.hawl.next):[],by={};
+      per.forEach(p=>{const k=(p.note||"").trim()||"Not yok";by[k]=(by[k]||0)+toBase(p.amount,p.cur)});const L=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+      return `<div class="zpay"><div class="zpay-h"><span>Bu dönem verilen <b class="num">${money(z.paid)}</b> / ${money(z.due)}</span><span class="${z.left>0?"":"pos-t"}">${z.left>0?"kalan "+money(z.left):"tamamlandı"}</span></div>
+        <div class="bar"><i style="width:${pc}%;background:var(${z.left>0?"--accent":"--pos"})"></i></div>
+        ${L.length?`<div class="zpay-to">${L.map(([k,v])=>`<span>${esc(k)} <b class="num">${money(v)}</b></span>`).join("")}</div>`:""}</div>`})():""}
     ${state.zakatPaid.some(p=>p.pf===z.owner)?`<div class="list">${state.zakatPaid.filter(p=>p.pf===z.owner).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>li({act:"edit-zp",id:p.id,mark:mkIcon(I.zekat,"--accent"),title:esc(p.note||"Zekât ödemesi"),sub:fmtH(p.date)+" · "+fmtDate(p.date),amount:fmt(p.amount,p.cur)})).join("")}</div>`:`<div class="empty"><b>Henüz ödeme kaydı yok</b>Verdiğiniz zekâtı kaydederek kalan tutarı izleyin.</div>`}
   </section>`}
-  <p class="sub" style="margin:0">Gram fiyatı, Reşat altının alış fiyatı 7,2'ye bölünerek bulunur. Hesap bilgilendirme amaçlıdır; fıkhi ayrıntılar için bir hocaya danışın.</p>`;
+  <div class="noprint" style="display:flex;justify-content:center"><button class="btn ghost sm" data-act="print">${ic(I.doc||I.down,14)}Zekât dökümünü yazdır / PDF</button></div>
+  <p class="sub" style="margin:0">Gram fiyatı, Reşat altının alış fiyatı 7,2'ye bölünerek bulunur. Hesap bilgilendirme amaçlıdır; fıkhi ayrıntılar için bir hocaya danışın.<span class="printonly"> · ${esc(pfName(z.owner))} · ${fmtDate(todayISO())} (${fmtH(todayISO())}) · Emanet</span></p>`;
 }
 
 /* vurgu renkleri: [anahtar, ad, açık tema rengi, koyu tema rengi]; tonlar: [anahtar, ad, açık (zemin, kart, dolgu, çizgi), koyu (…)] — theme.css ile aynı değerler */
@@ -2941,6 +2959,8 @@ function holdingDetail(pfId,h){
       ${h.cur==="USD"?"":`<div><span>Dolar bazında kâr/zarar</span><span class="${(val*rate(S().base)/rate("USD"))>=costIn(h,"USD")?"pos-t":"neg-t"}">${fmt(val*rate(S().base)/rate("USD")-costIn(h,"USD"),"USD")}</span></div>`}`:fxWaiting(h)?`<div><span>Alış günü kuru</span><span style="font-family:var(--f-body)" class="sub">bekleniyor</span></div>`:""}`.trim();
   openSheet(`<h3>${mkIcon(KIND_ICON[h.kind]||I.dots,KIND_COLOR[h.kind]||"--c7")}<span class="h3-t">${esc(h.name)}<small>${[h.symbol,KINDS[h.kind],h.broker].filter(Boolean).map(esc).join(" · ")}</small></span></h3>
     <div class="dsum"><div><span class="label">Değer</span><div class="dv num">${fmt(val)}</div></div><span class="chg ${pl>=0?"up":"down"}"><b class="num">${pl>=0?"▲":"▼"} ${fmt(Math.abs(pl))}</b><span class="num">%${fmtN(Math.abs(plp),1)}</span></span></div>
+    ${(()=>{const tb=view.hTab||"ozet";return `<div class="seg full htabs noprint" role="tablist">${[["ozet","Özet"],["islem","İşlemler"+(tr.length?" ("+tr.length+")":"")],["analiz","Analiz"]].map(([k,l])=>`<button type="button" role="tab" data-htab="${k}" aria-pressed="${tb===k}" aria-selected="${tb===k}">${l}</button>`).join("")}</div>`})()}
+    <div class="hpanel" data-hp="ozet" ${(view.hTab||"ozet")!=="ozet"?"hidden":""}>
     <div class="tiles">
       <div><span class="label">Miktar</span><b class="num">${fmtN(h.qty,4)}</b></div>
       <div><span class="label">Toplam maliyet</span><b class="num">${fmt(cs)}</b></div>
@@ -2949,12 +2969,20 @@ function holdingDetail(pfId,h){
       ${dvb?`<div class="w2"><span class="label">Alınan temettü / kâr payı · toplam K/Z'ye dahil</span><b class="num pos-t">+${fmt(+h.divs,h.cur)}</b></div>`:""}
     </div>
     ${rest?`<div class="kv">${rest}</div>`:""}
-    ${sellTaxBlock(h,pf)}
-    ${realizedBlock(h)}
+    </div>
+    <div class="hpanel" data-hp="analiz" ${view.hTab!=="analiz"?"hidden":""}>
     ${karne(h,pf)}
+    ${realizedBlock(h)}
+    ${sellTaxBlock(h,pf)}
+    </div>
+    <div class="hpanel" data-hp="islem" ${view.hTab!=="islem"?"hidden":""}>
     <div class="sec sh-sec2"><div class="label sh-sec" style="margin:0">İşlem geçmişi</div>${h.kind!=="bes"&&!CASH_KINDS.includes(h.kind)?`<button class="btn ghost sm" id="hDiv">${ic(I.plus,14)}Temettü ekle</button>`:""}</div>
     ${tr.length?`<div class="list">${tr.map(t=>tradeRow(h,t,false,pfId)).join("")}</div><div class="sub" style="margin-top:6px">Düzenlemek veya silmek için bir işleme dokunun.</div>`:`<div class="sub" style="padding:4px 0 8px">Bu varlık için işlem kaydı yok. Yeni alım ve satışlar burada listelenir.</div>`}
+    </div>
     ${pf&&pf._shared&&!canEdit(pf)?`<div class="note">${esc(pf._shared.from)} bu portföyü sizinle paylaştı; yalnızca görüntüleyebilirsiniz.</div>`:`<div class="actions eq"><button class="btn primary" id="hBuy">${ic(I.buy)}Alım ekle</button>${+h.qty>0?`<button class="btn" id="hSell">${ic(I.sell)}Satış yap</button>`:""}<button class="btn" id="hEdit">${ic(I.edit)}Düzenle</button></div>`}`,sh=>{
+      // sekmeler: sayfayı yeniden açmadan panel değiştirir; seçim uygulama açıkken hatırlanır
+      sh.querySelectorAll("[data-htab]").forEach(b=>b.onclick=()=>{view.hTab=b.dataset.htab;sh.querySelectorAll("[data-htab]").forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.setAttribute("aria-selected",on)});
+        sh.querySelectorAll(".hpanel").forEach(p=>p.hidden=p.dataset.hp!==view.hTab);const sc=sh.querySelector(".sheet-body")||sh;sc.scrollTop=0});
       if(pf&&pf._shared&&!canEdit(pf)){sh.querySelectorAll('#hDiv').forEach(x=>x.remove());sh.querySelectorAll('[data-act="edit-tr"]').forEach(x=>{x.removeAttribute('data-act');x.removeAttribute('role');x.removeAttribute('tabindex')});return}
       sh.querySelector("#hEdit").onclick=()=>{closeSheet();holdingSheet(pfId,h)};
       sh.querySelector("#hBuy").onclick=()=>{closeSheet();tradeSheet(pfId,h,"buy")};
@@ -3071,6 +3099,31 @@ function tradeSheet(pfId,h,type,tr){
       if(!h.trades.length){state.portfolios.forEach(p=>p.holdings=p.holdings.filter(x=>x!==h));commit("Son işlem silindi, varlık kaldırıldı");return}
       const err=rebuild(h);if(err){Object.keys(h).forEach(k=>delete h[k]);Object.assign(h,JSON.parse(snap));toast(err);return}commit("İşlem silindi")}:null});
 }
+/* ---------- tüm işlemler: arama ve filtre (tür, yıl, kurum) ----------
+   Satırlar bir kez çizilir; filtre ekranı yeniden çizmeden satırları gizler/gösterir (yazarken klavye kapanmasın diye). */
+function trCard(all,multi){const years=[...new Set(all.map(x=>(x.t.date||"").slice(0,4)).filter(Boolean))].sort().reverse(),brokers=[...new Set(all.map(x=>x.h.broker).filter(Boolean))];
+  const f=view.trF||(view.trF={q:"",t:"all",y:"",b:""});
+  const amtTL=x=>{const t=x.t,h=x.h,fx=h.cur==="TRY"?1:((t.fx&&+t.fx[h.cur])||rate(h.cur));return t.type==="div"?(+t.amount||0)*fx:(+t.qty||0)*(+t.price||0)*fx};
+  const chip=(k,v,l)=>`<button type="button" class="chip" data-trf="${k}" data-v="${esc(v)}" aria-pressed="${f[k]===v}">${l}</button>`;
+  return `<section class="card trc"><div class="sec" style="margin-bottom:8px"><h2>İşlemler</h2><span class="sub" id="trCount">${all.length} kayıt</span></div>
+    <div class="trf"><input type="search" id="trQ" placeholder="Ara: varlık, kod, not…" value="${esc(f.q)}" autocomplete="off" aria-label="İşlemlerde ara">
+      <div class="chips">${chip("t","all","Tümü")}${chip("t","buy","Alım")}${chip("t","sell","Satış")}${chip("t","div","Temettü")}</div>
+      <div class="chips">${chip("y","","Tüm yıllar")}${years.map(y=>chip("y",y,y)).join("")}</div>
+      ${brokers.length>1?`<div class="chips">${chip("b","","Tüm kurumlar")}${brokers.map(b=>chip("b",b,esc(b))).join("")}</div>`:""}</div>
+    <div class="trsum sub" id="trSum"></div>
+    <div class="list" id="trList">${all.map(x=>tradeRow(x.h,x.t,true,x.pf).replace('<button class="row"',`<button class="row" data-k="${esc(fold([x.h.name,x.h.symbol,x.h.broker,x.t.note,multi?x.pn:""].filter(Boolean).join(" ")))}" data-ty="${x.t.type}" data-y="${(x.t.date||"").slice(0,4)}" data-b="${esc(x.h.broker||"")}" data-amt="${amtTL(x)}"`)).join("")}</div>
+    <div style="text-align:center;margin-top:8px"><button class="btn sm" id="trMore" hidden>Daha fazla göster</button></div></section>`}
+function trApply(){const L=document.getElementById("trList");if(!L)return;const f=view.trF||{q:"",t:"all",y:"",b:""},q=fold(f.q||"").trim(),N=view.trN||15;
+  let n=0,shown=0,b=0,s=0,d=0;
+  L.querySelectorAll(".row").forEach(r=>{const ok=(f.t==="all"||r.dataset.ty===f.t)&&(!f.y||r.dataset.y===f.y)&&(!f.b||r.dataset.b===f.b)&&(!q||r.dataset.k.includes(q));
+    if(ok){n++;const a=+r.dataset.amt||0;if(r.dataset.ty==="buy")b+=a;else if(r.dataset.ty==="sell")s+=a;else d+=a}r.hidden=!ok||n>N;if(ok&&n<=N)shown++});
+  const c=document.getElementById("trCount");if(c)c.textContent=n+" kayıt";
+  const m=document.getElementById("trMore");if(m)m.hidden=n<=N;
+  const sm=document.getElementById("trSum");if(sm)sm.innerHTML=S().hide?"":[b?"Alım "+fmt(b,"TRY",{dec:0}):"",s?"Satış "+fmt(s,"TRY",{dec:0}):"",d?"Temettü "+fmt(d,"TRY",{dec:0}):""].filter(Boolean).join(" · ")+(f.q||f.t!=="all"||f.y||f.b?" (filtreye göre)":"")}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="trQ"){(view.trF=view.trF||{q:"",t:"all",y:"",b:""}).q=e.target.value;view.trN=15;trApply()}});
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-trf]");if(c){const f=view.trF=view.trF||{q:"",t:"all",y:"",b:""};f[c.dataset.trf]=c.dataset.v;view.trN=15;
+    c.parentElement.querySelectorAll("[data-trf]").forEach(x=>x.setAttribute("aria-pressed",x===c));trApply();return}
+  if(e.target&&e.target.id==="trMore"){view.trN=(view.trN||15)+30;trApply()}});
 function tradeRow(h,t,showName,pfId){
   if(t.type==="div")return `<button class="row" type="button" data-act="edit-tr" data-pf="${pfId}" data-h="${h.id}" data-id="${t.id}">${mkIcon(I.coin,"--c5")}<div class="main"><div class="t">${showName?esc(h.name):"Temettü / kâr payı"}</div><div class="s">${showName?"Temettü · ":""}${t.date?fmtDate(t.date):"tarih yok"}${+t.tax?" · stopaj "+(S().hide?"••":fmtN(t.tax,2)):""}${t.txId?" · gelire yazıldı":""}${t.note?" · "+esc(t.note):""}</div></div><div class="end"><div class="num pos-t">+${S().hide?"••••":fmt(+t.amount||0,h.cur)}</div></div></button>`;
   const tot=(+t.qty||0)*(+t.price||0),buy=t.type==="buy";
@@ -3608,6 +3661,8 @@ function zakatSheet(p){
     [{id:"amount",label:"Tutar",type:"number",value:p?p.amount:(z.left?Math.round(z.left):""),ph:"0"},{id:"cur",label:"Para birimi",type:"select",value:p?p.cur:S().base,options:CUR_OPTS}],
     {id:"date",label:"Tarih",type:"date",value:p?p.date:todayISO()},
     {id:"note",label:"Kime / not",value:p?p.note:"",ph:"Örn. Akraba, dernek"}],
+    extra:(()=>{const L=[...new Set(state.zakatPaid.map(x=>(x.note||"").trim()).filter(Boolean))].slice(-8).reverse();return L.length?`<div class="chips zto" style="margin-top:-4px">${L.map(n=>`<button type="button" class="chip" data-zto="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""})(),
+    onOpen:(form,sh)=>sh.querySelectorAll("[data-zto]").forEach(b=>b.onclick=()=>{form.elements.note.value=b.dataset.zto}),
     onSave:v=>{const a=parseNum(v.amount);if(!(a>0))return"Tutar sıfırdan büyük olmalı.";const x={amount:a,cur:v.cur,date:v.date||todayISO(),note:v.note.trim()};if(p)Object.assign(p,x);else state.zakatPaid.push({id:uid(),pf:zOwner(),...x});commit("Zekât ödemesi kaydedildi")},
     onDelete:p?()=>{state.zakatPaid=state.zakatPaid.filter(x=>x!==p);commit("Ödeme silindi")}:null});
 }
@@ -3685,6 +3740,7 @@ document.addEventListener("click",e=>{
   if(a==="dpf"){view.debtPf=t.dataset.k;render();return}
   if(a==="open-debt")return debtDetail(state.debts.find(x=>x.id===id));
   if(a==="edit-zp")return zakatSheet(state.zakatPaid.find(x=>x.id===id));
+  if(a==="zakat-pay")return zakatSheet();
   if(a==="cats"){catsSheet(view.txType==="in"||view.txType==="save"?view.txType:"out");return}
   if(a==="save-target"){saveTargetSheet();return}
   if(a==="save-add"){txSheet(null,{type:"save"});return}
@@ -3724,6 +3780,7 @@ document.addEventListener("click",e=>{
   if(a==="plcol"){S().plCol=plCol()==="pct"?"amt":"pct";commit();return}
   if(a==="hunit"){view.hUnit=t.dataset.k;render();return}
   if(a==="ozcards"){ozCardsSheet();return}
+  if(a==="ozmore"){view.ozMore=!view.ozMore;render();return}
   if(a==="pforder"){pfOrderSheet();return}
   if(a==="korder"){kindOrderSheet(t.dataset.ks.split(","));return}
   if(a==="dgmode"){view.dgMode=t.dataset.k;render();return}
