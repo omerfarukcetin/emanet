@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-02T22:10:45.289Z",
+ "updatedAt": "2026-12-02T22:20:32.875Z",
  "fx": {
-  "EUR": 55.3729,
-  "USD": 50.8886,
-  "GBP": 66.4713,
-  "CHF": 59.9912,
+  "EUR": 55.3904,
+  "USD": 50.882,
+  "GBP": 66.4778,
+  "CHF": 59.9409,
   "JPY": 0.317,
-  "RUB": 0.6129,
-  "SAR": 13.5569,
-  "AED": 13.8555,
-  "CAD": 35.7615,
-  "AUD": 33.8155,
-  "CNY": 7.6365,
-  "DKK": 7.3836,
-  "SEK": 4.928,
-  "NOK": 5.1832,
+  "RUB": 0.6131,
+  "SAR": 13.5604,
+  "AED": 13.8526,
+  "CAD": 35.7489,
+  "AUD": 33.806,
+  "CNY": 7.6385,
+  "DKK": 7.3802,
+  "SEK": 4.9273,
+  "NOK": 5.1822,
   "KWD": 163.8215,
-  "QAR": 14.5002,
-  "AZN": 29.9345,
-  "GEL": 19.6481,
+  "QAR": 14.4972,
+  "AZN": 29.9306,
+  "GEL": 19.6456,
   "BGN": 28.9337,
-  "RON": 10.3404,
-  "KZT": 0.1116
+  "RON": 10.3416,
+  "KZT": 0.1115
  },
  "gold": {
-  "ata": 40991,
+  "ata": 40975,
   "aziz": null,
-  "ceyrek": 10034,
-  "cumhuriyet": 40991,
-  "gram": 5986.57,
+  "ceyrek": 10030,
+  "cumhuriyet": 40975,
+  "gram": 5986.71,
   "gumus": 72.89,
-  "hamit": 40991,
-  "resat": 40991,
-  "resatAlis": 39918.02,
-  "resatSatis": 40464.02,
-  "tam": 39921,
-  "yarim": 20006,
+  "hamit": 40975,
+  "resat": 40975,
+  "resatAlis": 39910.05,
+  "resatSatis": 40456.06,
+  "tam": 39905,
+  "yarim": 19998,
   "resatKaynak": "altin.in",
-  "ayar22": 5728.18,
+  "ayar22": 5725.9,
   "ayar18": 4900,
-  "ayar14": 4474.8
+  "ayar14": 4473.23
  },
  "quotes": {
   "abd:LPTH": {
@@ -133,15 +133,15 @@
    "pc": 9.61
   },
   "kripto:ETH": {
-   "p": 1656.7,
+   "p": 1662.33,
    "cur": "USD",
-   "t": "2026-12-02T22:00:13.000Z",
+   "t": "2026-12-02T22:20:16.000Z",
    "pc": 1661.98
   },
   "kripto:XRP": {
-   "p": 0.9332,
+   "p": 0.9351,
    "cur": "USD",
-   "t": "2026-12-02T22:00:15.000Z",
+   "t": "2026-12-02T22:20:17.000Z",
    "pc": 0.9465
   },
   "abd:SCHG": {
@@ -167,17 +167,6 @@
  "errors": [
   "KPA: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "SCHD: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "OPT25: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "FZLGY: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "BIMAS: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "FROTO: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "OWL: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "ETH: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "XRP: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "SCHG: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "VOO: fiyat alınamadı (query2.finance.yahoo.com 429)",
-  "GPIQ: fiyat alınamadı (query2.finance.yahoo.com 429)"
+  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
 }
