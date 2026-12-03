@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-03T22:20:34.007Z",
+ "updatedAt": "2026-12-03T22:31:00.217Z",
  "fx": {
-  "EUR": 55.2791,
-  "USD": 50.9947,
-  "GBP": 66.3417,
+  "EUR": 55.2862,
+  "USD": 50.9958,
+  "GBP": 66.3042,
   "CHF": 59.9247,
   "JPY": 0.3178,
   "RUB": 0.6168,
-  "SAR": 13.5985,
-  "AED": 13.8845,
-  "CAD": 35.7508,
-  "AUD": 33.784,
+  "SAR": 13.5914,
+  "AED": 13.8851,
+  "CAD": 35.7482,
+  "AUD": 33.8001,
   "CNY": 7.6573,
   "DKK": 7.383,
-  "SEK": 4.9261,
+  "SEK": 4.927,
   "NOK": 5.1715,
   "KWD": 163.8872,
-  "QAR": 13.9908,
-  "AZN": 29.9969,
-  "GEL": 19.6891,
+  "QAR": 13.9914,
+  "AZN": 29.9975,
+  "GEL": 19.6895,
   "BGN": 28.9337,
-  "RON": 10.325,
+  "RON": 10.3256,
   "KZT": 0.1113
  },
  "gold": {
-  "ata": 41449,
+  "ata": 41450,
   "aziz": null,
   "ceyrek": 10169,
-  "cumhuriyet": 41449,
-  "gram": 6117.25,
+  "cumhuriyet": 41450,
+  "gram": 6117.27,
   "gumus": 75.29,
-  "hamit": 41449,
-  "resat": 41449,
-  "resatAlis": 40316.41,
-  "resatSatis": 41031.38,
+  "hamit": 41450,
+  "resat": 41450,
+  "resatAlis": 40315.98,
+  "resatSatis": 41030.98,
   "tam": 40396,
-  "yarim": 20275,
+  "yarim": 20276,
   "resatKaynak": "altin.in",
-  "ayar22": 5805.5,
+  "ayar22": 5805.6,
   "ayar18": 4975,
-  "ayar14": 4528.27
+  "ayar14": 4528.34
  },
  "quotes": {
   "abd:LPTH": {
@@ -133,15 +133,15 @@
    "pc": 9.64
   },
   "kripto:ETH": {
-   "p": 1640.64,
+   "p": 1647.62,
    "cur": "USD",
-   "t": "2026-12-03T22:20:21.000Z",
+   "t": "2026-12-03T22:30:17.000Z",
    "pc": 1645.04
   },
   "kripto:XRP": {
-   "p": 0.8702,
+   "p": 0.8727,
    "cur": "USD",
-   "t": "2026-12-03T22:20:14.000Z",
+   "t": "2026-12-03T22:30:17.000Z",
    "pc": 0.9261
   },
   "abd:SCHG": {
@@ -167,6 +167,7 @@
  "errors": [
   "KPA: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "KLU: fon fiyatı alınamadı (fetch failed)"
  ]
 }
