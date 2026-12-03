@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-03T03:20:35.044Z",
+ "updatedAt": "2026-12-03T03:30:55.261Z",
  "fx": {
-  "EUR": 55.2511,
-  "USD": 50.8898,
-  "GBP": 66.246,
-  "CHF": 59.793,
+  "EUR": 55.2314,
+  "USD": 50.9014,
+  "GBP": 66.2218,
+  "CHF": 59.7785,
   "JPY": 0.3178,
   "RUB": 0.6139,
   "SAR": 13.5619,
-  "AED": 13.8613,
-  "CAD": 35.7096,
-  "AUD": 33.7298,
+  "AED": 13.8646,
+  "CAD": 35.7128,
+  "AUD": 33.7374,
   "CNY": 7.638,
-  "DKK": 7.3717,
-  "SEK": 4.9161,
-  "NOK": 5.1711,
+  "DKK": 7.3707,
+  "SEK": 4.9139,
+  "NOK": 5.1695,
   "KWD": 163.9239,
-  "QAR": 14.5008,
-  "AZN": 29.9352,
-  "GEL": 19.6486,
+  "QAR": 14.5042,
+  "AZN": 29.942,
+  "GEL": 19.6531,
   "BGN": 28.9337,
-  "RON": 10.321,
+  "RON": 10.3202,
   "KZT": 0.1114
  },
  "gold": {
-  "ata": 40985,
+  "ata": 41024,
   "aziz": null,
-  "ceyrek": 10032,
-  "cumhuriyet": 40985,
-  "gram": 5990.23,
-  "gumus": 74.67,
-  "hamit": 40985,
-  "resat": 40985,
-  "resatAlis": 39950.37,
-  "resatSatis": 40497.43,
-  "tam": 39915,
-  "yarim": 20003,
+  "ceyrek": 10042,
+  "cumhuriyet": 41024,
+  "gram": 5996.26,
+  "gumus": 74.93,
+  "hamit": 41024,
+  "resat": 41024,
+  "resatAlis": 39994.98,
+  "resatSatis": 40541.98,
+  "tam": 39953,
+  "yarim": 20022,
   "resatKaynak": "altin.in",
-  "ayar22": 5727.31,
-  "ayar18": 4900,
-  "ayar14": 4474.2
+  "ayar22": 5732.89,
+  "ayar18": 4905,
+  "ayar14": 4478.06
  },
  "quotes": {
   "abd:LPTH": {
@@ -133,15 +133,15 @@
    "pc": 9.61
   },
   "kripto:ETH": {
-   "p": 1659.6,
+   "p": 1660.57,
    "cur": "USD",
-   "t": "2026-12-03T03:20:17.000Z",
+   "t": "2026-12-03T03:30:12.000Z",
    "pc": 1645.04
   },
   "kripto:XRP": {
-   "p": 0.9271,
+   "p": 0.9275,
    "cur": "USD",
-   "t": "2026-12-03T03:20:17.000Z",
+   "t": "2026-12-03T03:30:15.000Z",
    "pc": 0.9261
   },
   "abd:SCHG": {
@@ -167,6 +167,7 @@
  "errors": [
   "KPA: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "ZPO: fon fiyatı alınamadı (fetch failed)"
  ]
 }
