@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-03T07:31:04.135Z",
+ "updatedAt": "2026-12-03T07:42:02.623Z",
  "fx": {
-  "EUR": 55.2373,
-  "USD": 50.8923,
-  "GBP": 66.2187,
-  "CHF": 59.8012,
-  "JPY": 0.3174,
+  "EUR": 55.2158,
+  "USD": 50.862,
+  "GBP": 66.21794,
+  "CHF": 59.867229,
+  "JPY": 0.315208,
   "RUB": 0.6134,
   "SAR": 13.5578,
   "AED": 13.8613,
-  "CAD": 35.6939,
-  "AUD": 33.7355,
-  "CNY": 7.639,
-  "DKK": 7.3728,
-  "SEK": 4.9188,
-  "NOK": 5.1707,
+  "CAD": 35.675107,
+  "AUD": 33.696833,
+  "CNY": 7.636364,
+  "DKK": 7.38833,
+  "SEK": 4.917671,
+  "NOK": 5.168062,
   "KWD": 163.9008,
   "QAR": 14.5008,
   "AZN": 29.9366,
   "GEL": 19.6875,
   "BGN": 28.9337,
-  "RON": 10.3226,
+  "RON": 10.344112,
   "KZT": 0.1112
  },
  "gold": {
@@ -49,15 +49,15 @@
    "pc": 6.72
   },
   "hisse:SOKE": {
-   "p": 6.82,
+   "p": 6.73,
    "cur": "TRY",
-   "t": "2026-12-03T07:15:12.000Z",
+   "t": "2026-12-03T07:25:55.000Z",
    "pc": 6.57
   },
   "hisse:BALSU": {
-   "p": 6.02,
+   "p": 6.04,
    "cur": "TRY",
-   "t": "2026-12-03T07:15:05.000Z",
+   "t": "2026-12-03T07:26:27.000Z",
    "pc": 6
   },
   "ppf:KLU": {
@@ -97,9 +97,9 @@
    "pc": 35.33
   },
   "hisse:OPT25": {
-   "p": 46.24,
+   "p": 46.2,
    "cur": "TRY",
-   "t": "2026-12-03T07:15:06.000Z",
+   "t": "2026-12-03T07:20:01.000Z",
    "pc": 46.39
   },
   "fon:KPA": {
@@ -109,21 +109,21 @@
    "pc": 1.386243
   },
   "hisse:FZLGY": {
-   "p": 7.1,
+   "p": 7.17,
    "cur": "TRY",
-   "t": "2026-12-03T07:15:07.000Z",
+   "t": "2026-12-03T07:26:36.000Z",
    "pc": 7.05
   },
   "hisse:BIMAS": {
-   "p": 372.5,
+   "p": 371.75,
    "cur": "TRY",
-   "t": "2026-12-03T07:15:18.000Z",
+   "t": "2026-12-03T07:26:39.000Z",
    "pc": 370
   },
   "hisse:FROTO": {
-   "p": 68.7,
+   "p": 68.5,
    "cur": "TRY",
-   "t": "2026-12-03T07:15:14.000Z",
+   "t": "2026-12-03T07:26:38.000Z",
    "pc": 68.85
   },
   "abd:OWL": {
@@ -133,15 +133,15 @@
    "pc": 9.61
   },
   "kripto:ETH": {
-   "p": 1576.18,
+   "p": 1577.95,
    "cur": "USD",
-   "t": "2026-12-03T07:30:18.000Z",
+   "t": "2026-12-03T07:41:39.000Z",
    "pc": 1645.04
   },
   "kripto:XRP": {
-   "p": 0.894,
+   "p": 0.8964,
    "cur": "USD",
-   "t": "2026-12-03T07:30:20.000Z",
+   "t": "2026-12-03T07:41:36.000Z",
    "pc": 0.9261
   },
   "abd:SCHG": {
@@ -163,11 +163,11 @@
    "pc": 51.87
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
  "errors": [
+  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "KPA: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "GSP: fon fiyatı alınamadı (fetch failed)"
+  "ETHEREUM: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
 }
