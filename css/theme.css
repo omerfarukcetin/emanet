@@ -1636,3 +1636,5 @@ body.booting #main{opacity:.92}
 .hav.metal.silver{background:color-mix(in srgb,#9aa4b2 18%,var(--surface))}
 .hav.metal img{width:88%;height:88%;display:block}
 .kbadge.metal img{width:26px;height:26px;display:block}
+.hav.metal.fx{background:color-mix(in srgb,var(--c9) 12%,var(--surface))}
+.hav.metal.fx img{width:100%;height:100%}
