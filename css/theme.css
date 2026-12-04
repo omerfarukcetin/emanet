@@ -1578,3 +1578,56 @@ html.locked body>*:not(#applock){visibility:hidden!important}
 body.booting #main,body.booting .fab,body.booting .nav{pointer-events:none}
 body.booting #main{opacity:.92}
 @media print{#main>.chips,#main>.sub,#main>.note.warn,#main .btn,#main .fold-x{display:none!important}}
+
+/* ================= 3.34: varlık simgeleri, trend çizgisi, halka grafikler, geçişler ================= */
+/* varlık simgesi: logo, para işareti ya da kodun harfleri */
+.hav{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;overflow:hidden;
+  color:var(--av);background:color-mix(in srgb,var(--av) 13%,var(--surface));
+  font:800 .62rem/1 var(--f-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.hav.long{font-size:.56rem;letter-spacing:-.04em}
+.hav.sign{font-size:.95rem;font-weight:700}
+.hav.logo{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 10%,transparent)}
+.hav.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.hav.lg{width:40px;height:40px;border-radius:12px;font-size:.74rem}
+.hav.lg.sign{font-size:1.2rem}
+.arow.sub .hav{width:26px;height:26px;border-radius:8px;font-size:.56rem}
+.arow.sub .hav.sign{font-size:.85rem}
+.arow.sub{padding-left:12px}
+.list .row .hav{width:34px;height:34px;border-radius:10px}
+/* satırdaki trend çizgisi */
+.arow:has(>.hsp){grid-template-columns:minmax(0,1fr) auto auto}
+.hsp{display:block;width:52px;height:22px;flex:none}
+@media (max-width:359px){.arow:has(>.hsp){grid-template-columns:minmax(0,1fr) auto}.arow>.hsp{display:none}}
+/* sekme değişince içerik kısa bir yumuşaklıkla belirir; pencere kapanırken aşağı kayar */
+#main.tab-in{animation:tabIn .2s ease-out}
+@keyframes tabIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sh-ghost{pointer-events:none;z-index:49}
+.sh-ghost .scrim{animation:ghScrim .24s ease-in forwards}
+.sh-ghost .sheet{animation:ghDown .24s cubic-bezier(.4,0,1,1) forwards}
+@keyframes ghScrim{to{opacity:0}}
+@keyframes ghDown{to{transform:translateY(105%)}}
+@media (min-width:640px){@keyframes ghDown{to{transform:translateY(24px) scale(.97);opacity:0}}}
+@media (prefers-reduced-motion:reduce){#main.tab-in,.sh-ghost .sheet,.sh-ghost .scrim{animation:none}.sh-ghost{display:none}}
+/* Özet: dağılım halkası */
+.rsum{display:flex;align-items:center;gap:16px;margin:12px 0 4px}
+.rsum .ring{flex:none}
+.ring-v{font:800 15px/1 var(--f-body);fill:var(--fg);font-variant-numeric:tabular-nums}
+.ring-l{font:600 9.5px/1 var(--f-body);fill:var(--muted)}
+.rleg{display:grid;grid-template-columns:1fr;gap:5px;min-width:0;flex:1}
+.rleg span{display:flex;align-items:center;gap:7px;font-size:.8rem;min-width:0}
+.rleg i{flex:none;width:9px;height:9px;border-radius:3px}
+.rleg b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rleg em{margin-left:auto;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (min-width:430px){.rleg{grid-template-columns:1fr 1fr;column-gap:16px}}
+/* Zekât: üst kartta halka gösterge */
+.zh-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.zh-t{min-width:0}
+.zhero .ring{flex:none}
+.zhero .ring-v{font-size:17px}
+@media print{.zhero .ring circle{stroke-linecap:butt}}
+/* harfli simgeler koyu temada da okunsun: renk, yazı rengine doğru biraz açılır/koyulaşır */
+.hav{color:color-mix(in srgb,var(--av) 72%,var(--fg));background:color-mix(in srgb,var(--av) 16%,var(--surface))}
+@media print{.foldh>svg,.foldh .chev{display:none!important}}
+/* trend çizgileri alt alta hizalı dursun */
+.arow:has(>.hsp)>.vcell{min-width:112px}
+.rleg{max-width:460px}

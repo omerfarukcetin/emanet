@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.33";
+const APP_VERSION="3.34";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -1112,6 +1112,7 @@ const I={
   globe:sv('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c2.6 2.4 3.8 5.2 3.8 8.500s-1.2 6.1-3.8 8.500c-2.6-2.4-3.8-5.2-3.8-8.500S9.4 5.9 12 3.500z"/>'),
   layers:sv('<path d="M12 4 3.5 8.5 12 13l8.5-4.500z"/><path d="M3.5 12.5 12 17l8.5-4.500M3.5 16 12 20.5 20.5 16"/>'),
   note:sv('<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/>'),
+  printer:sv('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>'),
   ingot:sv('<path d="M8.5 5.500h7l2 5.500h-11z"/><path d="M5 13h6.500l1.8 5.500H3.200zM14.5 13H19l1.8 5.500h-7.5"/>'),
   coin:sv('<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.300c-.5-.9-1.4-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2s1 1.8 2.7 2.100c1.8.3 2.8.9 2.8 2.200s-1.2 2.1-2.8 2.100c-1.3 0-2.4-.6-2.9-1.600M12 6v1.900M12 16.300V18"/>'),
   hex:sv('<path d="M12 3.500l7.4 4.250v8.500L12 20.500l-7.4-4.250v-8.500z"/><path d="M12 8.500l3 1.750v3.500L12 15.500l-3-1.750v-3.500z"/>'),
@@ -1128,6 +1129,26 @@ const I={
 };
 const ic=(svg,n=16)=>svg.replace('aria-hidden="true"',`width="${n}" height="${n}" aria-hidden="true"`);
 const KIND_ICON={hisse:I.candle,abd:I.globe,fon:I.layers,ppf:I.note,altin:I.ingot,gumus:I.ingot,doviz:I.coin,kripto:I.hex,nakit:I.wallet,mevduat:I.bank,bes:I.umbrella,emlak:I.building,diger:I.dots};
+/* ---------- varlık simgesi ----------
+   BIST hissesinde şirket logosu (icons/bist: açık lisanslı logo seti, MIT), dövizde para işareti, altın ve gümüşte külçe,
+   diğer kodlu varlıklarda kodun harfleri. Harfli simgenin rengi koddan türetilir; fonlarda kurucu kurumun adından (aynı kurumun fonları aynı renk). */
+const BIST_LOGO=new Set("A1CAP,ACSEL,ADEL,ADESE,ADGYO,AEFES,AFYON,AGESA,AGHOL,AGYO,AHGAZ,AKBNK,AKCNS,AKENR,AKFGY,AKFYE,AKGRT,AKMGY,AKSA,AKSEN,AKSGY,AKSUE,AKYHO,ALARK,ALBRK,ALCAR,ALCTL,ALFAS,ALGYO,ALKA,ALKIM,ALMAD,ANELE,ANGEN,ANHYT,ANSGR,APBDL,APLIB,APX30,ARASE,ARCLK,ARDYZ,ARENA,ARSAN,ARZUM,ASELS,ASGYO,ASTOR,ASUZU,ATAGY,ATAKP,ATATP,ATEKS,ATLAS,ATSYH,AVGYO,AVHOL,AVOD,AVTUR,AYCES,AYDEM,AYEN,AYES,AYGAZ,AZTEK,BAGFS,BAKAB,BALAT,BANVT,BARMA,BASCM,BASGZ,BAYRK,BERA,BEYAZ,BFREN,BIENY,BIGCH,BIMAS,BIOEN,BIZIM,BLCYT,BMSCH,BMSTL,BNTAS,BOBET,BOSSA,BRISA,BRKO,BRKSN,BRKVY,BRLSM,BRMEN,BRSAN,BRYAT,BSOKE,BTCIM,BUCIM,BURCE,BURVA,BVSAN,BYDNR,CANTE,CASA,CCOLA,CELHA,CEMAS,CEMTS,CEOEM,CIMSA,CLEBI,CMBTN,CMENT,CONSE,COSMO,CRDFA,CRFSA,CUSAN,CVKMD,CWENE,DAGHL,DAGI,DAPGM,DARDL,DENGE,DERHL,DERIM,DESA,DESPC,DEVA,DGATE,DGGYO,DGNMO,DIRIT,DITAS,DJIST,DMRGD,DMSAS,DNISI,DOAS,DOBUR,DOGUB,DOHOL,DOKTA,DURDO,DYOBY,DZGYO,EBEBK,ECILC,ECZYT,EDATA,EDIP,EGEEN,EGEPO,EGGUB,EGPRO,EGSER,EKGYO,EKIZ,EKSUN,ELITE,EMKEL,EMNIS,ENERY,ENJSA,ENKAI,ENSRI,EPLAS,ERBOS,ERCB,EREGL,ERSU,ESCAR,ESCOM,ESEN,ETILR,ETYAT,EUHOL,EUKYO,EUPWR,EUREN,EUYO,EYGYO,FADE,FLAP,FMIZP,FONET,FORMT,FORTE,FRIGO,FROTO,FZLGY,GARAN,GARFA,GEDIK,GEDZA,GENIL,GENTS,GEREL,GESAN,GIPTA,GLBMD,GLCVY,GLDTR,GLRYH,GLYHO,GMTAS,GOKNR,GOLTS,GOODY,GOZDE,GRNYO,GRSEL,GRTRK,GSDDE,GSDHO,GUBRF,GWIND,GZNMI,HALKB,HATEK,HATSN,HDFGS,HEDEF,HEKTS,HKTM,HLGYO,HTTBT,HUBVC,HUNER,HURGZ,ICBCT,ICUGS,IDEAS,IDGYO,IEYHO,IHAAS,IHEVA,IHGZT,IHLAS,IHLGM,IHYAY,IMASM,INDES,INFO,INGRM,INTEM,INVEO,INVES,IPEKE,ISATR,ISBIR,ISBTR,ISCTR,ISDMR,ISFIN,ISGSY,ISGYO,ISKPL,ISKUR,ISMEN,ISSEN,ISYAT,ITTFH,IZENR,IZFAS,IZINV,IZMDC,JANTS,KAPLM,KAREL,KARSN,KARTN,KARYE,KATMR,KCAER,KCHOL,KENT,KERVN,KERVT,KFEIN,KGYO,KIMMR,KLGYO,KLKIM,KLMSN,KLNMA,KLRHO,KLSER,KLSYN,KMPUR,KNFRT,KONKA,KONTR,KONYA,KOPOL,KORDS,KOZAA,KOZAL,KRDMA,KRDMB,KRDMD,KRGYO,KRONT,KRPLS,KRSTL,KRTEK,KRVGD,KSTUR,KTLEV,KTSKR,KUTPO,KUVVA,KUYAS,KZBGY,KZGYO,LIDER,LIDFA,LINK,LKMNH,LOGO,LUKSK,MAALT,MACKO,MAGEN,MAKIM,MAKTK,MANAS,MARKA,MAVI,MEDTR,MEGAP,MEPET,MERCN,MERIT,METRO,METUR,MGROS,MIATK,MIPAZ,MMCAS,MNDRS,MNDTR,MOBTL,MPARK,MRSHL,MSGYO,MTRKS,MTRYO,MZHLD,NATEN,NETAS,NIBAS,NTGAZ,NTHOL,NUGYO,NUHCM,OBASE,ODAS,OFSYM,ONCSM,OPX30,ORCAY,ORGE,ORMA,OSMEN,OSTIM,OTKAR,OTTO,OYAKC,OYAYO,OYLUM,OYYAT,OZGYO,OZKGY,OZRDN,OZSUB,PAGYO,PAMEL,PAPIL,PARSN,PASEU,PCILT,PEGYO,PEKGY,PENGD,PENTA,PETKM,PETUN,PGSUS,PINSU,PKART,PKENT,PLTUR,PNLSN,PNSUT,POLHO,POLTK,PRDGS,PRKAB,PRKME,PRZMA,PSDTC,PSGYO,QNBFB,QNBFL,QUAGR,RALYH,RAYSG,REEDR,RNPOL,RODRG,RTALB,RUBNS,RYGYO,RYSAS,SAFKR,SAHOL,SAMAT,SANEL,SANFM,SANKO,SARKY,SASA,SAYAS,SDTTR,SEGYO,SEKFK,SEKUR,SELEC,SELGD,SELVA,SEYKM,SILVR,SISE,SKBNK,SKTAS,SMART,SMRTG,SNGYO,SNICA,SNKRN,SNPAM,SODSN,SOKE,SOKM,SONME,SRVGY,SUMAS,SUNTK,SUWEN,TARKM,TATEN,TATGD,TAVHL,TBORG,TCELL,TDGYO,TEKTU,TERA,TETMT,TEZOL,TGSAS,THYAO,TKFEN,TKNSA,TLMAN,TMPOL,TMSN,TNZTP,TOASO,TRCAS,TRGYO,TRILC,TSGYO,TSKB,TTKOM,TTRAK,TUCLK,TUKAS,TUPRS,TUREX,TURGG,TURSG,UFUK,ULAS,ULKER,ULUFA,ULUSE,ULUUN,UMPAS,UNLU,USAK,USDTR,UZERB,VAKBN,VAKFN,VAKKO,VANGD,VBTYZ,VERTU,VERUS,VESBE,VESTL,VKFYO,VKGYO,VKING,YAPRK,YATAS,YAYLA,YBTAS,YEOTK,YESIL,YGGYO,YGYO,YKBNK,YKSLN,YONGA,YUNSA,YYAPI,YYLGD,Z30EA,Z30KE,Z30KP,ZEDUR,ZELOT,ZGOLD,ZOREN,ZPBDL,ZPLIB,ZPT10,ZPX30,ZRE20,ZRGYO,ZSR25,ZTM15".split(","));
+const CUR_SIGN={USD:"$",EUR:"€",GBP:"£",JPY:"¥",CHF:"Fr",RUB:"₽",CNY:"¥",SAR:"SR",AED:"Dh",KWD:"KD",QAR:"QR",AZN:"₼",CAD:"C$",AUD:"A$",DKK:"kr",SEK:"kr",NOK:"kr",PLN:"zł",INR:"₹",KRW:"₩"};
+const CRYPTO_SIGN={BTC:"₿",ETH:"Ξ",USDT:"₮",XRP:"✕",SOL:"◎",DOGE:"Ð",LTC:"Ł"};
+const avHue=t=>{let n=7;for(const c of t)n=(n*31+c.charCodeAt(0))%3600;return Math.round(n/10)};
+function hAv(h){
+  const sy=(h.symbol||"").toUpperCase().trim(),k=h.kind,col=`var(${KIND_COLOR[k]||"--c7"})`;
+  const box=(inner,av,cls="")=>`<span class="hav${cls}" style="--av:${av}" aria-hidden="true">${inner}</span>`;
+  if(k==="hisse"&&BIST_LOGO.has(sy))return `<span class="hav logo" aria-hidden="true" data-t="${esc(sy.slice(0,4))}" style="--av:hsl(${avHue(sy)} 50% 42%)"><img src="icons/bist/${sy}.webp" alt="" loading="lazy" decoding="async"></span>`;
+  if(k==="altin"||k==="gumus")return box(ic(I.ingot,16),col," ic");
+  if(k==="doviz"){const c=CUR_SIGN[sy]?sy:h.cur!=="TRY"?h.cur:sy;return box(esc(CUR_SIGN[c]||c.slice(0,3)),col,(CUR_SIGN[c]||"").length===1?" sign":"")}
+  if(k==="kripto"&&CRYPTO_SIGN[sy])return box(CRYPTO_SIGN[sy],`hsl(${avHue(sy)} 55% 45%)`," sign");
+  if(!sy||["nakit","mevduat","bes","emlak","diger"].includes(k))return box(ic(KIND_ICON[k]||I.dots,16),col," ic");
+  const seed=k==="fon"||k==="ppf"?fold((h.name||"").replace(/^[A-ZÇĞİÖŞÜ0-9]{2,5}\s*[-–·:]\s*/,"").split(/\s+/)[0]||sy):sy;
+  return box(esc(sy.slice(0,sy.length>4?3:4)),`hsl(${avHue(seed)} 50% 42%)`,sy.length>3?" long":"");
+}
+/* logo yüklenemezse (çevrimdışı ya da dosya yok) kodun harfleri görünür */
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList.contains("logo")){const b=t.parentNode;b.classList.remove("logo");b.textContent=b.dataset.t||""}},true);
 /* kategori adından ikon: kullanıcı eski ya da kendi kategori adını da taşıyor olabilir, bu yüzden anahtar kelimeyle eşleşir */
 const CAT_ICONS=[[/birikim/i,"target"],[/acil durum/i,"umbrella"],[/^altın$/i,"ingot"],[/fon ve yatırım/i,"layers"],[/^döviz$/i,"coin"],[/^bes$/i,"umbrella"],[/maaş/i,"brief"],[/ek ödeme|ikramiye/i,"spark"],[/kira gelir/i,"key"],[/yatırım|temettü/i,"trend"],[/yan gelir|satış/i,"wallet"],[/kira|aidat/i,"home"],[/fatura/i,"bolt"],[/market|mutfak/i,"cart"],[/kart/i,"card"],[/kredi|taksit/i,"bank"],[/ulaşım|araç/i,"car"],[/eğitim/i,"book"],[/sağlık/i,"health"],[/çocuk/i,"child"],[/giyim/i,"shirt"],[/ev\b|eşya/i,"sofa"],[/yemek|eğlence/i,"food"],[/abone/i,"play"],[/hediye/i,"gift"],[/yardım|sadaka|bağış/i,"heart"]];
 const catIconKey=c=>{const u=state&&state.settings&&state.settings.catIcons&&state.settings.catIcons[c];if(u&&I[u])return u;const m=CAT_ICONS.find(([re])=>re.test(c||""));return m?m[1]:"dots"};
@@ -1170,6 +1191,7 @@ function li(o){
 }
 const subTabs=()=>`<div class="seg full subtabs" role="group" aria-label="Bölüm">${(view.tab==="portfoy"||view.tab==="takip"?[["portfoy","Portföy"],["takip","Takip listesi"]]:[["akis","Bütçe"],["borc","Borç ve alacak"]]).map(([k,l])=>`<button data-tab="${k}" aria-pressed="${view.tab===k}">${l}</button>`).join("")}</div>`;
 /* arka planda gelen veriler (endeks, haber, takvim) ekranı art arda yeniden çizmesin: aynı karede tek çizim */
+let lastTab=null;
 let rsq=0;function renderSoon(){if(!rsq)rsq=requestAnimationFrame(()=>{rsq=0;if(ready)render()})}
 function render(){
   injectShared();queueMicrotask(trApply);
@@ -1185,7 +1207,7 @@ function render(){
     if(view.tab!=="ayarlar"){m.innerHTML=onboarding();fab.hidden=true;return}
   }
   const R={ozet:rOzet,portfoy:rPortfoy,takip:rTakip,akis:rAkis,borc:rBorc,zekat:rZekat,ayarlar:rAyarlar,rapor:rRapor}[view.tab]||rOzet;
-  const prevN=motionBefore(m);
+  const prevN=motionBefore(m),sameTab=view.tab===lastTab,pvMap=sameTab?priceMap():null;
   const nv0=$(".setnav"),nx=nv0?nv0.scrollLeft:null;
   // kayan şerit yeniden çizilince baştan başlamasın: animasyonun konumu korunur
   let psT=null;try{const a0=$(".ps-track");const an=a0&&a0.getAnimations&&a0.getAnimations()[0];if(an)psT=an.currentTime}catch(e){}
@@ -1199,6 +1221,9 @@ function render(){
   const na=$("#navAdd");if(na){na.disabled=!addOn;na.setAttribute("aria-label","Ekle");na.title="Ekle";na.lastElementChild.textContent="Ekle";na.onclick=addOn?addMenu:null}
   twoCol(m);
   motionAfter(m,prevN);
+  /* aynı ekranda kalındıysa değişen fiyat ve tutarlar bir an yeşil/kırmızı yanar; sekme değiştiyse içerik yumuşakça belirir */
+  if(pvMap)flashDiff(pvMap);else if(lastTab&&!reduceMotion()){m.classList.remove("tab-in");void m.offsetWidth;m.classList.add("tab-in")}
+  lastTab=view.tab;
   view.kJust=null;
 }
 /* Ölçülü hareket: değişen ana tutar kısa bir saymayla güncellenir, yeni eklenen kayıt bir an vurgulanır,
@@ -1280,7 +1305,7 @@ function rOzet(){
   const bkBar=bks.length>1||(bks.length===1&&bks[0]!==NB)?`<div class="chips bk" role="group" aria-label="Aracı kuruma göre süz"><button class="chip" data-act="brk" data-k="" aria-pressed="${!bk}">Tüm kurumlar</button>${bks.map(b=>`<button class="chip" data-act="brk" data-k="${esc(b)}" aria-pressed="${bk===b}">${esc(b)}</button>`).join("")}</div>
     ${bk?`<div class="bk-sum"><div><b>${esc(bk)}</b><small>${hsB.length} varlık · portföydeki payı %${fmtN(t.v?vB/t.v*100:0,1)}</small></div><div class="r"><b class="num">${money(vB)}</b><small class="num ${vB>=cB?"pos-t":"neg-t"}">${S().hide?"••":fmt(vB-cB,null,{dec:0})} (${fmtPct(cB?(vB-cB)/cB*100:0)})</small></div></div>`:""}`:"";
   P.assets=`${mp?`<section class="card">
-    ${vHead(hsB,"ozet")}${bkBar}
+    ${vHead(hsB,"ozet")}${bkBar}${ringSum(hsB,bk?vB:t.v)}
     ${kinds.length||mp.holdings.length?assetTable(hsB,bk?vB:t.v,{ctx:"ozet",pf:mp.id,closed:[]})
     :`<div class="empty">${emptyIc(I.portfoy)}<b>Bu portföyde varlık yok</b>Hisse, fon, altın, döviz ya da nakit ekleyin.${emptyBtn("add-h","Varlık ekle")}</div>`}
   </section>`
@@ -1565,14 +1590,14 @@ function yearReport(Y){
     </div>
   </section>
   <section class="card"><h2 style="margin-bottom:8px">Satışlar</h2>
-    ${d.sales.length?`<div class="list">${d.sales.map(x=>li({act:"edit-h",id:x.h.id,pf:sel.id,mark:kindBadge(x.h.kind),title:esc(x.h.symbol||x.h.name),
+    ${d.sales.length?`<div class="list">${d.sales.map(x=>li({act:"edit-h",id:x.h.id,pf:sel.id,mark:hAv(x.h),title:esc(x.h.symbol||x.h.name),
         sub:[fmtDate(x.date),fmtN(x.q,4)+" adet",x.days?Math.round(x.days)+" gün tutuldu":"",x.re!=null?"reel "+pctS(x.re):""].filter(Boolean).join(" · "),
         amount:sg(x.plTL),cls:cl(x.plTL),trail:`<small class="sub num">${pctS(x.nom)}</small>`})).join("")}</div>
       <p class="kr-sum">Kâr/zarar ortalama maliyetle hesaplanır (uygulamadaki K/Z ile aynı). "Reel", enflasyondan arındırılmış sonuçtur. Beyannamede yurt dışı hisseler için ilk giren ilk çıkar ve Yİ-ÜFE endekslemesi kullanılır; o rakamlar aşağıdaki beyanname bölümündedir.</p>`
       :`<div class="sub">${Y} yılında satış yok.</div>`}
   </section>
   <section class="card"><h2 style="margin-bottom:8px">Temettüler</h2>
-    ${divs.length?`<div class="list">${divs.map(x=>li({act:"edit-h",id:x.h.id,pf:sel.id,mark:kindBadge(x.h.kind),title:esc(x.h.symbol||x.h.name),sub:x.c+" ödeme"+(x.tax>0?" · stopaj "+tl(x.tax):"")+(x.h.cur!=="TRY"?" · "+esc(x.h.cur):""),amount:tl(x.n),cls:"pos-t"})).join("")}</div>
+    ${divs.length?`<div class="list">${divs.map(x=>li({act:"edit-h",id:x.h.id,pf:sel.id,mark:hAv(x.h),title:esc(x.h.symbol||x.h.name),sub:x.c+" ödeme"+(x.tax>0?" · stopaj "+tl(x.tax):"")+(x.h.cur!=="TRY"?" · "+esc(x.h.cur):""),amount:tl(x.n),cls:"pos-t"})).join("")}</div>
       <div class="kv yr-kv"><div class="tot"><span>Toplam net temettü</span><span class="num pos-t">${tl(d.divNet)}</span></div>${d.divTax>0?`<div><span>Kesilen stopaj</span><span class="num">${tl(d.divTax)}</span></div>`:""}</div>`
       :`<div class="sub">${Y} yılında temettü kaydı yok. Temettüleri varlığın sayfasındaki "Temettü ekle" ile girebilirsin; varlığın toplam kâr/zararına da eklenir.</div>`}
   </section>
@@ -1677,6 +1702,22 @@ function itemParts(hs){
   hs.forEach(h=>{const k=(h.symbol||h.name||"?").toUpperCase(),v=hVal(h);if(!(v>0))return;const o=by.get(k)||{n:h.symbol?h.symbol.toUpperCase():h.name,v:0};o.v+=v;by.set(k,o)});
   const L=[...by.values()].sort((a,b)=>b.v-a.v),top=L.slice(0,9).map((o,i)=>({...o,c:pal[i]})),rest=L.slice(9).reduce((a,o)=>a+o.v,0);
   return rest>0?top.concat([{n:"Diğer ("+(L.length-9)+")",v:rest,c:"--c7"}]):top;
+}
+/* küçük halka: dilimler + ortada en büyük payın yüzdesi. Özet'teki Varlıklar kartının başında durur */
+function ringSvg(parts,o={}){
+  const total=parts.reduce((a,p)=>a+p.v,0);if(!total)return"";
+  const S0=o.size||88,R=S0/2-7,W=o.w||10,C=2*Math.PI*R,cx=S0/2,gap=parts.length>1?2:0;let off=0;
+  const segs=parts.map(p=>{const len=p.v/total*C,vis=Math.max(.6,len-gap);const r=`<circle r="${R}" cx="${cx}" cy="${cx}" fill="none" stroke="var(${p.c})" stroke-width="${W}" stroke-dasharray="${vis.toFixed(2)} ${(C-vis).toFixed(2)}" stroke-dashoffset="${(-off-gap/2).toFixed(2)}" transform="rotate(-90 ${cx} ${cx})"${o.round?' stroke-linecap="round"':""}/>`;off+=len;return r}).join("");
+  return `<svg class="ring" viewBox="0 0 ${S0} ${S0}" width="${S0}" height="${S0}" role="img" aria-label="${esc(o.label||parts.map(p=>p.n+" %"+fmtN(p.v/total*100,0)).join(", "))}"><circle r="${R}" cx="${cx}" cy="${cx}" fill="none" stroke="var(--surface-2)" stroke-width="${W}"/>${segs}
+    ${o.c1?`<text x="${cx}" y="${cx+(o.c2?1:5)}" text-anchor="middle" class="ring-v">${esc(o.c1)}</text>`:""}${o.c2?`<text x="${cx}" y="${cx+15}" text-anchor="middle" class="ring-l">${esc(o.c2)}</text>`:""}</svg>`;
+}
+function ringSum(hs,total){
+  const by={};hs.forEach(h=>{const v=hVal(h);if(v>0)by[h.kind]=(by[h.kind]||0)+v});
+  let parts=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,n:(KINDS[k]||k).replace(/\s*\(.*\)/,""),v,c:KIND_COLOR[k]||"--c7"}));
+  if(parts.length<2)return"";const T=parts.reduce((a,p)=>a+p.v,0);
+  if(parts.length>5){const rest=parts.slice(4);parts=parts.slice(0,4).concat([{k:"_",n:"Diğer",v:rest.reduce((a,p)=>a+p.v,0),c:"--faint"}])}
+  return `<div class="rsum">${ringSvg(parts,{c1:"%"+fmtN(parts[0].v/T*100,0),c2:parts[0].n.length>9?parts[0].n.slice(0,8)+"…":parts[0].n})}
+    <div class="rleg">${parts.map(p=>`<span><i style="background:var(${p.c})"></i><b>${esc(p.n)}</b><em class="num">%${fmtN(p.v/T*100,p.v/T<.1?1:0)}</em></span>`).join("")}</div></div>`;
 }
 function donut(parts){
   const total=parts.reduce((s,p)=>s+p.v,0);if(!total)return"";
@@ -1850,7 +1891,9 @@ const CHV=`<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="no
 let _fold=null;
 const foldMap=()=>{if(!_fold){try{_fold=JSON.parse(localStorage.getItem("emanet-fold")||"{}")||{}}catch(e){_fold={}}}return _fold};
 const FOLD_DEF={takvim:true};
-const foldOpen=k=>k in foldMap()?!!foldMap()[k]:(k in FOLD_DEF?FOLD_DEF[k]:wide());
+let printAll=false;
+window.addEventListener("beforeprint",()=>{if(!ready)return;printAll=true;try{render()}catch(e){}});window.addEventListener("afterprint",()=>{if(!printAll)return;printAll=false;if(ready)render()});
+const foldOpen=k=>printAll?true:k in foldMap()?!!foldMap()[k]:(k in FOLD_DEF?FOLD_DEF[k]:wide());
 function foldCard(key,html,sum){
   if(!html)return html;
   const m=html.match(/<h2([^>]*)>([\s\S]*?)<\/h2>/),cls=(html.match(/<section class="([^"]*)"/)||[])[1]||"card";if(!m)return html;
@@ -1927,7 +1970,7 @@ function vcell(x,h,n){
   if(m==="day")b=pl(x.day);
   else if(m==="total")b=pl(x.tot);
   else{const sh="%"+fmtN(x.share,x.share<10?1:0);b=h?`<small class="num">${hide?"••••":fmtN(+h.qty,4)} adet · ${sh}</small>`:`<small class="num">${n} varlık · ${sh}</small>`}
-  return `<button class="vcell" data-act="colnext" aria-label="${COLS.find(c=>c[0]===m)[1]} gösteriliyor. Sıradaki bilgiye geçmek için dokunun"><b class="num">${fmt(x.v,x.cur,{dec:0})}</b>${b}</button>`;
+  return `<button class="vcell" data-act="colnext" aria-label="${COLS.find(c=>c[0]===m)[1]} gösteriliyor. Sıradaki bilgiye geçmek için dokunun"><b class="num"${h?` data-pk="v:${h.id}:${x.cur}" data-pv="${+x.v}"`:""}>${fmt(x.v,x.cur,{dec:0})}</b>${b}</button>`;
 }
 /* Özet için kısa liste: yalnızca kategoriler, değer ve günlük değişim. Ayrıntı Portföy sayfasındadır. */
 function kindList(hs,total,pfId){
@@ -1944,7 +1987,7 @@ function vHead(hs,ctx){
 }
 function assetTable(hs,total,o){
   o=o||{};const ctx=o.ctx||"pf",m=colMode();
-  const hrow=(h,sub,x=cellData([h],total))=>`<div class="arow ${sub?"sub":""}"${heat(x)} title="${esc(h.name)}" role="button" tabindex="0" data-act="edit-h" data-pf="${h._pf?h._pf.id:o.pf}" data-id="${h.id}"><span class="an"><i class="dot" style="background:var(${KIND_COLOR[h.kind]||"--c7"})"></i><span class="t">${esc(h.symbol?h.symbol.toUpperCase():h.name)}<small class="num" data-pk="h:${h.id}" data-pv="${+effPrice(h).p}">${(()=>{const ep=effPrice(h);return S().hide?"••":fmtN(ep.p,ep.p<10?4:2)+" "+(h.cur==="TRY"?"₺":esc(h.cur))})()}${h.broker?` · ${esc(h.broker)}`:""}</small></span>${priceFlag(h)}</span>${vcell(x,h)}</div>`;
+  const hrow=(h,sub,x=cellData([h],total))=>`<div class="arow ${sub?"sub":""}"${heat(x)} title="${esc(h.name)}" role="button" tabindex="0" data-act="edit-h" data-pf="${h._pf?h._pf.id:o.pf}" data-id="${h.id}"><span class="an">${hAv(h)}<span class="t">${esc(h.symbol?h.symbol.toUpperCase():h.name)}<small class="num" data-pk="h:${h.id}" data-pv="${+effPrice(h).p}">${(()=>{const ep=effPrice(h);return S().hide?"••":fmtN(ep.p,ep.p<10?4:2)+" "+(h.cur==="TRY"?"₺":esc(h.cur))})()}${h.broker?` · ${esc(h.broker)}`:""}</small></span>${priceFlag(h)}</span>${hSpark(h)}${vcell(x,h)}</div>`;
   const head="";
   const sorted=hs.slice().sort((a,b)=>hVal(b)-hVal(a));
   if(o.group===false)return `<div class="atbl compact">${head}${sorted.map(h=>hrow(h,false)).join("")}${(o.closed||[]).map(closedRow).join("")}</div>`;
@@ -1963,7 +2006,7 @@ function closedCard(list,multi){const rows=list.map(h=>{const ph=h._pf.holdings.
   const tot=rows.reduce((a,r)=>a+r.pl,0),hr=rows.filter(r=>r.held!=null),hd=hr.reduce((a,r)=>a+r.held-r.P,0);
   const hsub=r=>{if(r.held==null)return"";const df=r.held-r.P;return `tutsaydın bugün ${fmt(r.held,"TRY",{dec:0})} <span class="${df>0?"neg-t":"pos-t"}">(${df>0?"+":"−"}${fmt(Math.abs(df),"TRY",{dec:0})})</span>`};
   return `<section class="card"><div class="sec" style="margin-bottom:6px"><h2>Kapanan pozisyonlar</h2><span class="num ${tot>=0?"pos-t":"neg-t"}" style="font-weight:800">${S().hide?"••":(tot>=0?"+":"")+fmt(tot)}</span></div>
-    <div class="list">${rows.map(r=>li({act:"edit-h",id:r.h.id,pf:r.h._pf.id,mark:kindBadge(r.h.kind),title:esc(r.h.name),sub:[r.last?fmtDate(r.last)+" satıldı":"satıldı",multi?esc(r.h._pf.name):"",r.re!=null?"reel "+pctS(r.re):"",S().hide?"":hsub(r)].filter(Boolean).join(" · "),amount:(r.pl>=0?"+":"")+fmt(r.pl),cls:r.pl>=0?"pos-t":"neg-t"})).join("")}</div>
+    <div class="list">${rows.map(r=>li({act:"edit-h",id:r.h.id,pf:r.h._pf.id,mark:hAv(r.h),title:esc(r.h.name),sub:[r.last?fmtDate(r.last)+" satıldı":"satıldı",multi?esc(r.h._pf.name):"",r.re!=null?"reel "+pctS(r.re):"",S().hide?"":hsub(r)].filter(Boolean).join(" · "),amount:(r.pl>=0?"+":"")+fmt(r.pl),cls:r.pl>=0?"pos-t":"neg-t"})).join("")}</div>
     ${hr.length&&!S().hide?`<div class="held-sum ${hd>0?"neg":"pos"}"><b>${hd>0?"Satmasaydın bugün "+fmt(hd,"TRY",{dec:0})+" daha fazlan olurdu":"Satman iyi olmuş: bugün "+fmt(-hd,"TRY",{dec:0})+" daha az değerde olurdu"}</b><span>${hr.length} varlığın satılan adetlerinin bugünkü fiyatla değeri, satışta eline geçen tutarla karşılaştırıldı. Satıştan sonra o parayla ne yaptığın hesaba katılmaz.</span></div>`:""}
     <p class="kr-sum">Tamamı satılan varlıklar burada durur. “Reel”, enflasyondan arındırılmış sonuçtur. “Tutsaydın”, sattığın adetlerin bugünkü değeridir. Dokununca satışların ayrıntısı açılır.</p></section>`}
 const closedRow=h=>`<div class="arow closed" role="button" tabindex="0" data-act="edit-h" data-pf="${h._pf.id}" data-id="${h.id}"><span class="an"><i class="dot" style="background:var(--faint)"></i><span class="t">${esc(h.name)}<small>satıldı</small></span></span><span class="vcell static"><b class="num ${(+h.realized||0)>=0?"pos-t":"neg-t"}">${S().hide?"••••":fmt(+h.realized||0,h.cur,{dec:0})}</b><small>gerçekleşen</small></span></div>`;
@@ -2487,19 +2530,20 @@ function rZekat(){
   ${!g.gram?`<div class="note warn">Nisabı hesaplamak için altın lira fiyatlarını girin. <button class="btn ghost sm" data-act="rates" style="padding:0;color:inherit;text-decoration:underline">Fiyatları gir</button></div>`
     :stale?`<div class="note warn">Altın ve kur fiyatları ${s.ratesUpdated?fmtDate(s.ratesUpdated)+" tarihinden beri":"bir süredir"} güncellenmedi. <button class="btn ghost sm" data-act="rates" style="padding:0;color:inherit;text-decoration:underline">Güncelle</button></div>`:""}
   ${view.zOwner==="__all"&&state.portfolios.length>1?zAllCard():`
-  <section class="hero flat">
-    <div><span class="label">${z.reached?(z.hawl?"Bu dönem ödenecek zekât":"Nisaba ulaşıldı · tahmini zekât"):"Zekât durumu"}</span>
-      <div class="big">${!g.gram?"Fiyat bekleniyor":z.reached?money(z.left):"Nisap altında"}</div>
+  <section class="hero flat zhero">
+    <div class="zh-top"><div class="zh-t"><span class="label">${z.reached?(z.hawl?"Bu dönem ödenecek zekât":"Nisaba ulaşıldı · tahmini zekât"):"Zekât durumu"}</span>
+      <div class="big"${g.gram&&z.reached?` data-cnt="z:${z.owner}" data-v="${z.left}"`:""}>${!g.gram?"Fiyat bekleniyor":z.reached?money(z.left):"Nisap altında"}</div>
       <div class="sub">${!g.gram?"":z.reached?`Toplam ${fmt(z.due)} · ödenen ${fmt(z.paid)}`:`Nisaba ${gTxt(Math.max(0,s.nisabGram-z.netGram))} altın karşılığı kaldı`}</div></div>
+      ${!g.gram?"":z.reached&&z.due>0?(()=>{const pc=Math.min(100,z.paid/z.due*100);return ringSvg([{v:Math.min(z.paid,z.due),c:z.left>0?"--accent":"--pos"},{v:Math.max(0,z.due-z.paid),c:"--surface-2"}],{size:92,w:9,round:true,c1:"%"+fmtN(pc,0),c2:z.left>0?"verildi":"tamam",label:"Zekâtın yüzde "+fmtN(pc,0)+" kadarı verildi"})})()
+        :(()=>{const pc=Math.min(100,z.netGram/s.nisabGram*100);return ringSvg([{v:pc,c:"--accent"},{v:100-pc,c:"--surface-2"}],{size:92,w:9,round:true,c1:"%"+fmtN(pc,0),c2:"nisap",label:"Nisabın yüzde "+fmtN(pc,0)+" kadarı"})})()}</div>
     <div class="trio"><div><span class="label">Tabi varlık</span><div class="v">${gTxt(z.netGram)}</div></div><div><span class="label">Nisap</span><div class="v">${fmtN(s.nisabGram)} g</div></div><div><span class="label">Havl</span><div class="v">${z.hawl?z.hawl.left+" gün":"—"}</div></div></div>
-    ${g.gram?`<div class="bar" aria-hidden="true"><i style="width:${Math.min(100,z.netGram/s.nisabGram*100)}%"></i></div>`:""}
   </section>
   ${(()=>{const c=g.coin;if(!c||!(c.v>0))return"";const f=c.v/15/100;
-    return `<section class="card fels"><div class="sec" style="margin-bottom:6px"><h2>Bir fels</h2><span class="sub">${esc(c.n)}</span></div>
+    return foldCard("zfels",`<section class="card fels"><div class="sec" style="margin-bottom:6px"><h2>Bir fels</h2><span class="sub">${esc(c.n)}</span></div>
       <div class="fels-v"><b class="num">${fmt(f,"TRY",{dec:2,show:true})}</b><span class="sub">Bu tutardan aşağı alışveriş caiz olmaz.</span></div>
-      <p class="sub" style="margin:8px 0 0;line-height:1.5">Bir felsin kıymeti, en ucuz altın liranın kıymetinin on beşte biri kadar kuruştur. Bugün altın lira ${fmt(c.v,"TRY",{show:true})} → ${fmtN(c.v/15,0)} kuruş = <b>${fmt(f,"TRY",{dec:2,show:true})}</b>. Daha ucuz bir şey alınacaksa, birkaç tane alıp ya da yanına başka bir şey ekleyip toplamı bu tutarın üstüne çıkarmak gerekir. <i>(Se'âdet-i Ebediyye)</i></p></section>`})()}
+      <p class="sub" style="margin:8px 0 0;line-height:1.5">Bir felsin kıymeti, en ucuz altın liranın kıymetinin on beşte biri kadar kuruştur. Bugün altın lira ${fmt(c.v,"TRY",{show:true})} → ${fmtN(c.v/15,0)} kuruş = <b>${fmt(f,"TRY",{dec:2,show:true})}</b>. Daha ucuz bir şey alınacaksa, birkaç tane alıp ya da yanına başka bir şey ekleyip toplamı bu tutarın üstüne çıkarmak gerekir. <i>(Se'âdet-i Ebediyye)</i></p></section>`,`<span class="sub num">${fmt(f,"TRY",{dec:2,show:true})}</span>`)})()}
   <div class="grid2">
-  <section class="card"><h2 style="margin-bottom:8px">Hesap dökümü</h2><div class="kv">
+  ${foldCard("zdokum",`<section class="card"><h2 style="margin-bottom:8px">Hesap dökümü</h2><div class="kv">
     ${Object.entries(z.byKind).map(([k,v])=>`<div><span>${esc(k==="__cash"?CASH_LBL:(KINDS[k]||k))}</span><span>${fmt(v)}</span></div>`).join("")||(z.cash?"":`<div><span>Zekâta tabi varlık</span><span>${fmt(0)}</span></div>`)}
     ${z.cash?`<div><span>Nakit (bütçe bakiyesi)</span><span class="${z.cash<0?"neg-t":""}">${fmt(z.cash)}</span></div>`:""}
     ${s.zakatRecv?`<div><span>Tahsili umulan alacaklar</span><span class="pos-t">+${fmt(z.recv)}</span></div>`:""}
@@ -2509,7 +2553,7 @@ function rZekat(){
     <div class="total"><span>Altın karşılığı</span><span>${g.gram?gTxt(z.netGram):"—"}</span></div>
     <div><span>Nisap (${fmtN(s.nisabGram)} g)</span><span>${g.gram?fmt(z.nisab):"—"}</span></div>
     <div class="total"><span>Zekât (%2,5)</span><span>${fmt(z.due)}</span></div>
-  </div></section>
+  </div></section>`,`<span class="sub num">net ${S().hide?"••":fmt(z.net,null,{dec:0})}</span>`)}
   <section class="card side" style="display:flex;flex-direction:column;gap:10px"><h2>Hicri yıl (havl)</h2>
     ${z.hawl?`<div class="kv"><div><span>Dönem başı</span><span style="font-family:var(--f-body)">${fmtH(z.hawl.start)}<br><small class="sub">${fmtDate(z.hawl.start)}</small></span></div><div><span>Zekât günü</span><span style="font-family:var(--f-body)">${fmtH(z.hawl.next)}<br><small class="sub">${fmtDate(z.hawl.next)}</small></span></div><div><span>Kalan</span><span>${z.hawl.left} gün</span></div></div>
     <div class="bar"><i style="width:${Math.min(100,Math.max(0,(z.hawl.total-z.hawl.left)/z.hawl.total*100))}%"></i></div>
@@ -2524,11 +2568,10 @@ function rZekat(){
     ${z.reached&&z.due>0?(()=>{const pc=Math.min(100,z.paid/z.due*100),per=z.hawl?state.zakatPaid.filter(p=>p.pf===z.owner&&p.date>=z.hawl.start&&p.date<z.hawl.next):[],by={};
       per.forEach(p=>{const k=(p.note||"").trim()||"Not yok";by[k]=(by[k]||0)+toBase(p.amount,p.cur)});const L=Object.entries(by).sort((a,b)=>b[1]-a[1]);
       return `<div class="zpay"><div class="zpay-h"><span>Bu dönem verilen <b class="num">${money(z.paid)}</b> / ${money(z.due)}</span><span class="${z.left>0?"":"pos-t"}">${z.left>0?"kalan "+money(z.left):"tamamlandı"}</span></div>
-        <div class="bar"><i style="width:${pc}%;background:var(${z.left>0?"--accent":"--pos"})"></i></div>
         ${L.length?`<div class="zpay-to">${L.map(([k,v])=>`<span>${esc(k)} <b class="num">${money(v)}</b></span>`).join("")}</div>`:""}</div>`})():""}
     ${state.zakatPaid.some(p=>p.pf===z.owner)?`<div class="list">${state.zakatPaid.filter(p=>p.pf===z.owner).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>li({act:"edit-zp",id:p.id,mark:mkIcon(I.zekat,"--accent"),title:esc(p.note||"Zekât ödemesi"),sub:fmtH(p.date)+" · "+fmtDate(p.date),amount:fmt(p.amount,p.cur)})).join("")}</div>`:`<div class="empty"><b>Henüz ödeme kaydı yok</b>Verdiğiniz zekâtı kaydederek kalan tutarı izleyin.</div>`}
   </section>`}
-  <div class="noprint" style="display:flex;justify-content:center"><button class="btn ghost sm" data-act="print">${ic(I.doc||I.down,14)}Zekât dökümünü yazdır / PDF</button></div>
+  <div class="noprint" style="display:flex;justify-content:center"><button class="btn ghost sm" data-act="print">${ic(I.printer,14)}Zekât dökümünü yazdır / PDF</button></div>
   <p class="sub" style="margin:0">Gram fiyatı, Reşat altının alış fiyatı 7,2'ye bölünerek bulunur. Hesap bilgilendirme amaçlıdır; fıkhi ayrıntılar için bir hocaya danışın.<span class="printonly"> · ${esc(pfName(z.owner))} · ${fmtDate(todayISO())} (${fmtH(todayISO())}) · Emanet</span></p>`;
 }
 
@@ -2625,7 +2668,11 @@ function rAyarlar(){
 /* ---------- sheet ---------- */
 let sheetOnClose=null;
 function openSheet(html,bind){const w=$("#sheetWrap"),sh=$("#sheet");sh.innerHTML=html.replace(/<h3>([\s\S]*?)<\/h3>/,(_,t)=>`<div class="sh-head"><div class="grip"></div><div class="sh-title"><h3>${t}</h3><button type="button" class="icon-btn sh-x" aria-label="Kapat">${I.x}</button></div></div>`);const xb=sh.querySelector(".sh-x");if(xb)xb.onclick=closeSheet;sh.scrollTop=0;w.hidden=false;document.body.style.overflow="hidden";bind&&bind(sh);const f=sh.querySelector(".field.big input")||sh.querySelector("input:not([type=hidden]),select,button:not(.btn.ghost):not(.sh-x)");f&&setTimeout(()=>f.focus({preventScroll:true}),50)}
-function closeSheet(){$("#sheetWrap").hidden=true;$("#sheet").innerHTML="";document.body.style.overflow=""}
+/* kapanırken: gerçek pencere hemen kapanır (kodun akışı değişmez), yerine konan görüntü kopyası aşağı kayarak kaybolur */
+function closeSheet(){const w=$("#sheetWrap");
+  if(!w.hidden&&!reduceMotion()){try{const g=w.cloneNode(true);g.removeAttribute("id");g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));g.classList.add("sh-ghost");g.setAttribute("aria-hidden","true");g.inert=true;
+    const sc=$("#sheet").scrollTop;document.body.appendChild(g);const gs=g.querySelector(".sheet");if(gs)gs.scrollTop=sc;setTimeout(()=>g.remove(),260)}catch(e){}}
+  w.hidden=true;$("#sheet").innerHTML="";document.body.style.overflow=""}
 $("#scrim").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheetWrap").hidden)closeSheet()});
 
@@ -2828,12 +2875,24 @@ function holdingSheet(pfId,h){
 }
 function fxForDate(d){if(!d||d===todayISO())return{USD:rate("USD"),EUR:rate("EUR"),approx:false};const f=fxhist[d];if(f&&+f.USD>0)return{USD:+f.USD,EUR:+f.EUR||rate("EUR"),approx:false};return{USD:rate("USD"),EUR:rate("EUR"),approx:true}}
 /* ---------- varlık karnesi: son bir yılın fiyat hareketinden sade bir özet (tavsiye değildir) ---------- */
+/* satırdaki küçük trend çizgisi: tech.json'daki haftalık kapanışların son 3 ayı + bugünkü fiyat. Veri yoksa boş yer tutar. */
+function hSpark(h){
+  const k=techKey(h),T=k&&tech&&tech.s&&tech.s[k];if(!T||!T.sp||T.sp.length<3)return `<span class="hsp" aria-hidden="true"></span>`;
+  const lim=addDays(todayISO(),-92),arr=T.sp.filter(x=>x[0]>=lim).map(x=>+x[1]);const ep=effPrice(h),cur=+ep.p;
+  if(ep.auto&&cur>0&&k.indexOf("gold:")!==0&&k.indexOf("fx:")!==0)arr.push(cur);else if(T.last)arr.push(+T.last);
+  if(arr.length<3)return `<span class="hsp" aria-hidden="true"></span>`;
+  const mn=Math.min(...arr),mx=Math.max(...arr),W=52,H=22,r=mx-mn||1,up=arr[arr.length-1]>=arr[0];
+  const pts=arr.map((v,i)=>[i/(arr.length-1)*W,H-3-(v-mn)/r*(H-6)]);
+  const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(""),L=pts[pts.length-1];
+  const c=up?"--pos":"--neg",ch=(arr[arr.length-1]/arr[0]-1)*100;
+  return `<svg class="hsp" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Son 3 ay ${fmtPct(ch)}"><title>Son 3 ay ${fmtPct(ch)}</title><path d="${d}L${W} ${H}L0 ${H}Z" fill="var(${c})" opacity=".09"/><path d="${d}" fill="none" stroke="var(${c})" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="1.9" fill="var(${c})"/></svg>`;
+}
 function techKey(h){
   const sy=(h.symbol||"").toUpperCase().trim();
   if(["hisse","abd","fon","ppf","kripto"].includes(h.kind))return sy?h.kind+":"+sy:null;
   if(h.kind==="altin")return"gold:gram";
   if(h.kind==="gumus")return"gold:gumus";
-  if(h.kind==="doviz")return h.cur==="USD"||h.cur==="EUR"?"fx:"+h.cur:null;
+  if(h.kind==="doviz"){const c=h.cur!=="TRY"?h.cur:sy;return c==="USD"||c==="EUR"?"fx:"+c:null}
   return null;
 }
 /* ---------- karne ekleri: kıyaslama, gerçek kazanç, alım alım durum ---------- */
@@ -2957,7 +3016,7 @@ function holdingDetail(pfId,h){
       ${h.fxAt?`<div><span>Alış günü kuru${h.fxAt.multi?" (ağırlıklı)":""}<br><small class="sub">${esc(h.fxAt.src||"")}${h.fxAt.pending?" · bazı alımların kuru bekleniyor":""}</small></span><span>USD ${fmtN(h.fxAt.USD,4)}${+h.fxAt.EUR?"<br>EUR "+fmtN(h.fxAt.EUR,4):""}</span></div>
       <div><span>${h.cur==="USD"?"TL maliyeti":"Dolar maliyeti"}</span><span>${h.cur==="USD"?fmt(costIn(h,"TRY"),"TRY"):fmt(costIn(h,"USD"),"USD")}</span></div>
       ${h.cur==="USD"?"":`<div><span>Dolar bazında kâr/zarar</span><span class="${(val*rate(S().base)/rate("USD"))>=costIn(h,"USD")?"pos-t":"neg-t"}">${fmt(val*rate(S().base)/rate("USD")-costIn(h,"USD"),"USD")}</span></div>`}`:fxWaiting(h)?`<div><span>Alış günü kuru</span><span style="font-family:var(--f-body)" class="sub">bekleniyor</span></div>`:""}`.trim();
-  openSheet(`<h3>${mkIcon(KIND_ICON[h.kind]||I.dots,KIND_COLOR[h.kind]||"--c7")}<span class="h3-t">${esc(h.name)}<small>${[h.symbol,KINDS[h.kind],h.broker].filter(Boolean).map(esc).join(" · ")}</small></span></h3>
+  openSheet(`<h3>${hAv(h).replace('class="hav','class="hav lg')}<span class="h3-t">${esc(h.name)}<small>${[h.symbol,KINDS[h.kind],h.broker].filter(Boolean).map(esc).join(" · ")}</small></span></h3>
     <div class="dsum"><div><span class="label">Değer</span><div class="dv num">${fmt(val)}</div></div><span class="chg ${pl>=0?"up":"down"}"><b class="num">${pl>=0?"▲":"▼"} ${fmt(Math.abs(pl))}</b><span class="num">%${fmtN(Math.abs(plp),1)}</span></span></div>
     ${(()=>{const tb=view.hTab||"ozet";return `<div class="seg full htabs noprint" role="tablist">${[["ozet","Özet"],["islem","İşlemler"+(tr.length?" ("+tr.length+")":"")],["analiz","Analiz"]].map(([k,l])=>`<button type="button" role="tab" data-htab="${k}" aria-pressed="${tb===k}" aria-selected="${tb===k}">${l}</button>`).join("")}</div>`})()}
     <div class="hpanel" data-hp="ozet" ${(view.hTab||"ozet")!=="ozet"?"hidden":""}>
