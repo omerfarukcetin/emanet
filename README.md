@@ -107,4 +107,7 @@ BIST 100 günlük kapanışları fiyat görevi tarafından `data/bench.json` dos
 "İşlem ekle" penceresindeki "Fişten doldur" düğmesi fişin fotoğrafını telefonda okur; fotoğraf cihazdan çıkmaz.
 Okuma için [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) ve Türkçe dil verisi `js/vendor/tesseract/` klasöründe depoyla birlikte gelir.
 
-BIST şirket logoları (`icons/bist/`), MIT lisanslı [Istanbul-Stock-Exchange--BIST--including-symbols-and-logos](https://github.com/ahmeterenodaci/Istanbul-Stock-Exchange--BIST--including-symbols-and-logos) setinden küçültülerek alınmıştır (lisans metni: `icons/bist/LICENSE.txt`). Logolar yalnızca hisseyi tanımak için gösterilir; markalar sahiplerine aittir.
+Hisse logoları yalnızca hisseyi tanımak için gösterilir; markalar sahiplerine aittir ve hiçbir şirketle bağ ya da onay ima edilmez.
+- BIST: [logohane](https://github.com/ogzhncnmr/logohane) (kod MIT; logolar sahiplerinin, kullanım koşulları `icons/bist/LOGOHANE-DISCLAIMER.md`) ve eksikler için MIT lisanslı [BIST logo seti](https://github.com/ahmeterenodaci/Istanbul-Stock-Exchange--BIST--including-symbols-and-logos) (`icons/bist/LICENSE.txt`).
+- ABD: S&P 500 şirketleri logohane'den, diğerleri [stock-icons](https://github.com/tdrmk/stock-icons) setinden.
+- Logolar oranları korunarak 96 piksel kareye yerleştirilip WebP'ye çevrilmiştir. Altın ve gümüş resimleri (`icons/metal/`) uygulamaya özel çizimdir.

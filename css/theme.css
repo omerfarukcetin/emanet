@@ -1631,3 +1631,8 @@ body.booting #main{opacity:.92}
 /* trend çizgileri alt alta hizalı dursun */
 .arow:has(>.hsp)>.vcell{min-width:112px}
 .rleg{max-width:460px}
+/* altın ve gümüş: külçe/sikke resmi */
+.hav.metal{background:color-mix(in srgb,#d4a537 16%,var(--surface))}
+.hav.metal.silver{background:color-mix(in srgb,#9aa4b2 18%,var(--surface))}
+.hav.metal img{width:88%;height:88%;display:block}
+.kbadge.metal img{width:26px;height:26px;display:block}
