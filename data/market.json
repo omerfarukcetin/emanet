@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T23:30:44.975Z",
+ "updatedAt": "2026-12-04T23:40:38.555Z",
  "fx": {
   "EUR": 55.2738,
   "USD": 50.9868,
@@ -32,11 +32,11 @@
   "gumus": 75.84,
   "hamit": 42319,
   "resat": 42319,
-  "resatAlis": 41860,
-  "resatSatis": 42319,
+  "resatAlis": 41020.13,
+  "resatSatis": 41662.13,
   "tam": 41338,
   "yarim": 20701,
-  "resatKaynak": "finans.truncgil.com",
+  "resatKaynak": "altin.in",
   "ayar22": 5928.17,
   "ayar18": 5070,
   "ayar14": 4613.1
@@ -138,15 +138,15 @@
    "pc": 10.09
   },
   "kripto:ETH": {
-   "p": 1407.56,
+   "p": 1422.96,
    "cur": "USD",
-   "t": "2026-12-04T23:29:48.000Z",
+   "t": "2026-12-04T23:40:19.000Z",
    "pc": 1611.68
   },
   "kripto:XRP": {
-   "p": 0.7085,
+   "p": 0.7272,
    "cur": "USD",
-   "t": "2026-12-04T23:29:14.000Z",
+   "t": "2026-12-04T23:40:20.000Z",
    "pc": 0.8507
   },
   "abd:SCHG": {
@@ -168,10 +168,8 @@
    "pc": 52.07
   }
  },
- "source": "finans.truncgil.com, Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "Reşat alış fiyatı altin.in'den okunamadı (altin.in 403); nisap için finans.truncgil.com fiyatı kullanıldı",
-  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ENR: fon fiyatı alınamadı (fetch failed)"
+  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
 }
