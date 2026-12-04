@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.37";
+const APP_VERSION="3.38";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -119,6 +119,13 @@ function normalize(s){
    s.zakatPaid.forEach(z=>{if(!z.pf)z.pf=pfFor(z.owner||mo)});
    const mp=(s.portfolios.find(p=>p.id===s.settings.mainPf)||s.portfolios[0]||{}).id;
    s.debts.forEach(d=>{if(!d.pf&&mp)d.pf=mp})}
+  /* takip listesindeki mükerrer kayıtlar: aynı kod iki kez, kripto adının yazıldığı kopya (ETHEREUM → ETH),
+     fon olarak da tutulan kodun hisse/ABD kopyası. Yalnızca takip listesinden düşer; varlıklara dokunulmaz. */
+  if(Array.isArray(s.follow)&&s.follow.length){const AL={BITCOIN:"BTC",ETHEREUM:"ETH",RIPPLE:"XRP",SOLANA:"SOL",DOGECOIN:"DOGE",CARDANO:"ADA",TETHER:"USDT"},seen=new Set(),has=new Set(s.follow.map(f=>f.k+":"+f.s));
+    (s.portfolios||[]).forEach(p=>(p.holdings||[]).forEach(h=>{if(h.symbol)has.add(h.kind+":"+String(h.symbol).toUpperCase().trim())}));
+    s.follow=s.follow.filter(f=>{const k=f.k+":"+f.s;if(seen.has(k))return false;seen.add(k);
+      if(f.k==="kripto"&&AL[f.s]&&has.has("kripto:"+AL[f.s]))return false;
+      if((f.k==="hisse"||f.k==="abd")&&(has.has("fon:"+f.s)||has.has("ppf:"+f.s)))return false;return true})}
   return s;
 }
 try{const c=localStorage.getItem(LS);if(c){state=normalize(JSON.parse(c));view.tab=state.settings.start||"ozet"}}catch(e){}

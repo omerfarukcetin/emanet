@@ -47,6 +47,12 @@ async function watchlist() {
       for (const r of rows) add(r.kind, r.symbol, r.cur);
     } catch (e) { errors.push("İzleme listesi okunamadı: " + e.message); }
   }
+  // mükerrer/eski kayıtlar: aynı kod fon olarak da izleniyorsa hisse/ABD kopyası, kripto adı yazılmış kopyalar (ETHEREUM → ETH) atlanır
+  const ALIAS = { BITCOIN: "BTC", ETHEREUM: "ETH", RIPPLE: "XRP", SOLANA: "SOL", AVALANCHE: "AVAX", DOGECOIN: "DOGE", CARDANO: "ADA", TETHER: "USDT" };
+  for (const [k, it] of [...items]) {
+    if ((it.kind === "hisse" || it.kind === "abd") && (items.has("fon:" + it.symbol) || items.has("ppf:" + it.symbol))) items.delete(k);
+    else if (it.kind === "kripto" && ALIAS[it.symbol] && items.has("kripto:" + ALIAS[it.symbol])) items.delete(k);
+  }
   return [...items.values()];
 }
 
