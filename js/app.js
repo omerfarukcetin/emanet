@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.38";
+const APP_VERSION="3.39";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -590,7 +590,7 @@ function tmapCard(hs,total){
     <div class="tm" style="aspect-ratio:${W}/${H}">${boxes}</div>
     <p class="sub calnote">Kutunun büyüklüğü varlığın portföydeki payı, rengi ${m==="day"?"bugünkü":"alıştan bu yana"} değişimdir. Dokununca varlık açılır.</p></section>`;
 }
-function commit(msg){snapshot();state.updatedAt=Date.now();lastLocalWrite=state.updatedAt;cacheLocal();applyPrefs();render();if(msg)toast(msg);scheduleSave();syncWatch()}
+function commit(msg){if(msg)buzz(14);snapshot();state.updatedAt=Date.now();lastLocalWrite=state.updatedAt;cacheLocal();applyPrefs();render();if(msg)toast(msg);scheduleSave();syncWatch()}
 function watchItems(){const seen={},out=[];state.portfolios.filter(p=>!/\(örnek\)/.test(p.name||"")).forEach(p=>p.holdings.forEach(h=>{if((+h.qty>0||(h.trades||[]).some(t=>t.type==="sell"))&&PRICED.includes(h.kind)&&h.symbol){const s=h.symbol.toUpperCase().trim(),k=h.kind+":"+s;if(/^[A-Z0-9.\-]{1,12}$/.test(s)&&!seen[k]){seen[k]=1;out.push({k:h.kind,s,c:h.cur})}}}));
   (state.follow||[]).forEach(f=>{const k=f.k+":"+f.s;if(!seen[k]){seen[k]=1;out.push({k:f.k,s:f.s,c:f.c})}});return out}
 /* İzlenen kodlar: giriş yapıldıysa ortak izleme listesine eklenir; fiyat işi (GitHub Actions) bu listeyi okur. */
@@ -2681,6 +2681,7 @@ function rAyarlar(){
     <div class="set-row"><div class="lbl"><b>Sade görünüm</b><small>Yİ-ÜFE, getiri karşılaştırması, hedef dağılım ve vergi raporu gizlenir; tutarlar, varlıklar ve bütçe kalır</small></div><label class="toggle"><input type="checkbox" id="simpleView" ${s.simple?"checked":""}><span></span></label></div>
     <div class="set-row"><div class="lbl"><b>Yazı boyutu</b></div>${seg("fontSize",[["s","Küçük"],["m","Normal"],["l","Büyük"],["xl","Çok büyük"]])}</div>
     ${tog("compact","Sıkı yerleşim","Kartlar arası boşluğu azaltır")}
+    ${"vibrate" in navigator?tog("haptic","Dokunuşta titreşim","Düğmelere basınca ve kayıtta çok kısa bir titreşim (Android)"):""}
     ${tog("hide","Tutarları gizle","Başkalarının yanında açarken")}
     <div class="set-row"><div class="lbl"><b>Açılış ekranı</b></div><select class="inline-in" style="text-align:left;font-family:var(--f-body);width:auto" id="startSel" data-act="startsel">${TABS.map(([k,l])=>`<option value="${k}" ${s.start===k?"selected":""}>${l}</option>`).join("")}</select></div>
   </div></section>`;
@@ -3830,6 +3831,9 @@ function sample(){
 }
 
 /* ---------- events ---------- */
+/* dokunuş hissi: destekleyen telefonlarda (Android) çok kısa titreşim. Ayarlardan kapatılabilir; iPhone tarayıcısı titreşimi desteklemez */
+function buzz(ms){try{if(state&&S().haptic!==false&&navigator.vibrate&&!reduceMotion())navigator.vibrate(ms||6)}catch(e){}}
+document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("button,[data-act],[data-tab],.toggle,[role=button]");if(t&&!t.disabled)buzz(5)},{passive:true});
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab],[data-act]");if(!t||t.closest("#sheet"))return;
   if(t.dataset.tab){view.tab=t.dataset.tab;render();window.scrollTo({top:0});if(view.tab==="ayarlar")setNavFix(0);return}

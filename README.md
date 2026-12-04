@@ -112,3 +112,5 @@ Hisse logoları yalnızca hisseyi tanımak için gösterilir; markalar sahipleri
 - Fonlar: kurucu portföy şirketinin bağlı olduğu grubun logosu (logohane).
 - ABD: S&P 500 şirketleri logohane'den, diğerleri [stock-icons](https://github.com/tdrmk/stock-icons) setinden.
 - Logolar oranları korunarak 96 piksel kareye yerleştirilip WebP'ye çevrilmiştir. Altın ve gümüş resimleri (`icons/metal/`) ile döviz banknot çizimleri (`icons/fx/`) uygulamaya özeldir; gerçek bir banknotun ya da paranın tasarımını kopyalamaz.
+
+Rakam yazı tipi: [Mona Sans](https://github.com/github/mona-sans) (SIL Open Font License 1.1, `fonts/MONA-SANS-OFL.txt`); yalnızca rakam, para işaretleri ve noktalama içeren küçük bir alt küme kullanılır.
