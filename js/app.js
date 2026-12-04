@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.39";
+const APP_VERSION="3.40";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -579,7 +579,9 @@ function squarify(items,x,y,w,h){const out=[];let L=items.slice();
     L=L.slice(i)}
   return out}
 function tmapCard(hs,total){
-  const list=hs.filter(h=>hVal(h)>0&&!CASH_KINDS.includes(h.kind));if(list.length<2)return"";
+  /* hangi türler kutuda olsun: varsayılan olarak BES dışarıda (uzun vadeli, günlük değişimi yok); türlere dokunarak eklenip çıkarılır */
+  const all=hs.filter(h=>hVal(h)>0&&!CASH_KINDS.includes(h.kind)),ex=Array.isArray(S().tmEx)?S().tmEx:["bes"],kinds=[...new Set(all.map(h=>h.kind))];
+  const list=all.filter(h=>!ex.includes(h.kind));if(all.length<2)return"";
   const m=view.tmMode||"day",W=100,H=62,T=list.reduce((a,h)=>a+hVal(h),0);
   const items=list.map(h=>{const x=cellData([h],total),p=m==="day"?(x.day?x.day.pct:null):x.tot.pct;return{o:h,a:hVal(h)/T*W*H,p,v:hVal(h)}}).sort((a,b)=>b.a-a.a);
   const R=squarify(items,0,0,W,H),lim=m==="day"?3:40,hide=S().hide;
@@ -587,7 +589,8 @@ function tmapCard(hs,total){
       big=r.w>13&&r.h/H*100>30,mid=r.w>7.5&&r.h/H*100>13,sy=(r.o.symbol||r.o.name||"").toUpperCase();
     return `<button class="tm-b${Math.abs(p||0)/lim>.55?" strong":""}" data-act="edit-h" data-id="${r.o.id}" data-pf="${r.o._pf?r.o._pf.id:view.pf}" style="left:${r.x.toFixed(3)}%;top:${(r.y/H*100).toFixed(3)}%;width:${r.w.toFixed(3)}%;height:${(r.h/H*100).toFixed(3)}%;--tb:${c}" title="${esc(r.o.name)} · ${p==null?"—":fmtPct(p)}" aria-label="${esc(r.o.name)}, payı %${fmtN(r.v/T*100,1)}, ${p==null?"değişim yok":fmtPct(p)}">${mid?`<b>${esc(sy.slice(0,big?10:6))}</b>`:""}${mid&&p!=null?`<small class="num">${fmtPct(p)}</small>`:""}${big&&!hide?`<em class="num">${fmt(r.v,null,{dec:0})}</em>`:""}</button>`}).join("");
   return `<section class="card tmap"><div class="sec" style="margin-bottom:10px"><h2>Kutu grafiği</h2><div class="seg" role="group" aria-label="Renk">${[["day","Günlük"],["total","Toplam"]].map(([k,l])=>`<button data-act="tmmode" data-k="${k}" aria-pressed="${m===k}">${l}</button>`).join("")}</div></div>
-    <div class="tm" style="aspect-ratio:${W}/${H}">${boxes}</div>
+    ${kinds.length>1?`<div class="tm-k" role="group" aria-label="Kutuda gösterilecek türler">${kinds.map(k=>`<button class="chip sm${ex.includes(k)?"":" on"}" data-act="tmkind" data-k="${k}" aria-pressed="${!ex.includes(k)}"><i style="background:var(${KIND_COLOR[k]||"--c7"})"></i>${esc((KINDS[k]||k).replace(/\s*\(.*\)/,""))}</button>`).join("")}</div>`:""}
+    ${list.length?`<div class="tm" style="aspect-ratio:${W}/${H}">${boxes}</div>`:`<div class="sub" style="padding:18px 0;text-align:center">Gösterilecek tür seçilmedi. Yukarıdan en az birini seç.</div>`}
     <p class="sub calnote">Kutunun büyüklüğü varlığın portföydeki payı, rengi ${m==="day"?"bugünkü":"alıştan bu yana"} değişimdir. Dokununca varlık açılır.</p></section>`;
 }
 function commit(msg){if(msg)buzz(14);snapshot();state.updatedAt=Date.now();lastLocalWrite=state.updatedAt;cacheLocal();applyPrefs();render();if(msg)toast(msg);scheduleSave();syncWatch()}
@@ -3927,6 +3930,7 @@ document.addEventListener("click",e=>{
   if(a==="plcalm"){const t0=todayISO().slice(0,7),[y,m]=(view.calM||t0).split("-").map(Number),d=new Date(y,m-1+(+t.dataset.k),1);view.calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;view.calSel=null;render();return}
   if(a==="plday"){view.calSel=t.dataset.k;render();return}
   if(a==="tmmode"){view.tmMode=t.dataset.k;render();return}
+  if(a==="tmkind"){const k=t.dataset.k,ex=Array.isArray(S().tmEx)?S().tmEx.slice():["bes"],i=ex.indexOf(k);if(i>=0)ex.splice(i,1);else ex.push(k);S().tmEx=ex;commit();return}
   if(a==="hrange"){view.hRange=t.dataset.k==="all"?"all":+t.dataset.k;render();return}
   if(a==="csv-h")return exportCSV("varliklar");
   if(a==="csv-t")return exportCSV("islemler");

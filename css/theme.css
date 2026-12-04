@@ -1699,3 +1699,12 @@ button:active:not(:disabled),.btn:active,[role=button]:active,[data-act]:active:
 .nav button:active:not(:disabled){transform:scale(.9)}
 .fab:active{transform:scale(.92)}
 @media (prefers-reduced-motion:reduce){button,.btn,[data-act],[role=button],.chip,.nav button,.fab{transition:none}button:active,.btn:active,[data-act]:active,[role=button]:active,.chip:active,.fab:active,.nav button:active{transform:none!important}}
+/* kutu grafiği: tür seçimi */
+.tm-k{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tm-k .chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;padding:5px 10px;opacity:.55}
+.tm-k .chip.on{opacity:1}
+.tm-k .chip:not(.on){text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--fg) 40%,transparent)}
+.tm-k .chip i{width:8px;height:8px;border-radius:3px;flex:none}
+.tm-k .chip,.tm-k .chip.on{background:var(--surface-2);color:var(--fg);border-color:transparent;box-shadow:none}
+.tm-k .chip:not(.on){background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.tm-b small{white-space:nowrap}
