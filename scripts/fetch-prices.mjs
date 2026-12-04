@@ -202,13 +202,23 @@ function parseDay(v) {
 }
 const rowsOf = d => Array.isArray(d) ? d : Array.isArray(d?.resultList) ? d.resultList : Array.isArray(d?.data) ? d.data : d?.resultList && typeof d.resultList === "object" ? [d.resultList] : [];
 const field = (r, re) => { const k = Object.keys(r || {}).find(k => re.test(k)); return k ? r[k] : undefined; };
+// fonun tam adı (kurucu kurum adıyla başlar, ör. "AK PORTFÖY ..."): uygulama fonun yanında kurumun logosunu gösterir
+const fundTitle = r => { const v = field(r, /unvan/i) ?? field(r, /^fon_?ad[iı]?$|^fonname$|^title$/i); return typeof v === "string" && v.trim().length > 3 ? v.trim().replace(/\s+/g, " ").slice(0, 120) : ""; };
+let titleCalls = 0;
+async function fundInfoTitle(code) {
+  if (titleCalls >= 4) return "";
+  titleCalls++; await sleep(1100);
+  try { const info = await tefasPost("fonBilgiGetir", { fonKodu: code, dil: "TR" }); for (const r of rowsOf(info)) { const n = fundTitle(r); if (n) return n; } } catch { /* ad zorunlu değil */ }
+  return "";
+}
 async function tefas(code) {
   const d = await tefasPost("fonFiyatBilgiGetir", { fonKodu: code, dil: "TR", periyod: 1 });
   const rows = rowsOf(d).map((r, i) => ({ p: num(field(r, /^fiyat$/i) ?? field(r, /fiyat|price/i)), d: parseDay(field(r, /tarih|date/i)), i })).filter(r => r.p > 0);
   if (rows.length) {
     const dated = rows.filter(r => r.d).sort((a, b) => b.d - a.d);
     const best = dated[0] || rows[rows.length - 1], prevRow = dated[1];
-    return { p: best.p, pc: prevRow ? prevRow.p : 0, cur: "TRY", t: (best.d || new Date()).toISOString().slice(0, 10) };
+    const r0 = rowsOf(d)[0], n = fundTitle(r0);
+    return { p: best.p, pc: prevRow ? prevRow.p : 0, cur: "TRY", t: (best.d || new Date()).toISOString().slice(0, 10), ...(n ? { n } : {}) };
   }
   // yedek: fon özet bilgisi içindeki son fiyat
   await sleep(1100);
@@ -242,7 +252,8 @@ if (funds.length) {
     const key = it.kind + ":" + it.symbol;
     try {
       const q = await tefas(it.symbol);
-      if (sane(q.p, quotes[key]?.p)) { quotes[key] = { p: +q.p.toFixed(6), cur: "TRY", t: q.t, ...(q.pc > 0 ? { pc: +q.pc.toFixed(6) } : {}) }; sources.add("TEFAS"); }
+      const n = q.n || quotes[key]?.n || await fundInfoTitle(it.symbol);
+      if (sane(q.p, quotes[key]?.p)) { quotes[key] = { p: +q.p.toFixed(6), cur: "TRY", t: q.t, ...(q.pc > 0 ? { pc: +q.pc.toFixed(6) } : {}), ...(n ? { n } : {}) }; sources.add("TEFAS"); }
       else errors.push(`${it.symbol}: fon fiyatı önceki değerden çok farklı (${q.p}), kaydedilmedi`);
       row = 0;
     } catch (e) {

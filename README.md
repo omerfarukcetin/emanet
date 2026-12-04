@@ -109,5 +109,6 @@ Okuma için [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) 
 
 Hisse logoları yalnızca hisseyi tanımak için gösterilir; markalar sahiplerine aittir ve hiçbir şirketle bağ ya da onay ima edilmez.
 - BIST: [logohane](https://github.com/ogzhncnmr/logohane) (kod MIT; logolar sahiplerinin, kullanım koşulları `icons/bist/LOGOHANE-DISCLAIMER.md`) ve eksikler için MIT lisanslı [BIST logo seti](https://github.com/ahmeterenodaci/Istanbul-Stock-Exchange--BIST--including-symbols-and-logos) (`icons/bist/LICENSE.txt`).
+- Fonlar: kurucu portföy şirketinin bağlı olduğu grubun logosu (logohane).
 - ABD: S&P 500 şirketleri logohane'den, diğerleri [stock-icons](https://github.com/tdrmk/stock-icons) setinden.
 - Logolar oranları korunarak 96 piksel kareye yerleştirilip WebP'ye çevrilmiştir. Altın ve gümüş resimleri (`icons/metal/`) ile döviz banknot çizimleri (`icons/fx/`) uygulamaya özeldir; gerçek bir banknotun ya da paranın tasarımını kopyalamaz.
