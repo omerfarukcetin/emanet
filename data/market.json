@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-07T00:20:28.677Z",
+ "updatedAt": "2026-12-07T00:30:53.932Z",
  "fx": {
-  "EUR": 55.3119,
-  "USD": 51.0277,
-  "GBP": 66.355,
-  "CHF": 59.8425,
+  "EUR": 55.3026,
+  "USD": 51.0223,
+  "GBP": 66.3455,
+  "CHF": 59.8221,
   "JPY": 0.316653,
   "RUB": 0.6122,
   "SAR": 13.587,
-  "AED": 13.8971,
-  "CAD": 35.8869,
-  "AUD": 33.6221,
-  "CNY": 7.6555,
-  "DKK": 7.3934,
-  "SEK": 4.9213,
-  "NOK": 5.1457,
+  "AED": 13.8973,
+  "CAD": 35.8767,
+  "AUD": 33.6145,
+  "CNY": 7.6558,
+  "DKK": 7.3922,
+  "SEK": 4.9186,
+  "NOK": 5.1447,
   "KWD": 164.2108,
-  "QAR": 14.5872,
-  "AZN": 30.0163,
-  "GEL": 19.7399,
+  "QAR": 14.5874,
+  "AZN": 30.0131,
+  "GEL": 19.7378,
   "BGN": 28.9337,
-  "RON": 10.3345,
+  "RON": 10.3329,
   "KZT": 0.1116
  },
  "gold": {
-  "ata": 42352,
+  "ata": 42394,
   "aziz": null,
-  "ceyrek": 10422,
-  "cumhuriyet": 42352,
-  "gram": 6261.02,
-  "gumus": 77.33,
-  "hamit": 42352,
-  "resat": 42352,
-  "resatAlis": 41355.07,
-  "resatSatis": 41903.07,
-  "tam": 41402,
-  "yarim": 20717,
+  "ceyrek": 10432,
+  "cumhuriyet": 42394,
+  "gram": 6267.77,
+  "gumus": 77.5,
+  "hamit": 42394,
+  "resat": 42394,
+  "resatAlis": 41406.99,
+  "resatSatis": 41956,
+  "tam": 41443,
+  "yarim": 20737,
   "resatKaynak": "altin.in",
-  "ayar22": 5932.71,
+  "ayar22": 5938.67,
   "ayar18": 5030,
-  "ayar14": 4616.23
+  "ayar14": 4620.36
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 10.09
   },
   "kripto:ETH": {
-   "p": 1430.8,
+   "p": 1429.18,
    "cur": "USD",
-   "t": "2026-12-07T00:20:09.000Z",
+   "t": "2026-12-07T00:30:19.000Z",
    "pc": 1431.05
   },
   "kripto:XRP": {
-   "p": 0.7747,
+   "p": 0.7737,
    "cur": "USD",
-   "t": "2026-12-07T00:20:14.000Z",
+   "t": "2026-12-07T00:30:17.000Z",
    "pc": 0.7701
   },
   "abd:SCHG": {
@@ -170,6 +170,7 @@
  },
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "KPA: fon fiyatı alınamadı (fetch failed)"
  ]
 }
