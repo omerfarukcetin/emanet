@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-07T23:20:25.162Z",
+ "updatedAt": "2026-12-07T23:31:02.189Z",
  "fx": {
-  "EUR": 55.5633,
+  "EUR": 55.5542,
   "USD": 51.0411,
-  "GBP": 66.4393,
-  "CHF": 59.8654,
+  "GBP": 66.4096,
+  "CHF": 59.8684,
   "JPY": 0.318027,
   "RUB": 0.6138,
-  "SAR": 13.6013,
-  "AED": 13.9042,
-  "CAD": 35.8184,
-  "AUD": 33.6055,
+  "SAR": 13.6014,
+  "AED": 13.9025,
+  "CAD": 35.8166,
+  "AUD": 33.6011,
   "CNY": 7.6513,
-  "DKK": 7.4247,
-  "SEK": 4.9448,
-  "NOK": 5.1608,
-  "KWD": 164.7542,
-  "QAR": 14.0091,
+  "DKK": 7.4252,
+  "SEK": 4.9455,
+  "NOK": 5.1612,
+  "KWD": 164.7469,
+  "QAR": 14.0074,
   "AZN": 30.0242,
-  "GEL": 19.707,
+  "GEL": 19.7074,
   "BGN": 28.9337,
-  "RON": 10.3818,
+  "RON": 10.3821,
   "KZT": 0.1108
  },
  "gold": {
-  "ata": 41998,
+  "ata": 42049,
   "aziz": null,
-  "ceyrek": 10335,
-  "cumhuriyet": 41998,
-  "gram": 6218.6,
-  "gumus": 74.72,
-  "hamit": 41998,
-  "resat": 41998,
-  "resatAlis": 41055.71,
-  "resatSatis": 41591.71,
-  "tam": 41025,
-  "yarim": 20544,
+  "ceyrek": 10347,
+  "cumhuriyet": 42049,
+  "gram": 6224.9,
+  "gumus": 74.92,
+  "hamit": 42049,
+  "resat": 42049,
+  "resatAlis": 41096.43,
+  "resatSatis": 41632.41,
+  "tam": 41075,
+  "yarim": 20569,
   "resatKaynak": "altin.in",
-  "ayar22": 5882.73,
-  "ayar18": 5035,
-  "ayar14": 4581.68
+  "ayar22": 5889.88,
+  "ayar18": 5040,
+  "ayar14": 4586.62
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.68
   },
   "kripto:ETH": {
-   "p": 1458.67,
+   "p": 1458.8,
    "cur": "USD",
-   "t": "2026-12-07T23:20:02.000Z",
+   "t": "2026-12-07T23:30:09.000Z",
    "pc": 1431.05
   },
   "kripto:XRP": {
-   "p": 0.7942,
+   "p": 0.7947,
    "cur": "USD",
-   "t": "2026-12-07T23:20:12.000Z",
+   "t": "2026-12-07T23:30:11.000Z",
    "pc": 0.7701
   },
   "abd:SCHG": {
@@ -170,6 +170,7 @@
  },
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "GSP: fon fiyatı alınamadı (fetch failed)"
  ]
 }
