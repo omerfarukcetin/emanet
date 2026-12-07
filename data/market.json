@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-07T01:20:26.838Z",
+ "updatedAt": "2026-12-07T01:31:14.895Z",
  "fx": {
-  "EUR": 55.3597,
-  "USD": 51.0232,
-  "GBP": 66.4125,
-  "CHF": 59.9004,
+  "EUR": 55.3543,
+  "USD": 51.0238,
+  "GBP": 66.4026,
+  "CHF": 59.873,
   "JPY": 0.316653,
   "RUB": 0.6122,
   "SAR": 13.5955,
   "AED": 13.8978,
-  "CAD": 35.8788,
-  "AUD": 33.5529,
-  "CNY": 7.655,
-  "DKK": 7.3965,
-  "SEK": 4.9193,
-  "NOK": 5.1451,
+  "CAD": 35.8741,
+  "AUD": 33.5533,
+  "CNY": 7.6548,
+  "DKK": 7.3952,
+  "SEK": 4.9181,
+  "NOK": 5.1442,
   "KWD": 164.3295,
   "QAR": 14.5767,
-  "AZN": 30.0136,
-  "GEL": 19.7382,
+  "AZN": 30.014,
+  "GEL": 19.7384,
   "BGN": 28.9337,
-  "RON": 10.3381,
+  "RON": 10.3371,
   "KZT": 0.1115
  },
  "gold": {
-  "ata": 41822,
+  "ata": 41952,
   "aziz": null,
-  "ceyrek": 10291,
-  "cumhuriyet": 41822,
-  "gram": 6181.49,
-  "gumus": 75.45,
-  "hamit": 41822,
-  "resat": 41822,
-  "resatAlis": 40831.28,
-  "resatSatis": 41372.17,
-  "tam": 40884,
-  "yarim": 20458,
+  "ceyrek": 10323,
+  "cumhuriyet": 41952,
+  "gram": 6201.07,
+  "gumus": 76.04,
+  "hamit": 41952,
+  "resat": 41952,
+  "resatAlis": 40950.46,
+  "resatSatis": 41493.44,
+  "tam": 41011,
+  "yarim": 20521,
   "resatKaynak": "altin.in",
-  "ayar22": 5858.23,
+  "ayar22": 5876.25,
   "ayar18": 5030,
-  "ayar14": 4564.73
+  "ayar14": 4577.19
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 10.09
   },
   "kripto:ETH": {
-   "p": 1433.15,
+   "p": 1429.35,
    "cur": "USD",
-   "t": "2026-12-07T01:20:10.000Z",
+   "t": "2026-12-07T01:30:16.000Z",
    "pc": 1431.05
   },
   "kripto:XRP": {
-   "p": 0.769,
+   "p": 0.7665,
    "cur": "USD",
-   "t": "2026-12-07T01:20:14.000Z",
+   "t": "2026-12-07T01:30:18.000Z",
    "pc": 0.7701
   },
   "abd:SCHG": {
@@ -170,6 +170,8 @@
  },
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "KLU: fon fiyatı alınamadı (fetch failed)",
+  "ZPO: fon fiyatı alınamadı (fetch failed)"
  ]
 }
