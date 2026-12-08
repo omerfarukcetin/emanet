@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-08T06:30:52.344Z",
+ "updatedAt": "2026-12-08T06:40:39.215Z",
  "fx": {
-  "EUR": 55.5586,
-  "USD": 51.0558,
-  "GBP": 66.3781,
-  "CHF": 59.8404,
+  "EUR": 55.5664,
+  "USD": 51.0572,
+  "GBP": 66.3796,
+  "CHF": 59.8446,
   "JPY": 0.318027,
   "RUB": 0.6113,
-  "SAR": 13.5985,
-  "AED": 13.9055,
-  "CAD": 35.8068,
-  "AUD": 33.5641,
+  "SAR": 13.6004,
+  "AED": 13.9063,
+  "CAD": 35.8095,
+  "AUD": 33.5752,
   "CNY": 7.6515,
-  "DKK": 7.4289,
-  "SEK": 4.953,
-  "NOK": 5.1622,
+  "DKK": 7.428,
+  "SEK": 4.9505,
+  "NOK": 5.1606,
   "KWD": 164.7958,
-  "QAR": 14.557,
-  "AZN": 30.0328,
-  "GEL": 19.7127,
+  "QAR": 14.5578,
+  "AZN": 30.0336,
+  "GEL": 19.7132,
   "BGN": 28.9337,
-  "RON": 10.3859,
-  "KZT": 0.1106
+  "RON": 10.3854,
+  "KZT": 0.1105
  },
  "gold": {
-  "ata": 41960,
+  "ata": 41946,
   "aziz": null,
-  "ceyrek": 10318,
-  "cumhuriyet": 41960,
-  "gram": 6214.93,
-  "gumus": 75.25,
-  "hamit": 41960,
-  "resat": 41960,
-  "resatAlis": 40878.26,
-  "resatSatis": 41539.09,
-  "tam": 40957,
-  "yarim": 20573,
+  "ceyrek": 10314,
+  "cumhuriyet": 41946,
+  "gram": 6213.12,
+  "gumus": 75.35,
+  "hamit": 41946,
+  "resat": 41946,
+  "resatAlis": 40860.05,
+  "resatSatis": 41512.05,
+  "tam": 40943,
+  "yarim": 20565,
   "resatKaynak": "altin.in",
-  "ayar22": 5873.17,
+  "ayar22": 5870.88,
   "ayar18": 5025,
-  "ayar14": 4575.06
+  "ayar14": 4573.48
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.68
   },
   "kripto:ETH": {
-   "p": 1452.79,
+   "p": 1452.28,
    "cur": "USD",
-   "t": "2026-12-08T06:30:17.000Z",
+   "t": "2026-12-08T06:40:13.000Z",
    "pc": 1441.98
   },
   "kripto:XRP": {
-   "p": 0.7963,
+   "p": 0.7954,
    "cur": "USD",
-   "t": "2026-12-08T06:30:21.000Z",
+   "t": "2026-12-08T06:40:08.000Z",
    "pc": 0.7878
   },
   "abd:SCHG": {
@@ -170,7 +170,6 @@
  },
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ZPO: fon fiyatı alınamadı (fetch failed)"
+  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
 }
