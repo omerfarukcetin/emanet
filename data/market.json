@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-08T10:20:29.178Z",
+ "updatedAt": "2026-12-08T10:31:46.366Z",
  "fx": {
-  "EUR": 55.4631,
-  "USD": 51.0507,
-  "GBP": 66.4221,
-  "CHF": 59.7511,
+  "EUR": 55.4341,
+  "USD": 51.021,
+  "GBP": 66.253295,
+  "CHF": 59.870451,
   "JPY": 0.318027,
   "RUB": 0.6142,
   "SAR": 13.5988,
   "AED": 13.9044,
-  "CAD": 35.8179,
-  "AUD": 33.5867,
-  "CNY": 7.6506,
-  "DKK": 7.4165,
-  "SEK": 4.9353,
-  "NOK": 5.1648,
+  "CAD": 35.887318,
+  "AUD": 33.632828,
+  "CNY": 7.65426,
+  "DKK": 7.417568,
+  "SEK": 4.943321,
+  "NOK": 5.159578,
   "KWD": 164.777,
   "QAR": 14.5558,
   "AZN": 30.0298,
   "GEL": 19.7107,
   "BGN": 28.9337,
-  "RON": 10.3668,
+  "RON": 10.363382,
   "KZT": 0.1102
  },
  "gold": {
@@ -51,13 +51,13 @@
   "hisse:SOKE": {
    "p": 6.23,
    "cur": "TRY",
-   "t": "2026-12-08T10:04:45.000Z",
+   "t": "2026-12-08T10:15:50.000Z",
    "pc": 6.23
   },
   "hisse:BALSU": {
-   "p": 5.72,
+   "p": 5.78,
    "cur": "TRY",
-   "t": "2026-12-08T10:05:06.000Z",
+   "t": "2026-12-08T10:16:25.000Z",
    "pc": 5.86
   },
   "ppf:KLU": {
@@ -101,9 +101,9 @@
    "pc": 35.71
   },
   "hisse:OPT25": {
-   "p": 43.65,
+   "p": 43.71,
    "cur": "TRY",
-   "t": "2026-12-08T10:00:55.000Z",
+   "t": "2026-12-08T10:13:30.000Z",
    "pc": 44.15
   },
   "fon:KPA": {
@@ -114,21 +114,21 @@
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
-   "p": 7.95,
+   "p": 7.98,
    "cur": "TRY",
-   "t": "2026-12-08T10:05:13.000Z",
+   "t": "2026-12-08T10:16:30.000Z",
    "pc": 7.68
   },
   "hisse:BIMAS": {
-   "p": 369.25,
+   "p": 368.75,
    "cur": "TRY",
-   "t": "2026-12-08T10:05:17.000Z",
+   "t": "2026-12-08T10:16:29.000Z",
    "pc": 365.75
   },
   "hisse:FROTO": {
-   "p": 64,
+   "p": 64.15,
    "cur": "TRY",
-   "t": "2026-12-08T10:05:16.000Z",
+   "t": "2026-12-08T10:16:30.000Z",
    "pc": 65
   },
   "abd:OWL": {
@@ -138,15 +138,15 @@
    "pc": 9.68
   },
   "kripto:ETH": {
-   "p": 1444.88,
+   "p": 1444.54,
    "cur": "USD",
-   "t": "2026-12-08T10:20:15.000Z",
+   "t": "2026-12-08T10:31:31.000Z",
    "pc": 1441.98
   },
   "kripto:XRP": {
-   "p": 0.7944,
+   "p": 0.7926,
    "cur": "USD",
-   "t": "2026-12-08T10:20:12.000Z",
+   "t": "2026-12-08T10:31:26.000Z",
    "pc": 0.7878
   },
   "abd:SCHG": {
@@ -168,8 +168,9 @@
    "pc": 50.89
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
  "errors": [
+  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
 }
