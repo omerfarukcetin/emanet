@@ -1848,3 +1848,8 @@ button,.btn,.chip,.nav button{transition-duration:.1s}
 /* varlık sayfası düğmeleri: Al birincil, Sat ikincil (açık kobalt), Düzenle üçüncül */
 #hSell{background:var(--acc-cont);color:var(--on-acc-cont)}
 #hEdit,.actions.eq .btn:not(.primary):not(#hSell){background:var(--surface-2)}
+/* başlıklar bir kademe küçük (yazı boyutu ayarıyla birlikte büyür/küçülür) */
+.card h2,.sec-h,.sec h2,.foldh h2{font-size:.94rem;line-height:1.35;font-weight:650;letter-spacing:-.005em}
+.brand h1{font-size:1.125rem;line-height:1.35}
+.sheet h3{font-size:1.06rem;line-height:1.35}
+.hero .big{font-size:clamp(1.6rem,7vw,2rem)}
