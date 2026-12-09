@@ -1,5 +1,5 @@
 /* Emanet servis çalışanı: çevrimiçiyken her zaman en güncel dosyayı alır, çevrimdışıyken önbellekten açar. */
-const V = "emanet-v84";
+const V = "emanet-v85";
 const NC = "emanet-notif";   // gün sonu bildirimi için cihazda tutulan küçük kayıt; sürüm değişince silinmez
 const SHELL = ["./", "index.html", "css/base.css", "css/theme.css", "js/config.js", "js/vendor/supabase.js", "js/app.js",
   "fonts/plus-jakarta-sans-latin.woff2", "fonts/plus-jakarta-sans-latin-ext.woff2", "icons/icon-64.png", "icons/icon-192.png", "icons/badge-96.png", "manifest.webmanifest", "data/ufe.json", "data/tufe.json", "data/market.json"];
@@ -12,7 +12,8 @@ self.addEventListener("fetch", e => {
   e.respondWith((async () => {
     const cache = await caches.open(V);
     try {
-      const res = await Promise.race([fetch(req), new Promise((_, rej) => setTimeout(() => rej(new Error("zaman aşımı")), 6000))]);
+      // cache:"no-cache": tarayıcının 10 dakikalık önbelleği atlanır, dosya değişmediyse sunucu kısa "değişmedi" cevabı verir (yeni sürüm hemen gelir)
+      const res = await Promise.race([fetch(req.mode === "navigate" ? req : new Request(req, { cache: "no-cache" })), new Promise((_, rej) => setTimeout(() => rej(new Error("zaman aşımı")), 6000))]);
       if (res && res.ok) cache.put(key, res.clone());
       return res;
     } catch (err) {
