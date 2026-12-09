@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-09T03:20:26.843Z",
+ "updatedAt": "2026-12-09T03:30:52.864Z",
  "fx": {
-  "EUR": 55.5884,
-  "USD": 51.0794,
-  "GBP": 66.5662,
-  "CHF": 59.742,
+  "EUR": 55.5585,
+  "USD": 51.0796,
+  "GBP": 66.5628,
+  "CHF": 59.7422,
   "JPY": 0.3183,
   "RUB": 0.6215,
   "SAR": 13.6067,
   "AED": 13.9128,
-  "CAD": 35.8804,
-  "AUD": 33.7022,
-  "CNY": 7.6523,
-  "DKK": 7.4285,
-  "SEK": 4.9395,
-  "NOK": 5.1824,
+  "CAD": 35.8781,
+  "AUD": 33.687,
+  "CNY": 7.6517,
+  "DKK": 7.4281,
+  "SEK": 4.9386,
+  "NOK": 5.1821,
   "KWD": 164.863,
   "QAR": 14.5563,
   "AZN": 30.0464,
-  "GEL": 19.7218,
+  "GEL": 19.7219,
   "BGN": 28.9337,
-  "RON": 10.3784,
+  "RON": 10.3782,
   "KZT": 0.1098
  },
  "gold": {
-  "ata": 41811,
+  "ata": 41698,
   "aziz": null,
-  "ceyrek": 10281,
-  "cumhuriyet": 41811,
-  "gram": 6193.15,
-  "gumus": 74.38,
-  "hamit": 41811,
-  "resat": 41811,
-  "resatAlis": 40794.1,
-  "resatSatis": 41417.1,
-  "tam": 40812,
-  "yarim": 20500,
+  "ceyrek": 10253,
+  "cumhuriyet": 41698,
+  "gram": 6177.49,
+  "gumus": 73.99,
+  "hamit": 41698,
+  "resat": 41698,
+  "resatAlis": 40710.52,
+  "resatSatis": 41331.49,
+  "tam": 40701,
+  "yarim": 20444,
   "resatKaynak": "altin.in",
-  "ayar22": 5851.92,
-  "ayar18": 5015,
-  "ayar14": 4560.37
+  "ayar22": 5836.64,
+  "ayar18": 5005,
+  "ayar14": 4549.81
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.15
   },
   "kripto:ETH": {
-   "p": 1414.1,
+   "p": 1404.36,
    "cur": "USD",
-   "t": "2026-12-09T03:20:13.000Z",
+   "t": "2026-12-09T03:30:20.000Z",
    "pc": 1428.61
   },
   "kripto:XRP": {
-   "p": 0.7835,
+   "p": 0.781,
    "cur": "USD",
-   "t": "2026-12-09T03:20:15.000Z",
+   "t": "2026-12-09T03:30:16.000Z",
    "pc": 0.7889
   },
   "abd:SCHG": {
@@ -170,6 +170,7 @@
  },
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "KPA: fon fiyatı alınamadı (fetch failed)"
  ]
 }
