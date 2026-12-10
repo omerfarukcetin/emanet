@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-10T01:00:42.390Z",
+ "updatedAt": "2026-12-10T01:10:31.890Z",
  "fx": {
-  "EUR": 55.7644,
-  "USD": 51.0976,
-  "GBP": 66.955,
-  "CHF": 59.8868,
+  "EUR": 55.7505,
+  "USD": 51.1039,
+  "GBP": 66.9271,
+  "CHF": 59.8755,
   "JPY": 0.3192,
   "RUB": 0.6244,
   "SAR": 13.61,
-  "AED": 13.9177,
-  "CAD": 35.7552,
-  "AUD": 33.7014,
-  "CNY": 7.6569,
-  "DKK": 7.4413,
-  "SEK": 4.9456,
-  "NOK": 5.2,
+  "AED": 13.9188,
+  "CAD": 35.7494,
+  "AUD": 33.6826,
+  "CNY": 7.6582,
+  "DKK": 7.4405,
+  "SEK": 4.9435,
+  "NOK": 5.1967,
   "KWD": 164.9375,
-  "QAR": 14.5656,
-  "AZN": 30.0574,
-  "GEL": 19.7288,
+  "QAR": 14.5667,
+  "AZN": 30.0611,
+  "GEL": 19.7312,
   "BGN": 28.9337,
-  "RON": 10.4013,
+  "RON": 10.4,
   "KZT": 0.1091
  },
  "gold": {
-  "ata": 42417,
+  "ata": 42270,
   "aziz": null,
-  "ceyrek": 10398,
-  "cumhuriyet": 42417,
-  "gram": 6269.87,
-  "gumus": 76.68,
-  "hamit": 42417,
-  "resat": 42417,
-  "resatAlis": 41088.96,
-  "resatSatis": 41829.95,
-  "tam": 41340,
-  "yarim": 20765,
+  "ceyrek": 10362,
+  "cumhuriyet": 42270,
+  "gram": 6247.7,
+  "gumus": 75.97,
+  "hamit": 42270,
+  "resat": 42270,
+  "resatAlis": 40950.02,
+  "resatSatis": 41688.02,
+  "tam": 41196,
+  "yarim": 20693,
   "resatKaynak": "altin.in",
-  "ayar22": 5936.71,
-  "ayar18": 5060,
-  "ayar14": 4619
+  "ayar22": 5916.32,
+  "ayar18": 5045,
+  "ayar14": 4604.9
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.22
   },
   "kripto:ETH": {
-   "p": 1496.49,
+   "p": 1494.93,
    "cur": "USD",
-   "t": "2026-12-10T00:59:25.000Z",
+   "t": "2026-12-10T01:10:15.000Z",
    "pc": 1509.8
   },
   "kripto:XRP": {
    "p": 0.8079,
    "cur": "USD",
-   "t": "2026-12-10T00:59:23.000Z",
+   "t": "2026-12-10T01:10:19.000Z",
    "pc": 0.8157
   },
   "abd:SCHG": {
@@ -168,7 +168,7 @@
    "pc": 50.55
   }
  },
- "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
