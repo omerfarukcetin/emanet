@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.46";
+const APP_VERSION="3.47";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -541,7 +541,34 @@ function histCard(ids,title){
    Her kayıt günü için: (değer − maliyet) farkının bir önceki kayda göre değişimi + o aralıkta yapılan satışların gerçekleşen kârı.
    Böylece alım yapmak ya da satmak "kazandım/kaybettim" gibi görünmez. Uygulamanın açılmadığı günler boş kalır;
    arada boş gün varsa değişim, açıldığı ilk güne yazılır. Nakit ve mevduat dahil değildir. */
-function plDays(ids){
+/* günlük kapanışlardan kâr/zarar: her gün için Σ (o günün başındaki adet × fiyat farkı × kur).
+   Adet, bugünkü adetten o günden sonraki alım-satımlar geri alınarak bulunur; böylece alım ve satış kâr/zarar sayılmaz.
+   Sikke, ayar altın gibi birimi seriden farklı olanlar için bugünkü fiyat / serinin son kapanışı oranı kullanılır.
+   Fiyat serisi olmayan varlıklar (nakit, mevduat, BES, elle fiyatlananlar) hesaba girmez. */
+function plDaysMkt(ids){
+  if(!tech||!tech.s)return null;const today=todayISO(),at=(ser,d)=>{let lo=0,hi=ser.length-1,r=null;while(lo<=hi){const m=(lo+hi)>>1;if(ser[m][0]<=d){r=ser[m][1];lo=m+1}else hi=m-1}return r};
+  const fxS=c=>c==="TRY"?null:(tech.s["fx:"+c]&&tech.s["fx:"+c].dd)||null;
+  const items=[];const days=new Set();
+  ids.forEach(id=>{const p=state.portfolios.find(x=>x.id===id);if(!p)return;p.holdings.forEach(h=>{
+    if(CASH_KINDS.includes(h.kind)||h.kind==="bes")return;const k=techKey(h),T=k&&tech.s[k];if(!T||!Array.isArray(T.dd)||T.dd.length<2)return;
+    const ser=T.dd.slice(),ep=effPrice(h),cur=+ep.p,lastC=+ser[ser.length-1][1];
+    if(ser[ser.length-1][0]<today&&cur>0&&ep.auto&&k.indexOf("gold:")!==0&&k.indexOf("fx:")!==0)ser.push([today,cur]);
+    const scale=cur>0&&lastC>0&&(k.indexOf("gold:")===0||k.indexOf("fx:")===0)?cur/lastC:1;
+    const tr=(h.trades||[]).filter(t=>t&&t.date&&(t.type==="buy"||t.type==="sell")&&+t.qty>0).sort((a,b)=>a.date<b.date?-1:1);
+    if(!(+h.qty>0)&&!tr.length)return;
+    const c=h.cur||"TRY";items.push({h,ser,scale,tr,q:+h.qty||0,fx:fxS(c),fxNow:c==="TRY"?1:rate(c)});ser.forEach(x=>days.add(x[0]))})});
+  if(!items.length)return null;
+  const qAt=(it,d)=>{let q=it.q;for(let i=it.tr.length-1;i>=0;i--){const t=it.tr[i];if(t.date<=d)break;q+=t.type==="buy"?-t.qty:+t.qty}return Math.max(0,q)};
+  const ds=[...days].sort(),out={};
+  for(let i=1;i<ds.length;i++){const d0=ds[i-1],d=ds[i];let pl=0,v0=0,any=false;
+    items.forEach(it=>{const q=qAt(it,d0);if(!q)return;const p0=at(it.ser,d0),p1=at(it.ser,d);if(p0==null||p1==null)return;
+      const f0=it.fx?(at(it.fx,d0)||it.fxNow):it.fxNow,f1=it.fx?(at(it.fx,d)||it.fxNow):it.fxNow;
+      pl+=q*it.scale*(p1*f1-p0*f0);v0+=q*it.scale*p0*f0;any=true});
+    if(any&&v0>0)out[d]={pl:pl/rate(S().base),pct:pl/v0*100,gap:1}}
+  return Object.keys(out).length?out:null;
+}
+function plDays(ids){const m=plDaysMkt(ids);if(m)return m;return plDaysHist(ids)}
+function plDaysHist(ids){
   const by={};ids.forEach(id=>histOf(id).forEach(r=>{const o=by[r[0]]=by[r[0]]||{v:0,c:0};o.v+=r[1];o.c+=r[2]}));
   const ds=Object.keys(by).sort(),rz={};
   ids.forEach(id=>{const p=state.portfolios.find(x=>x.id===id);if(p)p.holdings.forEach(h=>{try{realizedReal(h).forEach(x=>{rz[x.date]=(rz[x.date]||0)+x.plTL})}catch(e){}})});
@@ -567,7 +594,7 @@ function plCal(ids){
     <div class="calsum"><span>Bu ay <b class="num ${tot>=0?"pos-t":"neg-t"}">${hide?"••••":(tot>=0?"+":"−")+fmt(Math.abs(tot),null,{dec:0})}</b></span><span class="sub">${up} gün artı · ${dn} gün eksi</span></div>
     <div class="pdg" role="grid">${["Pt","Sa","Ça","Pe","Cu","Ct","Pz"].map(w=>`<span class="pdw">${w}</span>`).join("")}${"<span></span>".repeat(lead)}${Array.from({length:nd},(_,i)=>cell(i+1)).join("")}</div>
     ${sx?`<div class="calsel"><b>${fmtDate(sel)}</b><span class="num ${sx.pl>=0?"pos-t":"neg-t"}">${hide?"••••":(sx.pl>=0?"+":"−")+fmt(Math.abs(sx.pl),null,{dec:0})} (${fmtPct(sx.pct)})</span>${sx.gap>1?`<small class="sub">${sx.gap} günlük değişim (arada uygulama açılmadı)</small>`:""}</div>`:`<div class="sub calsel">Bu ay kayıt yok.</div>`}
-    <p class="sub calnote">Renkli günler uygulamanın açıldığı günlerdir. Alım ve satışlar kâr/zarar sayılmaz; satışın kârı satış gününe yazılır. Nakit ve mevduat dahil değildir.</p></section>`;
+    <p class="sub calnote">${plDaysMkt(ids)?"Her gün, o günün kapanış fiyatlarıyla hesaplanır (hafta sonu ve tatil günleri boş). Alım ve satışlar kâr/zarar sayılmaz. Nakit, mevduat, BES ve fiyat geçmişi olmayan varlıklar dahil değildir.":"Renkli günler uygulamanın açıldığı günlerdir. Alım ve satışlar kâr/zarar sayılmaz; satışın kârı satış gününe yazılır. Nakit ve mevduat dahil değildir."}</p></section>`;
 }
 /* ---------- kutu grafiği: her varlık değeri kadar yer kaplar, rengi seçilen değişime göre ---------- */
 function squarify(items,x,y,w,h){const out=[];let L=items.slice();
@@ -1331,6 +1358,13 @@ const FON_KURUM=[[/^AK PORTF/,"akbank"],[/^(TÜRKİYE )?İŞ PORTF|^IS PORTF/,"t
 /* fonun kurucu kurumu: TEFAS'tan gelen tam ad (ör. "AK PORTFÖY …") ya da kullanıcının yazdığı ad; bulunamazsa harfli simge */
 function fonKurum(h){const sy=(h.symbol||"").toUpperCase().trim(),q=market&&market.quotes&&market.quotes[h.kind+":"+sy];
   for(const n of [q&&q.n,h.name]){if(!n)continue;const u=String(n).toLocaleUpperCase("tr").replace(/^[A-Z0-9]{2,5}\s*[-–·:]\s*/,"").trim();const f=FON_KURUM.find(([r])=>r.test(u));if(f)return f[1]}return null}
+/* logosu olmayan kurucular: kurum adının baş harfleri, kurum rengine yakın tonla (aynı kurumun fonları aynı rozet) */
+const FON_RENK={"KUVEYT TÜRK":"#0E7C74","AZİMUT":"#163E73","TÜRKİYE FİNANS":"#1F8A4C","HSBC":"#C8102E","ING":"#E8590C","PUSULA":"#2E5AAC","İSTANBUL":"#7A3E9D","MARMARA":"#145DA0","ROTA":"#B5452B"};
+function fonRozet(h){const sy=(h.symbol||"").toUpperCase().trim(),q=market&&market.quotes&&market.quotes[h.kind+":"+sy];
+  for(const n of [q&&q.n,h.name]){if(!n)continue;const u=String(n).toLocaleUpperCase("tr").replace(/^[A-Z0-9]{2,5}\s*[-–·:]\s*/,"").trim();
+    const m=u.match(/^(.+?)\s+(PORTFÖY|PYŞ|P\.Y\.Ş|ASSET)\b/);if(!m)continue;const f=m[1].replace(/\s+(YATIRIM|MENKUL|DEĞERLER|KATILIM)\b.*$/,"").trim();if(!f)continue;
+    const w=f.split(/\s+/).filter(Boolean),t=w.length>1?(w[0][0]+w[1][0]):f.slice(0,2);const key=Object.keys(FON_RENK).find(k=>f.startsWith(k));
+    return{t,c:key?FON_RENK[key]:`hsl(${avHue(f)} 50% 40%)`}}return null}
 const GOLD_COIN=new Set(["CEYREK","ÇEYREK","YARIM","TAM","CUM","CUMHURIYET","RESAT","REŞAT","HAMIT","ATA","AZIZ"]);
 const METAL_ETF={ALTIN:"g",GMSTR:"s"};   // borsada işlem gören altın/gümüş sertifikaları: logo yerine külçe
 const CRYPTO_SIGN={BTC:"₿",ETH:"Ξ",USDT:"₮",XRP:"✕",SOL:"◎",DOGE:"Ð",LTC:"Ł"};
@@ -1341,6 +1375,7 @@ function hAv(h){
   const lg=k==="hisse"&&BIST_LOGO.has(sy)?"bist":k==="abd"&&ABD_LOGO.has(sy.replace(".","-"))?"abd":"";
   const fk=(k==="fon"||k==="ppf")&&fonKurum(h);
   if(fk)return `<span class="hav logo" aria-hidden="true" data-t="${esc(sy.slice(0,4))}" style="--av:hsl(${avHue(fk)} 50% 42%)"><img src="icons/fon/${fk}.webp" alt="" loading="lazy" decoding="async"></span>`;
+  if(k==="fon"||k==="ppf"){const fr=fonRozet(h);if(fr)return box(esc(fr.t),fr.c," fr")}
   if(lg)return `<span class="hav logo" aria-hidden="true" data-t="${esc(sy.slice(0,4))}" style="--av:hsl(${avHue(sy)} 50% 42%)"><img src="icons/${lg}/${sy.replace(".","-")}.webp" alt="" loading="lazy" decoding="async"></span>`;
   if(k==="altin"||k==="gumus"||METAL_ETF[sy]){const m=k==="gumus"||METAL_ETF[sy]==="s"?"silver-bar":GOLD_COIN.has(sy)?"gold-coin":/22AYAR|BILEZIK/.test(sy)?"gold-bangle":"gold-bar";
     return `<span class="hav metal ${m.split("-")[0]}" aria-hidden="true"><img src="icons/metal/${m}.svg" alt=""></span>`}
@@ -2194,7 +2229,7 @@ function vHead(hs,ctx){
 }
 function assetTable(hs,total,o){
   o=o||{};const ctx=o.ctx||"pf",m=colMode();
-  const hrow=(h,sub,x=cellData([h],total))=>`<div class="arow ${sub?"sub":""}"${heat(x)} title="${esc(h.name)}" role="button" tabindex="0" data-act="edit-h" data-pf="${h._pf?h._pf.id:o.pf}" data-id="${h.id}"><span class="an">${hAv(h)}<span class="t">${esc(h.symbol?h.symbol.toUpperCase():h.name)}<small class="num" data-pk="h:${h.id}" data-pv="${+effPrice(h).p}">${(()=>{const ep=effPrice(h);return S().hide?"••":fmtN(ep.p,ep.p<10?4:2)+" "+(h.cur==="TRY"?"₺":esc(h.cur))})()}${h.broker?` · ${esc(h.broker)}`:""}</small></span>${priceFlag(h)}</span>${hSpark(h)}${vcell(x,h)}</div>`;
+  const hrow=(h,sub,x=cellData([h],total))=>`<div class="arow ${sub?"sub":""}"${heat(x)} title="${esc(h.name)}" role="button" tabindex="0" data-act="edit-h" data-pf="${h._pf?h._pf.id:o.pf}" data-id="${h.id}"><span class="an">${hAv(h)}<span class="t">${esc(h.symbol?h.symbol.toUpperCase():h.name)}<small class="num" data-pk="h:${h.id}" data-pv="${+effPrice(h).p}">${(()=>{const ep=effPrice(h);return S().hide?"••":fmtN(ep.p,ep.p<10?4:2)+" "+(h.cur==="TRY"?"₺":esc(h.cur))})()}${h.broker?` · ${esc(h.broker)}`:""}</small></span>${priceFlag(h)}</span>${vcell(x,h)}</div>`;
   const head="";
   const sorted=hs.slice().sort((a,b)=>hVal(b)-hVal(a));
   if(o.group===false)return `<div class="atbl compact">${head}${sorted.map(h=>hrow(h,false)).join("")}${(o.closed||[]).map(closedRow).join("")}</div>`;
@@ -2811,8 +2846,8 @@ function rAyarlar(){
     ${state.portfolios.length>1?`<div class="set-row"><div class="lbl"><b>Kart rengi kişiye göre</b><small>Üstteki büyük kart, seçili portföyün renginde olur (Aile özetindeki renk)</small></div><label class="toggle"><input type="checkbox" id="pfTint" ${s.pfTint!==false?"checked":""}><span></span></label></div>`:""}
     <div class="set-row"><div class="lbl"><b>Piyasa şeridi kaysın</b><small>Özetteki piyasa şeridi televizyondaki gibi yavaşça kayar; parmağını üstüne koyunca durur</small></div><label class="toggle"><input type="checkbox" id="psMove" ${s.psMove===true?"checked":""}><span></span></label></div>
     <div class="set-row"><div class="lbl"><b>Sade görünüm</b><small>Yİ-ÜFE, getiri karşılaştırması, hedef dağılım ve vergi raporu gizlenir; tutarlar, varlıklar ve bütçe kalır</small></div><label class="toggle"><input type="checkbox" id="simpleView" ${s.simple?"checked":""}><span></span></label></div>
-    <div class="set-row"><div class="lbl"><b>Yazı boyutu</b></div>${seg("fontSize",[["s","Küçük"],["m","Normal"],["l","Büyük"],["xl","Çok büyük"]])}</div>
-    ${tog("compact","Sıkı yerleşim","Kartlar arası boşluğu azaltır")}
+    <div class="set-row"><div class="lbl"><b>Yazı boyutu</b></div>${seg("fontSize",[["xs","Çok küçük",11],["s","Küçük",13],["m","Normal",15],["l","Büyük",17],["xl","Çok büyük",19]].map(([v,l,px])=>[v,`<span class="fsA" style="font-size:${px}px" aria-hidden="true">A</span><span class="vh">${l}</span>`]))}<div class="sub fs-cur">${{xs:"Çok küçük",s:"Küçük",m:"Normal",l:"Büyük",xl:"Çok büyük"}[s.fontSize||"m"]}</div></div>
+    ${tog("compact","Sıkı yerleşim","Kartlar arası boşluğu ve satır yüksekliğini azaltır")}
     ${"vibrate" in navigator?tog("haptic","Dokunuşta titreşim","Düğmelere basınca ve kayıtta çok kısa bir titreşim (Android)"):""}
     ${tog("hide","Tutarları gizle","Başkalarının yanında açarken")}
     <div class="set-row"><div class="lbl"><b>Açılış ekranı</b></div><select class="inline-in" style="text-align:left;font-family:var(--f-body);width:auto" id="startSel" data-act="startsel">${TABS.map(([k,l])=>`<option value="${k}" ${s.start===k?"selected":""}>${l}</option>`).join("")}</select></div>

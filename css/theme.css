@@ -1727,3 +1727,18 @@ button:active:not(:disabled),.btn:active,[role=button]:active,[data-act]:active:
 .st-prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--accent) 22%,transparent)}
 .st-prog span{position:relative}
 .st-prog[hidden]{display:none}
+
+/* ================= 3.47: çok küçük yazı, sık satırlar ================= */
+html[data-fs="xs"]{font-size:12.5px}
+html[data-compact="1"] .arow{min-height:42px;padding-block:3px}
+html[data-compact="1"] .arow.sub{min-height:36px}
+html[data-compact="1"] .card{padding:12px 14px}
+html[data-compact="1"] .hav{width:26px;height:26px}
+html[data-compact="1"] .arow.sub .hav{width:22px;height:22px}
+html[data-compact="1"] .list .row{padding-block:6px}
+html[data-compact="1"] .hero{padding:14px 16px}
+.hav.fr{font-size:.66rem;letter-spacing:0;font-weight:800;color:#fff;background:var(--av)}
+.arow.sub .hav.fr{font-size:.58rem}
+.fsA{font-weight:700;line-height:1;display:inline-block;min-width:14px}
+.fs-cur{font-size:.74rem;margin-top:4px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
