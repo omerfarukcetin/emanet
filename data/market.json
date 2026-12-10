@@ -1,51 +1,51 @@
 {
- "updatedAt": "2026-12-10T19:50:50.244Z",
+ "updatedAt": "2026-12-10T20:00:30.539Z",
  "fx": {
-  "EUR": 55.4671,
-  "USD": 51.098,
-  "GBP": 66.492296,
-  "CHF": 59.488218,
+  "EUR": 55.1537,
+  "USD": 51.1037,
+  "GBP": 66.1608,
+  "CHF": 59.0385,
   "JPY": 0.316985,
   "RUB": 0.6208,
-  "SAR": 13.6109,
-  "AED": 13.9132,
-  "CAD": 35.715384,
-  "AUD": 33.645881,
-  "CNY": 7.658344,
-  "DKK": 7.421318,
-  "SEK": 4.919655,
-  "NOK": 5.209138,
+  "SAR": 13.6115,
+  "AED": 13.9141,
+  "CAD": 35.469,
+  "AUD": 33.2532,
+  "CNY": 7.6468,
+  "DKK": 7.3587,
+  "SEK": 4.8724,
+  "NOK": 5.1416,
   "KWD": 165.3094,
-  "QAR": 14.5395,
-  "AZN": 30.0596,
-  "GEL": 19.6809,
+  "QAR": 14.5404,
+  "AZN": 30.061,
+  "GEL": 19.6818,
   "BGN": 28.9337,
-  "RON": 10.368702,
+  "RON": 10.2833,
   "KZT": 0.1095
  },
  "gold": {
-  "ata": 41219,
+  "ata": 41111,
   "aziz": null,
-  "ceyrek": 10079,
-  "cumhuriyet": 41219,
-  "gram": 6093.1,
-  "gumus": 72.15,
-  "hamit": 41219,
-  "resat": 41219,
-  "resatAlis": 39939.34,
-  "resatSatis": 40796.56,
-  "tam": 40142,
-  "yarim": 20132,
+  "ceyrek": 10052,
+  "cumhuriyet": 41111,
+  "gram": 6076.91,
+  "gumus": 72.02,
+  "hamit": 41111,
+  "resat": 41111,
+  "resatAlis": 39827.96,
+  "resatSatis": 40682.96,
+  "tam": 40037,
+  "yarim": 20080,
   "resatKaynak": "altin.in",
-  "ayar22": 5764.4,
-  "ayar18": 4935,
-  "ayar14": 4499.85
+  "ayar22": 5749.51,
+  "ayar18": 4925,
+  "ayar14": 4489.56
  },
  "quotes": {
   "abd:LPTH": {
-   "p": 6.01,
+   "p": 5.99,
    "cur": "USD",
-   "t": "2026-12-10T19:48:30.000Z",
+   "t": "2026-12-10T20:00:09.000Z",
    "pc": 6.18
   },
   "hisse:SOKE": {
@@ -89,15 +89,15 @@
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
-   "p": 123.47,
+   "p": 123.39,
    "cur": "USD",
-   "t": "2026-12-10T19:50:34.000Z",
+   "t": "2026-12-10T20:00:06.000Z",
    "pc": 127.56
   },
   "abd:SCHD": {
-   "p": 34.41,
+   "p": 34.42,
    "cur": "USD",
-   "t": "2026-12-10T19:50:36.000Z",
+   "t": "2026-12-10T20:00:16.000Z",
    "pc": 35.18
   },
   "hisse:OPT25": {
@@ -132,45 +132,44 @@
    "pc": 63.3
   },
   "abd:OWL": {
-   "p": 8.765,
+   "p": 8.733,
    "cur": "USD",
-   "t": "2026-12-10T19:50:37.000Z",
+   "t": "2026-12-10T20:00:17.000Z",
    "pc": 9.1
   },
   "kripto:ETH": {
-   "p": 1474.21,
+   "p": 1471.7,
    "cur": "USD",
-   "t": "2026-12-10T19:50:34.000Z",
+   "t": "2026-12-10T20:00:17.000Z",
    "pc": 1509.8
   },
   "kripto:XRP": {
-   "p": 0.7979,
+   "p": 0.7955,
    "cur": "USD",
-   "t": "2026-12-10T19:50:31.000Z",
+   "t": "2026-12-10T20:00:16.000Z",
    "pc": 0.8157
   },
   "abd:SCHG": {
-   "p": 31.46,
+   "p": 31.43,
    "cur": "USD",
-   "t": "2026-12-10T19:50:37.000Z",
+   "t": "2026-12-10T20:00:05.000Z",
    "pc": 32.37
   },
   "abd:VOO": {
-   "p": 648.95,
+   "p": 648.7,
    "cur": "USD",
-   "t": "2026-12-10T19:50:39.000Z",
+   "t": "2026-12-10T20:00:17.000Z",
    "pc": 666.08
   },
   "abd:GPIQ": {
-   "p": 49.52,
+   "p": 49.47,
    "cur": "USD",
-   "t": "2026-12-10T19:50:38.000Z",
+   "t": "2026-12-10T20:00:17.000Z",
    "pc": 50.88
   }
  },
- "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
 }
