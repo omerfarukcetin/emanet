@@ -1815,3 +1815,56 @@ html[data-compact="1"] .hero{padding:14px 16px}
 .mz-tabs button{font-size:.8rem;font-weight:600}
 .mz-tabs button[aria-pressed="true"]{font-weight:700}
 .mz-r{padding:13px 0}
+
+/* ================= 3.51: Sade özet — estetik düzen ================= */
+.mz{padding:4px 0 28px;max-width:600px;margin-inline:auto}
+.mz-tabs{margin:0 2px 18px;border-bottom:0;gap:8px}
+.mz-tabs button{padding:7px 14px;border:0;border-radius:99px;margin:0;color:var(--muted)}
+.mz-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg);border:0}
+.mz-hero{position:relative;padding:22px 22px 0;border-radius:28px;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 10%,transparent) 0%,transparent 60%),var(--surface);
+  box-shadow:0 1px 2px color-mix(in srgb,var(--fg) 5%,transparent),0 18px 40px -28px color-mix(in srgb,var(--fg) 35%,transparent)}
+.mz-top .icon-btn{margin-right:-8px}
+.mz-v{margin:6px 0 12px}
+.mz-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.mz-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:.78rem;font-weight:600;color:var(--muted);background:var(--surface-2)}
+.mz-pill .num{font-weight:700}
+.mz-pill.up{background:color-mix(in srgb,var(--pos) 12%,var(--surface));color:var(--pos)}
+.mz-pill.dn{background:color-mix(in srgb,var(--neg) 12%,var(--surface));color:var(--neg)}
+.mz-e .eqv{margin:0}
+.mz-sp{position:relative;margin:16px -22px 0;height:76px}
+.mz-sp svg{position:absolute;inset:auto 0 0 0;width:100%;height:64px;display:block}
+.mz-sp-l{position:absolute;right:22px;top:0;font-size:.72rem;color:var(--muted);font-weight:600}
+.mz-sp-l b{font-weight:700;margin-left:4px}
+.mz-hero:not(:has(.mz-sp)){padding-bottom:22px}
+.mz-panel{margin-top:14px;padding:18px 18px 6px;border-radius:28px;background:var(--surface);
+  box-shadow:0 1px 2px color-mix(in srgb,var(--fg) 5%,transparent),0 18px 40px -30px color-mix(in srgb,var(--fg) 30%,transparent)}
+.mz-ph{display:flex;justify-content:space-between;align-items:baseline;font-size:.74rem;font-weight:600;color:var(--muted)}
+.mz-bar{height:8px;gap:3px;margin:12px 0 6px}
+.mz-bar i{border-radius:4px}
+.mz-r{grid-template-columns:40px 1fr auto;gap:12px;padding:12px 0;border-bottom:0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.mz-list .mz-r:first-child{border-top:0}
+.mz-ic .kbadge{width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--kc) 13%,var(--surface))}
+.mz-ic .kbadge svg{width:20px;height:20px}
+.mz-ic .kbadge.metal img{width:30px;height:30px}
+.mz-n{flex-direction:column;align-items:flex-start;gap:2px}
+.mz-n b{font-size:var(--fs-row);font-weight:700}
+.mz-n small{font-size:var(--fs-sub);color:var(--muted);font-weight:500}
+.mz-rv{gap:4px}
+.mz-ch{padding:2px 7px;border-radius:99px;font-weight:600!important}
+.mz-ch.up{color:var(--pos);background:color-mix(in srgb,var(--pos) 11%,transparent)}
+.mz-ch.dn{color:var(--neg);background:color-mix(in srgb,var(--neg) 11%,transparent)}
+.mz-ch.flat{color:var(--muted);background:var(--surface-2)}
+.mz-r:active{transform:none;background:none}
+.mz-r:active .mz-ic{transform:scale(.94)}
+.mz-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mz-stats>div{display:flex;flex-direction:column;gap:3px;padding:16px 18px;border-radius:22px;background:var(--surface);
+  box-shadow:0 1px 2px color-mix(in srgb,var(--fg) 5%,transparent)}
+.mz-stats span{font-size:.72rem;font-weight:600;color:var(--muted)}
+.mz-stats b{font-size:1.05rem;font-weight:750;letter-spacing:-.015em}
+.mz-stats small{font-size:var(--fs-sub);color:var(--muted)}
+.mz-f{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-app-theme="light"]) .mz-hero,:root:not([data-app-theme="light"]) .mz-panel,:root:not([data-app-theme="light"]) .mz-stats>div{box-shadow:none}}
+:root[data-app-theme="dark"] .mz-hero,:root[data-app-theme="dark"] .mz-panel,:root[data-app-theme="dark"] .mz-stats>div{box-shadow:none}
+.mz{width:100%;min-width:0;box-sizing:border-box}
+.mz-tabs{min-width:0;max-width:100%}

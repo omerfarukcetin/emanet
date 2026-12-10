@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.50";
+const APP_VERSION="3.51";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -1585,25 +1585,57 @@ const ozPf=()=>state.portfolios.find(p=>p.id===view.ozPf)||mainPf()||state.portf
 /* ---------- Sade özet ----------
    Kart yok, kutu yok: büyük tek rakam, bugünkü değişim, döviz/altın karşılığı, tek ince dağılım şeridi ve kategori satırları.
    Ayarlar → "Özet görünümü" ile ya da sayfanın altındaki bağlantıyla ayrıntılı görünüme geçilir. */
+/* son ~30 günün günlük değeri (günlük kapanışlardan; bugün canlı fiyatla) — sade özetteki ince grafik için */
+function valSeries(ids,nDays){
+  if(!tech||!tech.s)return null;const today=todayISO(),from=addDays(today,-(nDays||30));
+  const at=(ser,d)=>{let lo=0,hi=ser.length-1,r=null;while(lo<=hi){const m=(lo+hi)>>1;if(ser[m][0]<=d){r=ser[m][1];lo=m+1}else hi=m-1}return r};
+  const items=[],days=new Set();
+  ids.forEach(id=>{const p=state.portfolios.find(x=>x.id===id);if(!p)return;p.holdings.forEach(h=>{if(!(+h.qty>0))return;
+    const k=techKey(h),T=k&&tech.s[k],ep=effPrice(h),cur=+ep.p;if(!T||!Array.isArray(T.dd)||!(cur>0))return;
+    const lastC=+T.dd[T.dd.length-1][1],sc=lastC>0?cur/lastC:1,c=h.cur||"TRY",fx=c==="TRY"?null:(tech.s["fx:"+c]&&tech.s["fx:"+c].dd);
+    items.push({h,ser:T.dd,sc,fx,fxNow:c==="TRY"?1:rate(c)});T.dd.forEach(x=>{if(x[0]>=from)days.add(x[0])})})});
+  if(!items.length)return null;const ds=[...days].sort().filter(d=>d<today);
+  const rest=ids.flatMap(id=>{const p=state.portfolios.find(x=>x.id===id);return p?p.holdings.filter(h=>+h.qty>0&&!items.some(it=>it.h===h)):[]}).reduce((a,h)=>a+hVal(h),0)*rate(S().base);
+  const pts=ds.map(d=>items.reduce((a,it)=>{const p=at(it.ser,d);if(p==null)return a;const f=it.fx?(at(it.fx,d)||it.fxNow):it.fxNow;return a+(+it.h.qty)*p*it.sc*f/it.fxNow*it.fxNow},0)+rest);
+  pts.push(ids.reduce((a,id)=>{const p=state.portfolios.find(x=>x.id===id);return a+(p?pfTotals(p).v*rate(S().base):0)},0));
+  return pts.length>4?pts:null;
+}
+/* ---------- Sade özet ----------
+   Tek yüzey üzerinde: üstte büyük tutar, bugünkü değişim hapı ve son 30 günün ince grafiği; altında dağılım şeridi ve
+   kategori satırları (yumuşak renkli simge, ad, pay ve varlık sayısı, tutar, bugünkü değişim); en altta iki küçük özet.
+   Yazı ölçeği ve kalınlıklar ayrıntılı görünümle aynıdır. */
 function rOzetSade(){
   const mp=ozPf();if(!mp)return null;const t=pfTotals(mp),hide=S().hide;
   const hs=mp.holdings.filter(h=>+h.qty>0),x=cellData(hs,t.v),d=x.day;
-  const byK={};hs.forEach(h=>{const v=hVal(h);if(v>0)byK[h.kind]=(byK[h.kind]||0)+v});
+  const byK={},nK={};hs.forEach(h=>{const v=hVal(h);if(v>0){byK[h.kind]=(byK[h.kind]||0)+v;nK[h.kind]=(nK[h.kind]||0)+1}});
   const K=Object.entries(byK).sort((a,b)=>b[1]-a[1]),T=K.reduce((a,e)=>a+e[1],0)||1;
-  const sg=v=>(v>=0?"+":"−")+fmt(Math.abs(v),x.cur,{dec:0});
-  const kn=k=>(KINDS[k]||k).replace(/\s*\(.*\)/,"");
-  const rows=K.map(([k,v])=>{const c=cellData(hs.filter(h=>h.kind===k),t.v),dd=c.day;
-    return `<button class="mz-r" data-tab="portfoy"><i style="background:var(${KIND_COLOR[k]||"--c7"})"></i><span class="mz-n">${esc(kn(k))}<small class="num">%${fmtN(v/T*100,v/T<.1?1:0)}</small></span>
-      <span class="mz-rv"><b class="num">${hide?"••••":fmt(v,null,{dec:0})}</b>${dd&&isFinite(dd.pct)?`<small class="num ${Math.abs(dd.pct)<.05?"sub":dd.pl>=0?"pos-t":"neg-t"}">${fmtPct(dd.pct)}</small>`:""}</span></button>`}).join("");
+  const sg=v=>(v>=0?"+":"−")+fmt(Math.abs(v),x.cur,{dec:0}),kn=k=>(KINDS[k]||k).replace(/\s*\(.*\)/,"");
+  const tone=p=>p==null||!isFinite(p)||Math.abs(p)<.05?"flat":p>0?"up":"dn";
+  // ince grafik
+  const vs=valSeries([mp.id],30);let spark="";
+  if(vs){const W=340,H=64,mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1,X=i=>i/(vs.length-1)*W,Y=v=>H-6-(v-mn)/r*(H-14);
+    const dl=vs.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(""),upS=vs[vs.length-1]>=vs[0],c=upS?"--pos":"--neg",ch=(vs[vs.length-1]/vs[0]-1)*100;
+    spark=`<div class="mz-sp"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(${c})" stop-opacity=".18"/><stop offset="1" stop-color="var(${c})" stop-opacity="0"/></linearGradient></defs>
+      <path d="${dl}L${W} ${H}L0 ${H}Z" fill="url(#mzg)"/><path d="${dl}" fill="none" stroke="var(${c})" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <circle cx="${X(vs.length-1)}" cy="${Y(vs[vs.length-1])}" r="3.2" fill="var(${c})"/></svg><span class="mz-sp-l">30 gün <b class="num ${upS?"pos-t":"neg-t"}">${fmtPct(ch)}</b></span></div>`}
+  const rows=K.map(([k,v])=>{const c=cellData(hs.filter(h=>h.kind===k),t.v),dd=c.day,tn=tone(dd&&dd.pct);
+    return `<button class="mz-r" data-tab="portfoy" style="--kc:var(${KIND_COLOR[k]||"--c7"})"><span class="mz-ic">${kindBadge(k)}</span>
+      <span class="mz-n"><b>${esc(kn(k))}</b><small>${nK[k]} varlık · <span class="num">%${fmtN(v/T*100,v/T<.1?1:0)}</span></small></span>
+      <span class="mz-rv"><b class="num">${hide?"••••":fmt(v,null,{dec:0})}</b>${dd&&isFinite(dd.pct)?`<small class="num mz-ch ${tn}">${fmtPct(dd.pct)}</small>`:""}</span></button>`}).join("");
+  const dt=tone(d&&d.pct);
   return `<div class="mz">
     ${state.portfolios.length>1?`<div class="mz-tabs" role="group" aria-label="Görüntülenen portföy">${state.portfolios.map(p=>`<button data-act="ozpf" data-id="${p.id}" aria-pressed="${p.id===mp.id}">${esc(p.name)}</button>`).join("")}</div>`:""}
-    <div class="mz-top"><span class="mz-l">${state.portfolios.length>1?"Toplam değer":esc(mp.name)}</span>${eyeBtn()}</div>
-    <div class="mz-v num" data-cnt="h:${mp.id}" data-v="${t.v}">${money(t.v)}</div>
-    ${d&&isFinite(d.pct)?`<div class="mz-d"><span class="num ${d.pl>=0?"pos-t":"neg-t"}">${hide?"":sg(d.pl)+" "}(${fmtPct(d.pct)})</span> bugün</div>`:""}
-    <div class="mz-e">${eqvChips(t.v)}</div>
-    ${K.length>1?`<div class="mz-bar" role="img" aria-label="${K.map(([k,v])=>kn(k)+" %"+fmtN(v/T*100,0)).join(", ")}">${K.map(([k,v])=>`<i style="flex:${v};background:var(${KIND_COLOR[k]||"--c7"})"></i>`).join("")}</div>`:""}
-    <div class="mz-list">${rows||`<div class="sub">Bu portföyde varlık yok.</div>`}</div>
-    ${hs.length?`<div class="mz-f"><span>Toplam kâr/zarar</span><b class="num ${x.tot.pl>=0?"pos-t":"neg-t"}">${hide?"":sg(x.tot.pl)+" "}(${fmtPct(x.tot.pct)})</b></div>`:""}
+    <section class="mz-hero">
+      <div class="mz-top"><span class="mz-l">${state.portfolios.length>1?"Toplam değer":esc(mp.name)}</span>${eyeBtn()}</div>
+      <div class="mz-v num" data-cnt="h:${mp.id}" data-v="${t.v}">${money(t.v)}</div>
+      <div class="mz-meta">${d&&isFinite(d.pct)?`<span class="mz-pill ${dt}"><span class="num">${hide?"":sg(d.pl)+" · "}${fmtPct(d.pct)}</span> bugün</span>`:""}<span class="mz-e">${eqvChips(t.v)}</span></div>
+      ${spark}
+    </section>
+    ${K.length?`<section class="mz-panel">
+      <div class="mz-ph"><span>Dağılım</span><span class="num">${K.length} kategori</span></div>
+      ${K.length>1?`<div class="mz-bar" role="img" aria-label="${K.map(([k,v])=>kn(k)+" %"+fmtN(v/T*100,0)).join(", ")}">${K.map(([k,v])=>`<i style="flex:${v};background:var(${KIND_COLOR[k]||"--c7"})"></i>`).join("")}</div>`:""}
+      <div class="mz-list">${rows}</div></section>`:`<section class="mz-panel"><div class="sub">Bu portföyde varlık yok.</div></section>`}
+    ${hs.length?`<div class="mz-stats"><div><span>Toplam kâr/zarar</span><b class="num ${x.tot.pl>=0?"pos-t":"neg-t"}">${hide?fmtPct(x.tot.pct):sg(x.tot.pl)}</b>${hide?"":`<small class="num">${fmtPct(x.tot.pct)}</small>`}</div><div><span>Varlık sayısı</span><b class="num">${hs.length}</b><small>${K.length} kategoride</small></div></div>`:""}
     <button class="mz-sw" data-act="ozstyle" data-k="klasik" type="button">Ayrıntılı görünüme geç</button>
   </div>`;
 }
