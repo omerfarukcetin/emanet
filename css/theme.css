@@ -1798,3 +1798,20 @@ html[data-compact="1"] .hero{padding:14px 16px}
 .oz-edit{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .mz-e .eqv span{border:0!important;box-shadow:none!important}
 .mz-e .eqv span+span::before{content:"·";margin-right:14px;margin-left:-8px;opacity:.6}
+/* Sade özet, ayrıntılı görünümle aynı yazı ölçeğini ve kalınlıklarını kullanır */
+.mz-v{font-size:clamp(2.1rem,9vw,2.6rem);font-weight:750;letter-spacing:-.025em}
+.mz-v .cur{font-size:.56em;font-weight:700;opacity:1}
+.mz-l{font-size:.74rem;font-weight:600}
+.mz-d{font-size:.8rem;font-weight:600}
+.mz-d span{font-weight:650}
+.mz-e .eqv span,.hero .eqv span{font-family:var(--f-num,inherit);font-variant-numeric:tabular-nums}
+.mz-e .eqv span{font-size:.8rem;font-weight:600}
+.mz-n{font-size:var(--fs-row);font-weight:700;letter-spacing:-.008em}
+.mz-n small{font-size:var(--fs-sub);font-weight:500}
+.mz-rv b{font-size:var(--fs-row);font-weight:650}
+.mz-rv small{font-size:var(--fs-sub);font-weight:400}
+.mz-f{font-size:var(--fs-row);font-weight:600}
+.mz-f b{font-weight:650}
+.mz-tabs button{font-size:.8rem;font-weight:600}
+.mz-tabs button[aria-pressed="true"]{font-weight:700}
+.mz-r{padding:13px 0}
