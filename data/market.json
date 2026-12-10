@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T04:00:25.871Z",
+ "updatedAt": "2026-12-10T04:10:39.203Z",
  "fx": {
   "EUR": 55.759,
   "USD": 51.1044,
@@ -32,8 +32,8 @@
   "gumus": 74.94,
   "hamit": 42058,
   "resat": 42058,
-  "resatAlis": 40707.43,
-  "resatSatis": 41441.65,
+  "resatAlis": 40762.03,
+  "resatSatis": 41497.03,
   "tam": 40990,
   "yarim": 20589,
   "resatKaynak": "altin.in",
@@ -68,24 +68,24 @@
    "n": "KUVEYT TÜRK PORTFÖY PARA PİYASASI KATILIM (TL) FONU"
   },
   "ppf:ENR": {
-   "p": 1.34169,
+   "p": 1.343209,
    "cur": "TRY",
-   "t": "2026-12-09",
-   "pc": 1.340215,
+   "t": "2026-12-10",
+   "pc": 1.34169,
    "n": "QNB PORTFÖY ENPARA PARA PİYASASI (TL) FONU"
   },
   "ppf:ZPO": {
-   "p": 1.161673,
+   "p": 1.162812,
    "cur": "TRY",
-   "t": "2026-12-09",
-   "pc": 1.160501,
+   "t": "2026-12-10",
+   "pc": 1.161673,
    "n": "ZİRAAT PORTFÖY PARA PİYASASI KATILIM FONU"
   },
   "fon:GSP": {
-   "p": 0.505384,
+   "p": 0.511289,
    "cur": "TRY",
-   "t": "2026-12-09",
-   "pc": 0.504987,
+   "t": "2026-12-10",
+   "pc": 0.505384,
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
@@ -138,15 +138,15 @@
    "pc": 9.22
   },
   "kripto:ETH": {
-   "p": 1479.76,
+   "p": 1477.87,
    "cur": "USD",
-   "t": "2026-12-10T04:00:11.000Z",
+   "t": "2026-12-10T04:10:25.000Z",
    "pc": 1509.8
   },
   "kripto:XRP": {
-   "p": 0.8102,
+   "p": 0.8088,
    "cur": "USD",
-   "t": "2026-12-10T04:00:11.000Z",
+   "t": "2026-12-10T04:10:22.000Z",
    "pc": 0.8157
   },
   "abd:SCHG": {
