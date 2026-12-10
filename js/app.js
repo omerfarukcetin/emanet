@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.47";
+const APP_VERSION="3.48";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -748,6 +748,74 @@ async function storySheet(){
     catch(e){toast("Video oluşturulamadı: "+(e&&e.message||""))}
     finally{busy=false;btn.disabled=false;pr.hidden=true;t0=performance.now()}};
 }
+/* ---------- beyannameye girilecek rakamlar ----------
+   Hazır Beyan'da iki ayrı bölüme girilen toplamlar: yurt dışı hisse satışları (değer artışı kazancı) ve yurt dışı temettüler
+   (menkul sermaye iradı). Rakama dokununca panoya kopyalanır. Kesin tutarlar ve mahsup için mali müşavir onayı gerekir. */
+function bynCard(Y,S_,D_,sel){
+  const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0),c2=v=>v.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}),sale=sum(S_,"sale"),idx=sum(S_,"idx"),gain=sum(S_,"gain"),gr=sum(D_,"tl"),wt=sum(D_,"taxTL");
+  const row=(l,v,sub)=>`<button class="byn-r" type="button" data-copy="${(Math.round(v*100)/100).toFixed(2).replace(".",",")}"><span>${l}${sub?`<small class="sub">${sub}</small>`:""}</span><b class="num">${c2(v)} ₺</b><i aria-hidden="true">${ic(I.copy||I.doc,14)}</i></button>`;
+  return `<section class="card byn"><div class="sec" style="margin-bottom:6px"><h2>Beyannameye girilecekler</h2><span class="sub">${esc(sel.name)} · ${Y}</span></div>
+    <p class="sub" style="font-size:.78rem;margin:0 0 10px">Hazır Beyan'da (hazirbeyan.gib.gov.tr) ${Y+1} Mart ayında. Rakama dokununca kopyalanır.</p>
+    ${S_.length?`<div class="byn-g"><div class="label">Değer artışı kazancı · yurt dışı hisse ve fon satışları</div>
+      ${row("Satış bedeli toplamı",sale,"satış günü kuruyla, komisyon düşülmüş")}
+      ${row("Maliyet toplamı",idx,"alış günü kuruyla, gerekiyorsa Yİ-ÜFE ile endekslenmiş")}
+      ${row(gain>=0?"Safi kazanç":"Safi zarar",gain,"kârlı ve zararlı satışlar birbirinden düşülmüş")}</div>`:""}
+    ${D_.length?`<div class="byn-g"><div class="label">Menkul sermaye iradı · yurt dışı temettüler</div>
+      ${row("Gayrisafi (brüt) temettü",gr,"ödeme günü kuruyla, yurt dışı kesinti dahil")}
+      ${wt>0?row("Yurt dışında ödenen vergi",wt,"mahsup edilebilir; sınırı için mali müşavirine danış"):""}</div>`:""}
+    <p class="kr-sum">Hesap, uygulamadaki kayıtlara ve işlem günlerinin piyasa kurlarına dayanır; beyanda TCMB döviz alış kuru kullanılır, küçük farklar olabilir. Bilgi amaçlıdır; beyan öncesinde mali müşavirine kontrol ettir.</p></section>`;
+}
+/* eksik ya da şüpheli kayıtlar: beyan rakamlarını bozabilecek durumlar */
+function bynCheck(Y,sel,S_,D_){
+  const L=[];const y=String(Y);
+  S_.filter(x=>x.unmatched).forEach(x=>L.push(`${esc(x.h.symbol||x.h.name)}: ${fmtDate(x.date)} satışında satılan adet kayıtlı alımlardan fazla. Eksik alımları tarihleriyle ekle.`));
+  S_.filter(x=>!x.fxOk).forEach(x=>L.push(`${esc(x.h.symbol||x.h.name)}: ${fmtDate(x.date)} satışının kuru henüz alınamadı (geçici kur kullanıldı).`));
+  D_.filter(x=>!(x.tax>0)&&x.h.kind==="abd").forEach(x=>L.push(`${esc(x.h.symbol||x.h.name)}: ${fmtDate(x.date)} temettüsünde yurt dışı kesinti girilmemiş. ABD temettülerinde genellikle kesinti yapılır; aracı kurum ekstrene bak.`));
+  sel.holdings.filter(h=>h.cur!=="TRY"&&+h.qty>0&&!(h.trades||[]).some(t=>t.type==="buy")).forEach(h=>L.push(`${esc(h.symbol||h.name)}: alım işlemi kayıtlı değil. Satarsan maliyeti hesaplanamaz; alımlarını tarih ve fiyatıyla ekle.`));
+  sel.holdings.filter(h=>h.cur!=="TRY").forEach(h=>(h.trades||[]).forEach(t=>{if(t.type==="buy"&&!t.date)L.push(`${esc(h.symbol||h.name)}: tarihsiz bir alım var; kur ve endeksleme için tarih gerekli.`)}));
+  return `<section class="card byn-chk"><div class="sec" style="margin-bottom:6px"><h2>Kayıt kontrolü</h2><span class="${L.length?"neg-t":"pos-t"} num" style="font-weight:700">${L.length?L.length+" uyarı":"sorun yok"}</span></div>
+    ${L.length?`<ul class="byn-l">${[...new Set(L)].slice(0,12).map(x=>`<li>${x}</li>`).join("")}</ul>`:`<div class="sub">Yabancı para cinsinden varlıklarındaki kayıtlar beyan hesabı için tamam görünüyor.</div>`}</section>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;const v=b.dataset.copy;
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(v+" kopyalandı")).catch(()=>toast(v))});
+/* ---------- enflasyona karşı gerçek getiri ----------
+   Son 1 yıl, haftalık: portföyün değeri (o haftaki adet × kapanış × kur) ile aynı paranın TÜFE kadar büyüseydi ulaşacağı değer.
+   Başlangıçtaki değer ilk yatırım sayılır; yıl içindeki alımlar para girişi, satışlar para çıkışı olarak kendi tarihlerinden itibaren TÜFE ile büyütülür. */
+function realData(ids){
+  if(!tech||!tech.s||!tufe)return null;const today=todayISO(),start=addDays(today,-364);
+  const at=(ser,d)=>{let lo=0,hi=ser.length-1,r=null;while(lo<=hi){const m=(lo+hi)>>1;if(ser[m][0]<=d){r=ser[m][1];lo=m+1}else hi=m-1}return r};
+  const fxSer=c=>c==="TRY"?null:(tech.s["fx:"+c]&&tech.s["fx:"+c].sp)||null;
+  const items=[];ids.forEach(id=>{const p=state.portfolios.find(x=>x.id===id);if(!p)return;p.holdings.forEach(h=>{
+    if(CASH_KINDS.includes(h.kind)||h.kind==="bes")return;const k=techKey(h),T=k&&tech.s[k];if(!T||!T.sp||T.sp.length<10)return;
+    const ser=T.sp,ep=effPrice(h),cur=+ep.p,lastC=+ser[ser.length-1][1],scale=cur>0&&lastC>0&&(k.indexOf("gold:")===0||k.indexOf("fx:")===0)?cur/lastC:1;
+    const tr=(h.trades||[]).filter(t=>t&&t.date&&(t.type==="buy"||t.type==="sell")&&+t.qty>0).sort((a,b)=>a.date<b.date?-1:1);
+    if(!(+h.qty>0)&&!tr.length)return;const c=h.cur||"TRY";items.push({h,ser,scale,tr,q:+h.qty||0,fx:fxSer(c),fxNow:c==="TRY"?1:rate(c),cur:c})})});
+  if(!items.length)return null;
+  const qAt=(it,d)=>{let q=it.q;for(let i=it.tr.length-1;i>=0;i--){const t=it.tr[i];if(t.date<=d)break;q+=t.type==="buy"?-t.qty:+t.qty}return Math.max(0,q)};
+  const fxAt=(it,d)=>it.fx?(at(it.fx,d)||it.fxNow):it.fxNow;
+  const val=d=>items.reduce((a,it)=>{const q=qAt(it,d);if(!q)return a;const p=at(it.ser,d);return p==null?a:a+q*it.scale*p*fxAt(it,d)},0);
+  const pts=[];for(let d=start;d<=today;d=addDays(d,7))pts.push(d);if(pts[pts.length-1]!==today)pts.push(today);
+  const TL=d=>{const x=tufeLevel(d);return x&&x.v>0?x.v:null};const c0=TL(start);if(!c0)return null;
+  const flows=[];items.forEach(it=>it.tr.forEach(t=>{if(t.date<=start||t.date>today)return;const f=(t.fx&&+t.fx[it.cur])||fxAt(it,t.date);const amt=(+t.price||0)*(+t.qty||0)*(it.cur==="TRY"?1:f);flows.push({d:t.date,a:t.type==="buy"?amt:-amt})}));
+  const v0=val(start);if(!(v0>0))return null;
+  const rows=pts.map(d=>{const cd=TL(d)||c0;let inf=v0*cd/c0,nom=v0;flows.forEach(f=>{if(f.d<=d){const cf=TL(f.d)||c0;inf+=f.a*cd/cf;nom+=f.a}});const v=d===today?items.reduce((a,it)=>a+(it.q?it.q*(+effPrice(it.h).p||0)*(it.cur==="TRY"?1:it.fxNow):0),0):val(d);return{d,v,inf,nom}});
+  const L=rows[rows.length-1];return{rows,v:L.v,inf:L.inf,nom:L.nom,real:(L.v/L.inf-1)*100,tufe:((TL(today)||c0)/c0-1)*100,est:!!(tufeLevel(today)||{}).est};
+}
+function realCard(ids){
+  const R=realData(ids);if(!R)return"";const hide=S().hide,W=320,H=150,P=6;
+  const all=R.rows.flatMap(r=>[r.v,r.inf]),mn=Math.min(...all)*.98,mx=Math.max(...all)*1.02,X=i=>P+i/(R.rows.length-1)*(W-2*P),Yv=v=>H-P-(v-mn)/(mx-mn)*(H-2*P);
+  const path=k=>R.rows.map((r,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Yv(r[k]).toFixed(1)).join("");
+  const up=R.real>=0,mo=d=>new Date(d+"T00:00:00").toLocaleDateString("tr-TR",{month:"short",year:"2-digit"});
+  return `<section class="card real"><div class="sec" style="margin-bottom:6px"><h2>Enflasyona karşı</h2><span class="sub">son 1 yıl</span></div>
+    <div class="real-v"><b class="num ${up?"pos-t":"neg-t"}">${fmtPct(R.real)}</b><span>gerçek getiri<small class="sub">TÜFE bu dönemde ${fmtPct(R.tufe)}${R.est?" (son aylar tahmini)":""}</small></span></div>
+    <svg class="real-ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Portföy değeri ile enflasyona göre olması gereken değer, son bir yıl">
+      <path d="${path("inf")}" fill="none" stroke="var(--c9)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+      <path d="${path("v")}L${X(R.rows.length-1)} ${H}L${X(0)} ${H}Z" fill="var(--accent)" opacity=".08"/>
+      <path d="${path("v")}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    <div class="real-ax"><span>${mo(R.rows[0].d)}</span><span>${mo(R.rows[R.rows.length-1].d)}</span></div>
+    <div class="real-lg"><span><i style="background:var(--accent)"></i>Portföy <b class="num">${hide?"••••":fmt(R.v,"TRY",{dec:0})}</b></span><span><i class="dash"></i>Enflasyon kadar büyüseydi <b class="num">${hide?"••••":fmt(R.inf,"TRY",{dec:0})}</b></span></div>
+    <p class="sub calnote">${up?"Portföyün bu dönemde enflasyonun üstünde büyüdü.":"Portföyün bu dönemde enflasyonun gerisinde kaldı."} Yıl başındaki değer ve yıl içindeki alım-satımlar kendi tarihlerinden itibaren TÜFE ile büyütülerek karşılaştırılır. Nakit, mevduat, BES ve fiyat geçmişi olmayan varlıklar dahil değildir.</p></section>`;
+}
 function commit(msg){if(msg)buzz(14);snapshot();state.updatedAt=Date.now();lastLocalWrite=state.updatedAt;cacheLocal();applyPrefs();render();if(msg)toast(msg);scheduleSave();syncWatch()}
 function watchItems(){const seen={},out=[];state.portfolios.filter(p=>!/\(örnek\)/.test(p.name||"")).forEach(p=>p.holdings.forEach(h=>{if((+h.qty>0||(h.trades||[]).some(t=>t.type==="sell"))&&PRICED.includes(h.kind)&&h.symbol){const s=h.symbol.toUpperCase().trim(),k=h.kind+":"+s;if(/^[A-Z0-9.\-]{1,12}$/.test(s)&&!seen[k]){seen[k]=1;out.push({k:h.kind,s,c:h.cur})}}}));
   (state.follow||[]).forEach(f=>{const k=f.k+":"+f.s;if(!seen[k]){seen[k]=1;out.push({k:f.k,s:f.s,c:f.c})}});return out}
@@ -1330,6 +1398,7 @@ const I={
   globe:sv('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c2.6 2.4 3.8 5.2 3.8 8.500s-1.2 6.1-3.8 8.500c-2.6-2.4-3.8-5.2-3.8-8.500S9.4 5.9 12 3.500z"/>'),
   layers:sv('<path d="M12 4 3.5 8.5 12 13l8.5-4.500z"/><path d="M3.5 12.5 12 17l8.5-4.500M3.5 16 12 20.5 20.5 16"/>'),
   note:sv('<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/>'),
+  copy:sv('<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>'),
   printer:sv('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>'),
   ingot:sv('<path d="M8.5 5.500h7l2 5.500h-11z"/><path d="M5 13h6.500l1.8 5.500H3.200zM14.5 13H19l1.8 5.500h-7.5"/>'),
   coin:sv('<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.300c-.5-.9-1.4-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2s1 1.8 2.7 2.100c1.8.3 2.8.9 2.8 2.200s-1.2 2.1-2.8 2.100c-1.3 0-2.4-.6-2.9-1.600M12 6v1.900M12 16.300V18"/>'),
@@ -1780,6 +1849,8 @@ function taxReport(Y,opt){opt=opt||{};
     <div class="tiles rp-tiles">${tile("Satış kazancı (net)",tl(gain),gain>=0?"pos-t":"neg-t",S_.length+" satış")}${tile("Kârlı satışlar",tl(pos),"pos-t")}${tile("Zararlı satışlar",tl(neg),neg<0?"neg-t":"")}${tile("Temettü (brüt)",tl(sum(D_,"tl")),"",D_.length?D_.length+" ödeme · yurt dışı stopaj "+tl(sum(D_,"taxTL")):"yok")}</div>
     ${pend?`<div class="note">Bazı işlem günlerinin kuru henüz alınamadı; bu satırlarda bugünkü kur kullanıldı. İnternete bağlıyken rapor kendiliğinden düzelir.</div>`:""}
   </section>
+  ${need?bynCard(Y,S_,D_,sel):""}
+  ${bynCheck(Y,sel,S_,D_)}
   <section class="card"><h2 style="margin-bottom:8px">Satışlar</h2>
   ${S_.length?`<div class="tx-tbl">${S_.map(x=>`<div class="tx-r">
       <div class="tx-h"><b>${esc(x.h.symbol||x.h.name)}</b><span class="sub">${fmtDate(x.date)} · ${fmtN(x.qty,4)} adet · kur ${fmtN(x.fx,4)}${x.fxOk?"":" (geçici)"}</span><b class="num ${x.gain>=0?"pos-t":"neg-t"}">${tl(x.gain)}</b></div>
@@ -2095,6 +2166,7 @@ function rPortfoy(){
   ${cur&&hs.length?foldCard("hedef",targetCard(cur,hs),cur.target&&Object.keys(cur.target).length?(x=>`<span class="sub">sapma ${fmtN(x,1)} puan</span>`)(targetPlan(cur,hs,0).rows.reduce((a,r)=>a+Math.abs(r.cp-r.t),0)/2):""):""}
   ${parts.length?foldCard("dagilim",`<section class="card"><div class="sec" style="margin-bottom:12px"><h2>Dağılım</h2><div class="seg" role="group" aria-label="Dağılım türü">${[["kind","Kategori"],["item","Varlık"],...(hs.some(h=>h.broker)?[["broker","Kurum"]]:[])].map(([k,l])=>`<button data-act="dgmode" data-k="${k}" aria-pressed="${(view.dgMode||"kind")===k}">${l}</button>`).join("")}</div></div>${donut(view.dgMode==="item"?itemParts(hs):view.dgMode==="broker"&&hs.some(h=>h.broker)?brokerParts(hs):parts)}</section>`,`<span class="sub">${esc(parts[0].n.replace(/\s*\(.*\)/,""))} %${fmtN(parts[0].v/parts.reduce((a,q)=>a+q.v,0)*100,0)}</span>`):""}
   ${hs.length?histCard((cur?[cur]:vis).map(p=>p.id),"Değer geçmişi"):""}
+  ${hs.length?(()=>{const R=realData((cur?[cur]:vis).map(p=>p.id));return R?foldCard("real",realCard((cur?[cur]:vis).map(p=>p.id)),`<span class="num ${R.real>=0?"pos-t":"neg-t"}">${fmtPct(R.real)} gerçek</span>`):""})():""}
   ${hs.length?foldCard("kzt",plCal((cur?[cur]:vis).map(p=>p.id)),(()=>{const D=plDays((cur?[cur]:vis).map(p=>p.id)),m=todayISO().slice(0,7),t=Object.keys(D).filter(k=>k.startsWith(m)).reduce((a,k)=>a+D[k].pl,0);return Object.keys(D).length?`<span class="num ${t>=0?"pos-t":"neg-t"}">${S().hide?"••":"bu ay "+(t>=0?"+":"−")+fmt(Math.abs(t),null,{dec:0})}</span>`:""})()):""}
   ${hs.length>1?foldCard("tmap",tmapCard(hs,v),`<span class="sub">${hs.length} varlık</span>`):""}
   ${hs.length?(()=>{const W=weekData(hs);return W?foldCard("hafta",weekCard(hs),`<span class="num ${W.pct>=0?"pos-t":"neg-t"}">${fmtPct(W.pct)}</span>`):""})():""}
