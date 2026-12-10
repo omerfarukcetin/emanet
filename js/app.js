@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.53";
+const APP_VERSION="3.54";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -1619,9 +1619,13 @@ function rOzetSade(){
       <path d="${dl}L${W} ${H}L0 ${H}Z" fill="url(#mzg)"/><path d="${dl}" fill="none" stroke="var(${c})" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <circle cx="${X(vs.length-1)}" cy="${Y(vs[vs.length-1])}" r="3.2" fill="var(${c})"/></svg><span class="mz-sp-l">30 gün <b class="num ${upS?"pos-t":"neg-t"}">${fmtPct(ch)}</b></span></div>`}
   const rows=K.map(([k,v])=>{const c=cellData(hs.filter(h=>h.kind===k),t.v),dd=c.day,tn=tone(dd&&dd.pct);
-    return `<button class="mz-r" data-tab="portfoy" style="--kc:var(${KIND_COLOR[k]||"--c7"})"><span class="mz-ic">${kindBadge(k)}</span>
+    const op=!!(view.mzOpen&&view.mzOpen[k]);
+    const sub=op?`<div class="mz-sub">${hs.filter(h=>h.kind===k).sort((a,b)=>hVal(b)-hVal(a)).map(h=>{const c1=cellData([h],t.v),d1=c1.day,t1=tone(d1&&d1.pct);
+      return `<button class="mz-h" data-act="edit-h" data-id="${h.id}" data-pf="${mp.id}">${hAv(h)}<span class="mz-n"><b>${esc((h.symbol||h.name||"").toUpperCase().slice(0,12))}</b><small>${esc(h.symbol?h.name:"")}${h.symbol&&h.name?" · ":""}<span class="num">${hide?"••":fmtN(+h.qty,+h.qty<10?3:0)}</span></small></span>
+        <span class="mz-rv"><b class="num">${hide?"••••":fmt(hVal(h),null,{dec:0})}</b>${d1&&isFinite(d1.pct)?`<small class="num mz-ch ${t1}">${fmtPct(d1.pct)}</small>`:""}</span></button>`}).join("")}</div>`:"";
+    return `<button class="mz-r${op?" open":""}" data-act="mzk" data-k="${k}" aria-expanded="${op}" style="--kc:var(${KIND_COLOR[k]||"--c7"})"><span class="mz-ic">${kindBadge(k)}</span>
       <span class="mz-n"><b>${esc(kn(k))}</b><small>${nK[k]} varlık · <span class="num">%${fmtN(v/T*100,v/T<.1?1:0)}</span></small></span>
-      <span class="mz-rv"><b class="num">${hide?"••••":fmt(v,null,{dec:0})}</b>${dd&&isFinite(dd.pct)?`<small class="num mz-ch ${tn}">${fmtPct(dd.pct)}</small>`:""}</span></button>`}).join("");
+      <span class="mz-rv"><b class="num">${hide?"••••":fmt(v,null,{dec:0})}</b>${dd&&isFinite(dd.pct)?`<small class="num mz-ch ${tn}">${fmtPct(dd.pct)}</small>`:""}</span><i class="mz-cv" aria-hidden="true">${ic(I.down||I.right,14)}</i></button>${sub}`}).join("");
   const dt=tone(d&&d.pct);
   return `<div class="mz">
     ${state.portfolios.length>1?`<div class="mz-tabs" role="group" aria-label="Görüntülenen portföy">${state.portfolios.map(p=>`<button data-act="ozpf" data-id="${p.id}" aria-pressed="${p.id===mp.id}">${esc(p.name)}</button>`).join("")}</div>`:""}
@@ -4224,6 +4228,7 @@ document.addEventListener("click",e=>{
   if(a==="plcalm"){const t0=todayISO().slice(0,7),[y,m]=(view.calM||t0).split("-").map(Number),d=new Date(y,m-1+(+t.dataset.k),1);view.calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;view.calSel=null;render();return}
   if(a==="plday"){view.calSel=t.dataset.k;render();return}
   if(a==="story"){storySheet();return}
+  if(a==="mzk"){view.mzOpen=view.mzOpen||{};view.mzOpen[t.dataset.k]=!view.mzOpen[t.dataset.k];render();return}
   if(a==="ozstyle"){S().ozStyle=t.dataset.k;commit(t.dataset.k==="sade"?"Sade özet görünümü":"Ayrıntılı özet görünümü");if(view.tab==="ozet")window.scrollTo(0,0);return}
   if(a==="tmmode"){view.tmMode=t.dataset.k;render();return}
   if(a==="tmkind"){const k=t.dataset.k,ex=Array.isArray(S().tmEx)?S().tmEx.slice():["bes"],i=ex.indexOf(k);if(i>=0)ex.splice(i,1);else ex.push(k);S().tmEx=ex;commit();return}
