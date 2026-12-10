@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.48";
+const APP_VERSION="3.49";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -1582,7 +1582,33 @@ function swipeTo(el,dir){
 })();
 function setPf(id){view.pf=id;view.ozPf=id;}
 const ozPf=()=>state.portfolios.find(p=>p.id===view.ozPf)||mainPf()||state.portfolios[0]||null;
+/* ---------- Sade özet ----------
+   Kart yok, kutu yok: büyük tek rakam, bugünkü değişim, döviz/altın karşılığı, tek ince dağılım şeridi ve kategori satırları.
+   Ayarlar → "Özet görünümü" ile ya da sayfanın altındaki bağlantıyla ayrıntılı görünüme geçilir. */
+function rOzetSade(){
+  const mp=ozPf();if(!mp)return null;const t=pfTotals(mp),hide=S().hide;
+  const hs=mp.holdings.filter(h=>+h.qty>0),x=cellData(hs,t.v),d=x.day;
+  const byK={};hs.forEach(h=>{const v=hVal(h);if(v>0)byK[h.kind]=(byK[h.kind]||0)+v});
+  const K=Object.entries(byK).sort((a,b)=>b[1]-a[1]),T=K.reduce((a,e)=>a+e[1],0)||1;
+  const sg=v=>(v>=0?"+":"−")+fmt(Math.abs(v),x.cur,{dec:0});
+  const kn=k=>(KINDS[k]||k).replace(/\s*\(.*\)/,"");
+  const rows=K.map(([k,v])=>{const c=cellData(hs.filter(h=>h.kind===k),t.v),dd=c.day;
+    return `<button class="mz-r" data-tab="portfoy"><i style="background:var(${KIND_COLOR[k]||"--c7"})"></i><span class="mz-n">${esc(kn(k))}<small class="num">%${fmtN(v/T*100,v/T<.1?1:0)}</small></span>
+      <span class="mz-rv"><b class="num">${hide?"••••":fmt(v,null,{dec:0})}</b>${dd&&isFinite(dd.pct)?`<small class="num ${Math.abs(dd.pct)<.05?"sub":dd.pl>=0?"pos-t":"neg-t"}">${fmtPct(dd.pct)}</small>`:""}</span></button>`}).join("");
+  return `<div class="mz">
+    ${state.portfolios.length>1?`<div class="mz-tabs" role="group" aria-label="Görüntülenen portföy">${state.portfolios.map(p=>`<button data-act="ozpf" data-id="${p.id}" aria-pressed="${p.id===mp.id}">${esc(p.name)}</button>`).join("")}</div>`:""}
+    <div class="mz-top"><span class="mz-l">${state.portfolios.length>1?"Toplam değer":esc(mp.name)}</span>${eyeBtn()}</div>
+    <div class="mz-v num" data-cnt="h:${mp.id}" data-v="${t.v}">${money(t.v)}</div>
+    ${d&&isFinite(d.pct)?`<div class="mz-d"><span class="num ${d.pl>=0?"pos-t":"neg-t"}">${hide?"":sg(d.pl)+" "}(${fmtPct(d.pct)})</span> bugün</div>`:""}
+    <div class="mz-e">${eqvChips(t.v)}</div>
+    ${K.length>1?`<div class="mz-bar" role="img" aria-label="${K.map(([k,v])=>kn(k)+" %"+fmtN(v/T*100,0)).join(", ")}">${K.map(([k,v])=>`<i style="flex:${v};background:var(${KIND_COLOR[k]||"--c7"})"></i>`).join("")}</div>`:""}
+    <div class="mz-list">${rows||`<div class="sub">Bu portföyde varlık yok.</div>`}</div>
+    ${hs.length?`<div class="mz-f"><span>Toplam kâr/zarar</span><b class="num ${x.tot.pl>=0?"pos-t":"neg-t"}">${hide?"":sg(x.tot.pl)+" "}(${fmtPct(x.tot.pct)})</b></div>`:""}
+    <button class="mz-sw" data-act="ozstyle" data-k="klasik" type="button">Ayrıntılı görünüme geç</button>
+  </div>`;
+}
 function rOzet(){
+  if(S().ozStyle==="sade"){const h=rOzetSade();if(h!=null)return h}
   const mp=ozPf(),onMain=!mp||isMainPf(mp);
   const t=mp?pfTotals(mp):{v:0,c:0,pl:0,plp:0};
   const recv=debtSum("lent"),pay=debtSum("borrowed");
@@ -1641,7 +1667,7 @@ function rOzet(){
   const name=k=>(OZ_CARDS.find(c=>c[0]===k)||[])[1];
   return top+vis.filter(k=>open||OZ_SHORT.includes(k)).map(k=>P[k]+(k==="assets"?P.note:"")).join("")+
     (short&&rest.length?`<button class="card oz-more" data-act="ozmore" aria-expanded="${open}"><span><b>${open?"Kısa görünüme dön":"Diğer kartlar ("+rest.length+")"}</b><small>${open?"Yalnızca Bugün dikkat ve Varlıklar kalsın":rest.map(name).join(" · ")}</small></span>${ic(open?I.up:I.down,16)}</button>`:"")+
-    `<div class="oz-edit"><button class="btn ghost sm" data-act="ozcards">${ic(I.sliders,14)}Özet kartlarını düzenle</button></div>`;
+    `<div class="oz-edit"><button class="btn ghost sm" data-act="ozcards">${ic(I.sliders,14)}Özet kartlarını düzenle</button><button class="btn ghost sm" data-act="ozstyle" data-k="sade">Sade görünüm</button></div>`;
 }
 
 /* Portföylerin sırası: üstteki düğmeler, kaydırma ve Aile özeti bu sırayı izler */
@@ -2919,6 +2945,7 @@ function rAyarlar(){
     <div class="set-row"><div class="lbl"><b>Piyasa şeridi kaysın</b><small>Özetteki piyasa şeridi televizyondaki gibi yavaşça kayar; parmağını üstüne koyunca durur</small></div><label class="toggle"><input type="checkbox" id="psMove" ${s.psMove===true?"checked":""}><span></span></label></div>
     <div class="set-row"><div class="lbl"><b>Sade görünüm</b><small>Yİ-ÜFE, getiri karşılaştırması, hedef dağılım ve vergi raporu gizlenir; tutarlar, varlıklar ve bütçe kalır</small></div><label class="toggle"><input type="checkbox" id="simpleView" ${s.simple?"checked":""}><span></span></label></div>
     <div class="set-row"><div class="lbl"><b>Yazı boyutu</b></div>${seg("fontSize",[["xs","Çok küçük",11],["s","Küçük",13],["m","Normal",15],["l","Büyük",17],["xl","Çok büyük",19]].map(([v,l,px])=>[v,`<span class="fsA" style="font-size:${px}px" aria-hidden="true">A</span><span class="vh">${l}</span>`]))}<div class="sub fs-cur">${{xs:"Çok küçük",s:"Küçük",m:"Normal",l:"Büyük",xl:"Çok büyük"}[s.fontSize||"m"]}</div></div>
+    <div class="set-row"><div class="lbl"><b>Özet görünümü</b><span>Sade: tek rakam ve kategoriler, kart yok</span></div><div class="seg" role="group">${[["klasik","Ayrıntılı"],["sade","Sade"]].map(([v,l])=>`<button data-act="ozstyle" data-k="${v}" aria-pressed="${(s.ozStyle||"klasik")===v}">${l}</button>`).join("")}</div></div>
     ${tog("compact","Sıkı yerleşim","Kartlar arası boşluğu ve satır yüksekliğini azaltır")}
     ${"vibrate" in navigator?tog("haptic","Dokunuşta titreşim","Düğmelere basınca ve kayıtta çok kısa bir titreşim (Android)"):""}
     ${tog("hide","Tutarları gizle","Başkalarının yanında açarken")}
@@ -4166,6 +4193,7 @@ document.addEventListener("click",e=>{
   if(a==="plcalm"){const t0=todayISO().slice(0,7),[y,m]=(view.calM||t0).split("-").map(Number),d=new Date(y,m-1+(+t.dataset.k),1);view.calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;view.calSel=null;render();return}
   if(a==="plday"){view.calSel=t.dataset.k;render();return}
   if(a==="story"){storySheet();return}
+  if(a==="ozstyle"){S().ozStyle=t.dataset.k;commit(t.dataset.k==="sade"?"Sade özet görünümü":"Ayrıntılı özet görünümü");if(view.tab==="ozet")window.scrollTo(0,0);return}
   if(a==="tmmode"){view.tmMode=t.dataset.k;render();return}
   if(a==="tmkind"){const k=t.dataset.k,ex=Array.isArray(S().tmEx)?S().tmEx.slice():["bes"],i=ex.indexOf(k);if(i>=0)ex.splice(i,1);else ex.push(k);S().tmEx=ex;commit();return}
   if(a==="hrange"){view.hRange=t.dataset.k==="all"?"all":+t.dataset.k;render();return}

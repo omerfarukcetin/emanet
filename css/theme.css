@@ -1767,3 +1767,34 @@ html[data-compact="1"] .hero{padding:14px 16px}
 @media print{.byn-r i{display:none}}
 .real-v b{white-space:nowrap;flex:none}
 .byn .sec{flex-wrap:wrap;gap:2px 10px}
+
+/* ================= 3.49: Sade özet ================= */
+.mz{padding:8px 4px 24px;max-width:560px}
+.mz-tabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.mz-tabs button{border:0;background:none;padding:6px 0 10px;font:inherit;font-size:.86rem;font-weight:500;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.mz-tabs button[aria-pressed="true"]{color:var(--fg);font-weight:650;border-bottom-color:var(--fg)}
+.mz-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mz-l{font-size:.82rem;color:var(--muted);font-weight:500}
+.mz-top .icon-btn{width:34px;height:34px;border:0;background:none;box-shadow:none;color:var(--muted)}
+.mz-v{font-family:var(--f-num,inherit);font-size:clamp(2.4rem,11vw,3.4rem);font-weight:300;letter-spacing:-.035em;line-height:1.05;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.mz-v .cur{font-size:.55em;font-weight:400;margin-right:2px;opacity:.7}
+.mz-d{font-size:.9rem;color:var(--muted)}
+.mz-d span{font-weight:600}
+.mz-e .eqv{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
+.mz-e .eqv span{background:none!important;padding:0!important;font-size:.82rem;color:var(--muted);font-family:var(--f-num,inherit)}
+.mz-bar{display:flex;gap:3px;height:6px;margin:30px 0 8px}
+.mz-bar i{display:block;border-radius:3px;min-width:4px}
+.mz-list{display:flex;flex-direction:column}
+.mz-r{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:14px;padding:16px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mz-r>i{width:8px;height:8px;border-radius:50%}
+.mz-n{display:flex;align-items:baseline;gap:8px;font-size:.95rem;font-weight:500;min-width:0}
+.mz-n small{font-size:.76rem;color:var(--muted);font-family:var(--f-num,inherit)}
+.mz-rv{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.mz-rv b{font-size:.95rem;font-weight:500}
+.mz-rv small{font-size:.74rem;font-weight:600}
+.mz-f{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px;font-size:.86rem;color:var(--muted)}
+.mz-f b{font-weight:600}
+.mz-sw{display:block;margin:34px auto 0;border:0;background:none;font:inherit;font-size:.8rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.oz-edit{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.mz-e .eqv span{border:0!important;box-shadow:none!important}
+.mz-e .eqv span+span::before{content:"·";margin-right:14px;margin-left:-8px;opacity:.6}
