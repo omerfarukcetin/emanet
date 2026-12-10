@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.52";
+const APP_VERSION="3.53";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -1627,9 +1627,8 @@ function rOzetSade(){
     ${state.portfolios.length>1?`<div class="mz-tabs" role="group" aria-label="Görüntülenen portföy">${state.portfolios.map(p=>`<button data-act="ozpf" data-id="${p.id}" aria-pressed="${p.id===mp.id}">${esc(p.name)}</button>`).join("")}</div>`:""}
     <section class="mz-hero">
       <div class="mz-top"><span class="mz-l">${state.portfolios.length>1?"Toplam değer":esc(mp.name)}</span>${eyeBtn()}</div>
-      <div class="mz-v num" data-cnt="h:${mp.id}" data-v="${t.v}">${money(t.v)}</div>
+      <div class="mz-row"><div class="mz-v num" data-cnt="h:${mp.id}" data-v="${t.v}">${money(t.v)}</div>${spark}</div>
       <div class="mz-meta">${d&&isFinite(d.pct)?`<span class="mz-pill ${dt}"><span class="num">${hide?"":sg(d.pl)+" · "}${fmtPct(d.pct)}</span> bugün</span>`:""}<span class="mz-e">${eqvChips(t.v)}</span></div>
-      ${spark}
     </section>
     ${K.length?`<section class="mz-panel">
       <div class="mz-ph"><span>Dağılım</span><span class="num">${K.length} kategori</span></div>

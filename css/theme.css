@@ -1900,3 +1900,12 @@ html[data-compact="1"] .hero{padding:14px 16px}
 .mz-stats b{font-size:.92rem}
 .mz-stats small{font-size:.68rem}
 .mz-sw{margin-top:18px;font-size:.74rem}
+/* 3.53: toplam değer kutusu alçak — grafik tutarın yanında küçük */
+.mz-hero,.mz-hero:not(:has(.mz-sp)){padding:12px 14px 12px}
+.mz-top{margin-bottom:0}
+.mz-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.mz-v{margin:0;flex:none}
+.mz-row .mz-sp{position:relative;flex:1;max-width:130px;height:40px;margin:0}
+.mz-row .mz-sp svg{position:absolute;inset:auto 0 0 0;width:100%;height:30px}
+.mz-row .mz-sp-l{position:absolute;right:0;top:-4px;font-size:.62rem}
+.mz-meta{margin-top:6px}
