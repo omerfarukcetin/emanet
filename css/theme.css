@@ -1868,3 +1868,35 @@ html[data-compact="1"] .hero{padding:14px 16px}
 :root[data-app-theme="dark"] .mz-hero,:root[data-app-theme="dark"] .mz-panel,:root[data-app-theme="dark"] .mz-stats>div{box-shadow:none}
 .mz{width:100%;min-width:0;box-sizing:border-box}
 .mz-tabs{min-width:0;max-width:100%}
+/* 3.52: sade özet daha sıkı — küçük kutular, dar boşluklar */
+.mz{padding-bottom:16px}
+.mz-tabs{margin-bottom:10px;gap:4px}
+.mz-tabs button{padding:5px 11px;font-size:.76rem}
+.mz-hero{padding:14px 16px 0;border-radius:20px}
+.mz-hero:not(:has(.mz-sp)){padding-bottom:14px}
+.mz-top .icon-btn{width:30px;height:30px;margin:-4px -6px -4px 0}
+.mz-top .icon-btn svg{width:18px;height:18px}
+.mz-v{font-size:clamp(1.75rem,7.5vw,2.1rem);margin:2px 0 8px}
+.mz-meta{gap:6px 10px}
+.mz-pill{padding:3px 9px;font-size:.72rem}
+.mz-e .eqv span{font-size:.74rem}
+.mz-sp{margin:8px -16px 0;height:52px}
+.mz-sp svg{height:42px}
+.mz-sp-l{right:16px;font-size:.68rem}
+.mz-panel{margin-top:10px;padding:12px 14px 4px;border-radius:20px}
+.mz-ph{font-size:.7rem}
+.mz-bar{height:5px;margin:8px 0 2px;gap:2px}
+.mz-r{grid-template-columns:30px 1fr auto;gap:10px;padding:8px 0}
+.mz-ic .kbadge{width:30px;height:30px;border-radius:9px}
+.mz-ic .kbadge svg{width:16px;height:16px}
+.mz-ic .kbadge.metal img{width:22px;height:22px}
+.mz-n{gap:1px}
+.mz-n small{font-size:.68rem}
+.mz-rv{gap:2px}
+.mz-ch{padding:1px 6px;font-size:.68rem!important}
+.mz-stats{gap:8px;margin-top:10px}
+.mz-stats>div{padding:10px 14px;border-radius:16px;gap:1px}
+.mz-stats span{font-size:.68rem}
+.mz-stats b{font-size:.92rem}
+.mz-stats small{font-size:.68rem}
+.mz-sw{margin-top:18px;font-size:.74rem}
