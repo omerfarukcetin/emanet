@@ -1708,3 +1708,22 @@ button:active:not(:disabled),.btn:active,[role=button]:active,[data-act]:active:
 .tm-k .chip,.tm-k .chip.on{background:var(--surface-2);color:var(--fg);border-color:transparent;box-shadow:none}
 .tm-k .chip:not(.on){background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 .tm-b small{white-space:nowrap}
+
+/* ================= 3.46: haftalık performans ve hikâye videosu ================= */
+.wk-g{display:grid;gap:12px}
+@media (min-width:560px){.wk-g{grid-template-columns:1fr 1fr}}
+.wk-g .label{margin-bottom:4px}
+.wk-r{display:flex;align-items:center;gap:10px;width:100%;padding:7px 0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.wk-n{flex:1;min-width:0;display:flex;flex-direction:column}
+.wk-n b{font-size:.86rem}
+.wk-n small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-r>.num{font-weight:700;font-size:.9rem}
+.wk-share{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.st-wrap{display:flex;justify-content:center;margin:4px 0 12px}
+.st-wrap canvas{width:min(62vw,270px);height:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);background:#0B1224}
+.tgl-row{display:flex;align-items:center;gap:10px;font-size:.88rem;margin-bottom:10px;cursor:pointer}
+.tgl-row input{width:18px;height:18px;accent-color:var(--accent)}
+.st-prog{position:relative;height:30px;border-radius:10px;background:var(--surface-2);overflow:hidden;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600}
+.st-prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.st-prog span{position:relative}
+.st-prog[hidden]{display:none}

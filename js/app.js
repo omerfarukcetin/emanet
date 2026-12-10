@@ -7,7 +7,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const LS="emanet-state-v1",MK="emanet-market-v1",FXK="emanet-fx-v1",WK="emanet-watch-v1",OWN="emanet-owner",GUEST="emanet-guest";
 const CFG=window.EMANET_CONFIG||{};
-const APP_VERSION="3.45";
+const APP_VERSION="3.46";
 
 const KINDS={hisse:"Hisse (BIST)",abd:"ABD hissesi",fon:"Yatırım fonu (TEFAS)",ppf:"Para piyasası fonu",altin:"Altın",gumus:"Gümüş",doviz:"Döviz",kripto:"Kripto",nakit:"Nakit",mevduat:"Mevduat / katılım hesabı",bes:"BES",emlak:"Gayrimenkul",diger:"Diğer"};
 const CASH_LBL="Nakit (bütçe)";
@@ -592,6 +592,134 @@ function tmapCard(hs,total){
     ${kinds.length>1?`<div class="tm-k" role="group" aria-label="Kutuda gösterilecek türler">${kinds.map(k=>`<button class="chip sm${ex.includes(k)?"":" on"}" data-act="tmkind" data-k="${k}" aria-pressed="${!ex.includes(k)}"><i style="background:var(${KIND_COLOR[k]||"--c7"})"></i>${esc((KINDS[k]||k).replace(/\s*\(.*\)/,""))}</button>`).join("")}</div>`:""}
     ${list.length?`<div class="tm" style="aspect-ratio:${W}/${H}">${boxes}</div>`:`<div class="sub" style="padding:18px 0;text-align:center">Gösterilecek tür seçilmedi. Yukarıdan en az birini seç.</div>`}
     <p class="sub calnote">Kutunun büyüklüğü varlığın portföydeki payı, rengi ${m==="day"?"bugünkü":"alıştan bu yana"} değişimdir. Dokununca varlık açılır.</p></section>`;
+}
+/* ---------- haftalık performans ve hikâye videosu ----------
+   Her varlığın son 7 günlük değişimi tech.json'daki haftalık kapanışlardan (7 gün önceki ya da ondan önceki son kapanış) ve bugünkü fiyattan hesaplanır.
+   Portföyün haftalık değişimi varlıkların değerle ağırlıklı ortalamasıdır. Nakit, mevduat, BES ve değişim verisi olmayanlar dışarıda.
+   Video tarayıcıda çizilir (1080×1920, ~13 sn) ve telefonun kendi kaydedicisiyle (MediaRecorder) MP4 ya da WebM olarak kaydedilir; hiçbir veri dışarı gitmez. */
+function weekPct(h){
+  const k=techKey(h),T=k&&tech&&tech.s&&tech.s[k];if(!T||!T.sp||T.sp.length<2)return null;
+  const lim=addDays(todayISO(),-7);let base=null;for(let i=T.sp.length-1;i>=0;i--){if(T.sp[i][0]<=lim){base=+T.sp[i][1];break}}
+  if(!(base>0))return null;const ep=effPrice(h);let cur=ep.auto&&+ep.p>0&&k.indexOf("gold:")!==0&&k.indexOf("fx:")!==0?+ep.p:+(T.last||T.sp[T.sp.length-1][1]);
+  if(!(cur>0))return null;return (cur/base-1)*100;
+}
+function weekData(hs){
+  const rows=[];const by=new Map();
+  hs.forEach(h=>{if(CASH_KINDS.includes(h.kind)||h.kind==="bes")return;const v=hVal(h);if(!(v>0))return;const p=weekPct(h);if(p==null||!isFinite(p))return;
+    const key=h.kind+":"+(h.symbol||h.name);const o=by.get(key);if(o){o.v+=v;return}const r={h,v,p,sym:(h.symbol||h.name||"").toUpperCase(),name:h.name||""};by.set(key,r);rows.push(r)});
+  if(!rows.length)return null;const T=rows.reduce((a,r)=>a+r.v,0),pct=rows.reduce((a,r)=>a+r.v*r.p,0)/T,pl=rows.reduce((a,r)=>a+(r.v-r.v/(1+r.p/100)),0);
+  const sorted=rows.slice().sort((a,b)=>b.p-a.p);
+  return {pct,pl,n:rows.length,up:sorted.filter(r=>r.p>0).slice(0,3),down:sorted.filter(r=>r.p<0).reverse().slice(0,3),from:addDays(todayISO(),-7),to:todayISO()};
+}
+/* varlık simgesinin resim dosyası (videoda kullanılır); yoksa null → harfli kutu çizilir */
+function avSrc(h){const sy=(h.symbol||"").toUpperCase().trim(),k=h.kind;
+  if(k==="altin"||k==="gumus"||METAL_ETF[sy])return "icons/metal/"+(k==="gumus"||METAL_ETF[sy]==="s"?"silver-bar":GOLD_COIN.has(sy)?"gold-coin":/22AYAR|BILEZIK/.test(sy)?"gold-bangle":"gold-bar")+".svg";
+  if(k==="doviz"){const c=CUR_SIGN[sy]?sy:h.cur!=="TRY"?h.cur:sy;return FX_IMG.has(c)?"icons/fx/"+c+".webp":null}
+  if((k==="fon"||k==="ppf")){const f=fonKurum(h);return f?"icons/fon/"+f+".webp":null}
+  if(k==="hisse"&&BIST_LOGO.has(sy))return "icons/bist/"+sy+".webp";
+  if(k==="abd"&&ABD_LOGO.has(sy.replace(".","-")))return "icons/abd/"+sy.replace(".","-")+".webp";
+  return null}
+function weekCard(hs){
+  const W=weekData(hs);if(!W)return"";const hide=S().hide;
+  const row=r=>`<button class="wk-r" data-act="edit-h" data-id="${r.h.id}" data-pf="${r.h._pf?r.h._pf.id:view.pf}">${hAv(r.h)}<span class="wk-n"><b>${esc(r.sym.slice(0,10))}</b><small>${esc(r.name)}</small></span><span class="num ${r.p>=0?"pos-t":"neg-t"}">${fmtPct(r.p)}</span></button>`;
+  return `<section class="card wk"><div class="sec" style="margin-bottom:10px"><h2>Bu hafta</h2><span class="num ${W.pct>=0?"pos-t":"neg-t"}" style="font-weight:700">${fmtPct(W.pct)}${hide?"":` · ${W.pl>=0?"+":"−"}${fmt(Math.abs(W.pl),"TRY",{dec:0})}`}</span></div>
+    <div class="wk-g">${W.up.length?`<div><div class="label">En çok yükselenler</div>${W.up.map(row).join("")}</div>`:""}${W.down.length?`<div><div class="label">En çok düşenler</div>${W.down.map(row).join("")}</div>`:""}</div>
+    <button class="btn wk-share" data-act="story" type="button">${ic(I.play,16)}Hikâye videosu olarak paylaş</button>
+    <p class="sub calnote">Son 7 günün değişimi; nakit, mevduat ve BES dahil değil. Bilgi amaçlıdır, yatırım tavsiyesi değildir.</p></section>`;
+}
+/* ---- video çizimi ---- */
+const SW_=1080,SH_=1920,SDUR=13.5;
+const ez=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function fitText(c,t,maxW){if(c.measureText(t).width<=maxW)return t;while(t.length>1&&c.measureText(t+"…").width>maxW)t=t.slice(0,-1);return t+"…"}
+const pctTxt=p=>(p>=0?"+%":"−%")+fmtN(Math.abs(p),Math.abs(p)<10?2:1);
+function storyFrame(c,t,D){
+  const F='"Plus Jakarta Sans",system-ui,sans-serif',N='"Emanet Rakam","Plus Jakarta Sans",system-ui,sans-serif',up=D.pct>=0;
+  const G="#3FD68B",R="#FF6B6B",gc=up?G:R;
+  // zemin: koyu lacivert, değişimin yönüne göre çok hafif renkli ışık
+  const g=c.createLinearGradient(0,0,0,SH_);g.addColorStop(0,"#0B1224");g.addColorStop(1,"#131C36");c.fillStyle=g;c.fillRect(0,0,SW_,SH_);
+  const rg=c.createRadialGradient(SW_*.8,SH_*.12,0,SW_*.8,SH_*.12,900);rg.addColorStop(0,(up?"rgba(63,214,139,":"rgba(255,107,107,")+(.16+.04*Math.sin(t*1.6))+")");rg.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=rg;c.fillRect(0,0,SW_,SH_);
+  // üst bilgi şeridi: ilerleme çizgileri (hikâye tarzı)
+  const segs=[[0,3.4],[3.4,7.6],[7.6,11.8],[11.8,SDUR]];segs.forEach(([a,b],i)=>{const x=60+i*(SW_-120+16)/4,w=(SW_-120+16)/4-16;c.fillStyle="rgba(255,255,255,.22)";rr(c,x,56,w,8,4);c.fill();
+    const f=Math.max(0,Math.min(1,(t-a)/(b-a)));if(f>0){c.fillStyle="#fff";rr(c,x,56,w*f,8,4);c.fill()}});
+  c.textBaseline="alphabetic";
+  c.fillStyle="rgba(255,255,255,.85)";c.font=`700 36px ${F}`;c.textAlign="left";c.fillText("Emanet",60,130);
+  c.fillStyle="rgba(255,255,255,.55)";c.font=`500 30px ${F}`;c.textAlign="right";c.fillText(D.range,SW_-60,130);
+  const scene=t<3.4?0:t<7.6?1:t<11.8?2:3,st=[0,3.4,7.6,11.8][scene],lt=t-st;
+  const fadeIn=ez(lt/.5),fadeOut=scene<3?1-ez((lt-([3.4,4.2,4.2][scene]-.35))/.35):1,al=Math.min(fadeIn,fadeOut);
+  c.save();c.globalAlpha=al;const dy=(1-fadeIn)*40;
+  if(scene===0){
+    c.textAlign="left";c.fillStyle="rgba(255,255,255,.7)";c.font=`600 44px ${F}`;c.fillText("Haftalık performans",60,560+dy);
+    c.fillStyle="#fff";c.font=`700 58px ${F}`;c.fillText(fitText(c,D.title,SW_-120),60,640+dy);
+    const v=D.pct*ez(lt/1.6);c.fillStyle=gc;c.font=`800 210px ${N}`;c.fillText(pctTxt(v),52,880+dy);
+    if(D.pl!=null){c.fillStyle="rgba(255,255,255,.82)";c.font=`600 56px ${N}`;c.fillText((D.pl>=0?"+":"−")+fmt(Math.abs(D.pl)*ez(lt/1.6),"TRY",{dec:0}),60,980+dy)}
+    c.fillStyle="rgba(255,255,255,.55)";c.font=`500 34px ${F}`;c.fillText(`${D.n} varlığın son 7 günü`,60,D.pl!=null?1050:990);
+    // küçük çubuk: yükselen / düşen sayısı
+    const tot=D.nUp+D.nDn||1,bw=SW_-120,by=1150+dy;c.fillStyle="rgba(255,255,255,.12)";rr(c,60,by,bw,22,11);c.fill();
+    const wu=bw*D.nUp/tot*ez((lt-.6)/1);c.fillStyle=G;rr(c,60,by,Math.max(0,wu),22,11);c.fill();
+    c.fillStyle=R;const wd=bw*D.nDn/tot*ez((lt-.6)/1);if(wd>0){rr(c,60+bw-wd,by,wd,22,11);c.fill()}
+    c.font=`600 32px ${F}`;c.fillStyle=G;c.textAlign="left";c.fillText(`${D.nUp} yükselen`,60,by+76);c.fillStyle=R;c.textAlign="right";c.fillText(`${D.nDn} düşen`,SW_-60,by+76);
+  }else if(scene===1||scene===2){
+    const L=scene===1?D.up:D.down,col=scene===1?G:R;
+    c.textAlign="left";c.fillStyle="#fff";c.font=`800 76px ${F}`;c.fillText(scene===1?"En çok yükselenler":"En çok düşenler",60,420+dy);
+    c.fillStyle="rgba(255,255,255,.55)";c.font=`500 34px ${F}`;c.fillText("Son 7 gün",60,476+dy);
+    if(!L.length){c.fillStyle="rgba(255,255,255,.7)";c.font=`600 44px ${F}`;c.fillText(scene===1?"Bu hafta yükselen olmadı.":"Bu hafta düşen olmadı.",60,700)}
+    const mx=Math.max(...L.map(r=>Math.abs(r.p)),.01);
+    L.forEach((r,i)=>{const d=.25+i*.28,a=ez((lt-d)/.5),y=600+i*300+(1-a)*60;c.save();c.globalAlpha=al*a;
+      c.fillStyle="rgba(255,255,255,.07)";rr(c,60,y,SW_-120,250,36);c.fill();
+      // simge
+      const ix=100,iy=y+40,is=120;c.fillStyle="#fff";rr(c,ix,iy,is,is,28);c.fill();
+      if(r.img&&r.img.complete&&r.img.naturalWidth){c.save();rr(c,ix,iy,is,is,28);c.clip();const pad=r.metal?10:0;c.drawImage(r.img,ix+pad,iy+pad,is-2*pad,is-2*pad);c.restore()}
+      else{c.fillStyle=r.col;rr(c,ix,iy,is,is,28);c.fill();c.fillStyle="#fff";c.font=`800 ${r.sym.length>4?34:42}px ${F}`;c.textAlign="center";c.fillText(r.sym.slice(0,5),ix+is/2,iy+is/2+14)}
+      c.textAlign="left";c.fillStyle="#fff";c.font=`800 54px ${F}`;c.fillText(fitText(c,r.sym,420),260,y+100);
+      c.fillStyle="rgba(255,255,255,.6)";c.font=`500 32px ${F}`;c.fillText(fitText(c,r.name,430),260,y+146);
+      const v=r.p*ez((lt-d)/1.1);c.textAlign="right";c.fillStyle=col;c.font=`800 70px ${N}`;c.fillText(pctTxt(v),SW_-100,y+120);
+      const bw=SW_-200-60,bx=100,byy=y+196;c.fillStyle="rgba(255,255,255,.1)";rr(c,bx,byy,bw+60,14,7);c.fill();
+      c.fillStyle=col;rr(c,bx,byy,Math.max(14,(bw+60)*Math.abs(r.p)/mx*ez((lt-d)/1.1)),14,7);c.fill();c.restore()});
+  }else{
+    const a=ez(lt/.6);c.textAlign="center";c.fillStyle="#fff";c.font=`800 92px ${F}`;c.fillText("Emanet",SW_/2,820+(1-a)*30);
+    c.fillStyle="rgba(255,255,255,.7)";c.font=`500 38px ${F}`;c.fillText("Portföy · Bütçe · Zekât",SW_/2,890);
+    c.fillStyle=gc;c.font=`800 120px ${N}`;c.fillText(pctTxt(D.pct),SW_/2,1100);c.fillStyle="rgba(255,255,255,.6)";c.font=`500 34px ${F}`;c.fillText("bu hafta",SW_/2,1160);
+    c.fillStyle="rgba(255,255,255,.4)";c.font=`500 28px ${F}`;c.fillText("Bilgi amaçlıdır, yatırım tavsiyesi değildir.",SW_/2,SH_-120);
+  }
+  c.restore();
+}
+async function storyData(hs,showAmt){
+  const W=weekData(hs);if(!W)return null;const pf=view.pf!=="all"&&state.portfolios.find(p=>p.id===view.pf);
+  const dd=d=>new Date(d+"T00:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"});
+  const prep=r=>{const src=avSrc(r.h),o={sym:r.sym,name:r.name,p:r.p,metal:!!src&&src.indexOf("metal/")>=0,col:`hsl(${avHue(r.sym)} 45% 42%)`};if(src){o.img=new Image();o.img.src=src}return o};
+  const all=hs.filter(h=>!CASH_KINDS.includes(h.kind)&&h.kind!=="bes"&&hVal(h)>0).map(weekPct).filter(p=>p!=null);
+  const D={title:pf?pf.name:"Tüm portföyler",range:dd(W.from)+" – "+dd(W.to),pct:W.pct,pl:showAmt?W.pl:null,n:W.n,up:W.up.map(prep),down:W.down.map(prep),nUp:all.filter(p=>p>0).length,nDn:all.filter(p=>p<0).length};
+  await Promise.all([...D.up,...D.down].filter(o=>o.img).map(o=>o.img.decode().catch(()=>{})));
+  try{await document.fonts.load('800 40px "Emanet Rakam"');await document.fonts.load('700 40px "Plus Jakarta Sans"');await document.fonts.ready}catch(e){}
+  return D;
+}
+function storyMime(){if(!window.MediaRecorder)return null;for(const m of ["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"])try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}return null}
+async function storySheet(){
+  const hs=allHoldings(view.pf||"all",view.owner);if(!weekData(hs))return toast("Haftalık değişim için yeterli fiyat geçmişi yok");
+  let showAmt=false,D=await storyData(hs,false),raf=0,t0=performance.now(),busy=false;const mime=storyMime();
+  openSheet(`<h3>Haftalık hikâye</h3>
+    <div class="st-wrap"><canvas id="stC" width="${SW_}" height="${SH_}" aria-label="Haftalık performans hikâyesi önizlemesi"></canvas></div>
+    <label class="tgl-row"><input type="checkbox" id="stAmt"> <span>Tutarı da göster <small class="sub">(kapalıyken yalnızca yüzdeler)</small></span></label>
+    <div class="st-prog" id="stProg" hidden><i></i><span>Video hazırlanıyor…</span></div>
+    <div class="actions eq"><button class="btn primary" id="stRec" type="button" ${mime?"":"disabled"}>${mime?"Videoyu oluştur":"Bu tarayıcı video kaydetmiyor"}</button><button class="btn" id="stImg" type="button">Resim olarak kaydet</button></div>
+    <p class="sub" style="font-size:.76rem;margin-top:8px">Video telefonunda oluşturulur (13 sn, 1080×1920, Instagram/WhatsApp hikâyesine uygun); veriler hiçbir yere gönderilmez. Oluşurken bu ekranda kal.</p>`);
+  const sh=$("#sheet"),cv=sh.querySelector("#stC"),c=cv.getContext("2d");
+  const loop=()=>{if(!cv.isConnected){cancelAnimationFrame(raf);return}if(!busy){const t=((performance.now()-t0)/1000)%SDUR;storyFrame(c,t,D)}raf=requestAnimationFrame(loop)};loop();
+  sh.querySelector("#stAmt").onchange=async e=>{showAmt=e.target.checked;D=await storyData(hs,showAmt);t0=performance.now()};
+  const fname=ext=>`emanet-haftalik-${todayISO()}.${ext}`;
+  const deliver=async(blob,ext,label)=>{const f=new File([blob],fname(ext),{type:blob.type});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Haftalık performans"});return}}catch(e){if(e&&e.name==="AbortError")return}
+    const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(label+" indirildi")};
+  sh.querySelector("#stImg").onclick=()=>{busy=true;storyFrame(c,2.6,D);cv.toBlob(b=>{busy=false;if(b)deliver(b,"png","Resim")},"image/png")};
+  sh.querySelector("#stRec").onclick=async()=>{if(busy)return;busy=true;const btn=sh.querySelector("#stRec"),pr=sh.querySelector("#stProg");btn.disabled=true;pr.hidden=false;
+    try{const st=cv.captureStream(30),chunks=[];const rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:6e6});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+      const done=new Promise(r=>rec.onstop=r);rec.start(500);const s0=performance.now();
+      await new Promise(res=>{const step=()=>{const t=(performance.now()-s0)/1000;storyFrame(c,Math.min(t,SDUR-.001),D);pr.querySelector("i").style.width=Math.min(100,t/SDUR*100)+"%";if(t<SDUR)requestAnimationFrame(step);else res()};step()});
+      rec.stop();await done;st.getTracks().forEach(k=>k.stop());
+      const blob=new Blob(chunks,{type:mime.split(";")[0]});await deliver(blob,mime.indexOf("mp4")>=0?"mp4":"webm","Video")}
+    catch(e){toast("Video oluşturulamadı: "+(e&&e.message||""))}
+    finally{busy=false;btn.disabled=false;pr.hidden=true;t0=performance.now()}};
 }
 function commit(msg){if(msg)buzz(14);snapshot();state.updatedAt=Date.now();lastLocalWrite=state.updatedAt;cacheLocal();applyPrefs();render();if(msg)toast(msg);scheduleSave();syncWatch()}
 function watchItems(){const seen={},out=[];state.portfolios.filter(p=>!/\(örnek\)/.test(p.name||"")).forEach(p=>p.holdings.forEach(h=>{if((+h.qty>0||(h.trades||[]).some(t=>t.type==="sell"))&&PRICED.includes(h.kind)&&h.symbol){const s=h.symbol.toUpperCase().trim(),k=h.kind+":"+s;if(/^[A-Z0-9.\-]{1,12}$/.test(s)&&!seen[k]){seen[k]=1;out.push({k:h.kind,s,c:h.cur})}}}));
@@ -1934,6 +2062,7 @@ function rPortfoy(){
   ${hs.length?histCard((cur?[cur]:vis).map(p=>p.id),"Değer geçmişi"):""}
   ${hs.length?foldCard("kzt",plCal((cur?[cur]:vis).map(p=>p.id)),(()=>{const D=plDays((cur?[cur]:vis).map(p=>p.id)),m=todayISO().slice(0,7),t=Object.keys(D).filter(k=>k.startsWith(m)).reduce((a,k)=>a+D[k].pl,0);return Object.keys(D).length?`<span class="num ${t>=0?"pos-t":"neg-t"}">${S().hide?"••":"bu ay "+(t>=0?"+":"−")+fmt(Math.abs(t),null,{dec:0})}</span>`:""})()):""}
   ${hs.length>1?foldCard("tmap",tmapCard(hs,v),`<span class="sub">${hs.length} varlık</span>`):""}
+  ${hs.length?(()=>{const W=weekData(hs);return W?foldCard("hafta",weekCard(hs),`<span class="num ${W.pct>=0?"pos-t":"neg-t"}">${fmtPct(W.pct)}</span>`):""})():""}
   ${closed.length?foldCard("kapanan",closedCard(closed,multi),`<span class="sub">${closed.length} varlık</span>`):""}
   ${hs.length?foldCard("bench",benchCard((cur?[cur]:vis).map(p=>p.id)),(b=>b?`<span class="num ${b.items[0].v>=0?"pos-t":"neg-t"}">${fmtPct(b.items[0].v)}</span>`:"")(benchCalc((cur?[cur]:vis).map(p=>p.id),view.hRange||90))):""}
   ${(()=>{const all=[];(cur?[cur]:vis).forEach(p=>p.holdings.forEach(ph=>(ph.trades||[]).forEach(t=>all.push({h:ph,t,pf:p.id,pn:p.name}))));
@@ -3929,6 +4058,7 @@ document.addEventListener("click",e=>{
   if(a==="bnsel"){view.bnSel=view.bnSel===t.dataset.k?null:t.dataset.k;render();return}
   if(a==="plcalm"){const t0=todayISO().slice(0,7),[y,m]=(view.calM||t0).split("-").map(Number),d=new Date(y,m-1+(+t.dataset.k),1);view.calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;view.calSel=null;render();return}
   if(a==="plday"){view.calSel=t.dataset.k;render();return}
+  if(a==="story"){storySheet();return}
   if(a==="tmmode"){view.tmMode=t.dataset.k;render();return}
   if(a==="tmkind"){const k=t.dataset.k,ex=Array.isArray(S().tmEx)?S().tmEx.slice():["bes"],i=ex.indexOf(k);if(i>=0)ex.splice(i,1);else ex.push(k);S().tmEx=ex;commit();return}
   if(a==="hrange"){view.hRange=t.dataset.k==="all"?"all":+t.dataset.k;render();return}
