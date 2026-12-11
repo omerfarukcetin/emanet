@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-11T03:20:28.013Z",
+ "updatedAt": "2026-12-11T03:30:55.742Z",
  "fx": {
-  "EUR": 55.2265,
-  "USD": 51.2146,
-  "GBP": 66.1487,
-  "CHF": 59.2626,
+  "EUR": 55.2228,
+  "USD": 51.2161,
+  "GBP": 66.1452,
+  "CHF": 59.2505,
   "JPY": 0.3177,
   "RUB": 0.6226,
   "SAR": 13.6453,
-  "AED": 13.9496,
-  "CAD": 35.5559,
-  "AUD": 33.2434,
-  "CNY": 7.6648,
-  "DKK": 7.3812,
-  "SEK": 4.8846,
-  "NOK": 5.1449,
+  "AED": 13.9499,
+  "CAD": 35.5593,
+  "AUD": 33.2495,
+  "CNY": 7.6643,
+  "DKK": 7.3804,
+  "SEK": 4.8845,
+  "NOK": 5.1465,
   "KWD": 165.6965,
-  "QAR": 14.4523,
-  "AZN": 30.1262,
-  "GEL": 19.6979,
+  "QAR": 14.4525,
+  "AZN": 30.1271,
+  "GEL": 19.6985,
   "BGN": 28.9337,
-  "RON": 10.3149,
+  "RON": 10.3142,
   "KZT": 0.1092
  },
  "gold": {
-  "ata": 40641,
+  "ata": 40648,
   "aziz": null,
-  "ceyrek": 9937,
-  "cumhuriyet": 40641,
-  "gram": 6006.84,
-  "gumus": 70.16,
-  "hamit": 40641,
-  "resat": 40641,
-  "resatAlis": 39331.33,
-  "resatSatis": 40176.42,
-  "tam": 39579,
-  "yarim": 19850,
+  "ceyrek": 9939,
+  "cumhuriyet": 40648,
+  "gram": 6006.77,
+  "gumus": 70.25,
+  "hamit": 40648,
+  "resat": 40648,
+  "resatAlis": 39351.01,
+  "resatSatis": 40196.02,
+  "tam": 39586,
+  "yarim": 19854,
   "resatKaynak": "altin.in",
-  "ayar22": 5683.4,
+  "ayar22": 5684.25,
   "ayar18": 4865,
-  "ayar14": 4443.84
+  "ayar14": 4444.43
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.1
   },
   "kripto:ETH": {
-   "p": 1446.98,
+   "p": 1454.51,
    "cur": "USD",
-   "t": "2026-12-11T03:20:15.000Z",
+   "t": "2026-12-11T03:30:15.000Z",
    "pc": 1447.97
   },
   "kripto:XRP": {
-   "p": 0.778,
+   "p": 0.7815,
    "cur": "USD",
-   "t": "2026-12-11T03:20:15.000Z",
+   "t": "2026-12-11T03:30:14.000Z",
    "pc": 0.7805
   },
   "abd:SCHG": {
@@ -170,6 +170,7 @@
  },
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
+  "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "ENR: fon fiyatı alınamadı (fetch failed)"
  ]
 }
