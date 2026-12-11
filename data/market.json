@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-11T01:00:26.816Z",
+ "updatedAt": "2026-12-11T01:10:35.666Z",
  "fx": {
   "EUR": 55.2073,
   "USD": 51.2114,
   "GBP": 66.2046,
   "CHF": 59.2837,
-  "JPY": 0.3178,
+  "JPY": 0.3177,
   "RUB": 0.622,
   "SAR": 13.6406,
   "AED": 13.9484,
@@ -24,22 +24,22 @@
   "KZT": 0.1097
  },
  "gold": {
-  "ata": 41022,
+  "ata": 40933,
   "aziz": null,
-  "ceyrek": 10030,
-  "cumhuriyet": 41022,
-  "gram": 6063.63,
-  "gumus": 71.27,
-  "hamit": 41022,
-  "resat": 41022,
-  "resatAlis": 39726.28,
-  "resatSatis": 40579.43,
-  "tam": 39950,
-  "yarim": 20036,
+  "ceyrek": 10009,
+  "cumhuriyet": 40933,
+  "gram": 6050.21,
+  "gumus": 70.9,
+  "hamit": 40933,
+  "resat": 40933,
+  "resatAlis": 39570.54,
+  "resatSatis": 40419.86,
+  "tam": 39864,
+  "yarim": 19993,
   "resatKaynak": "altin.in",
-  "ayar22": 5736.78,
+  "ayar22": 5724.32,
   "ayar18": 4910,
-  "ayar14": 4480.75
+  "ayar14": 4472.14
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.1
   },
   "kripto:ETH": {
-   "p": 1461.61,
+   "p": 1460.89,
    "cur": "USD",
-   "t": "2026-12-11T01:00:13.000Z",
+   "t": "2026-12-11T01:10:20.000Z",
    "pc": 1447.97
   },
   "kripto:XRP": {
-   "p": 0.7842,
+   "p": 0.7845,
    "cur": "USD",
-   "t": "2026-12-11T01:00:12.000Z",
+   "t": "2026-12-11T01:10:22.000Z",
    "pc": 0.7805
   },
   "abd:SCHG": {
@@ -168,7 +168,7 @@
    "pc": 50.88
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
