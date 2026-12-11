@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-11T06:00:56.613Z",
+ "updatedAt": "2026-12-11T06:10:47.686Z",
  "fx": {
-  "EUR": 55.2406,
-  "USD": 51.2154,
-  "GBP": 66.1737,
-  "CHF": 59.2794,
+  "EUR": 55.2288,
+  "USD": 51.2108,
+  "GBP": 66.1527,
+  "CHF": 59.2512,
   "JPY": 0.3177,
-  "RUB": 0.6195,
+  "RUB": 0.6196,
   "SAR": 13.6406,
-  "AED": 13.9506,
-  "CAD": 35.5628,
-  "AUD": 33.2503,
-  "CNY": 7.6652,
-  "DKK": 7.3858,
-  "SEK": 4.8875,
-  "NOK": 5.1483,
+  "AED": 13.9484,
+  "CAD": 35.5433,
+  "AUD": 33.2358,
+  "CNY": 7.6638,
+  "DKK": 7.383,
+  "SEK": 4.8847,
+  "NOK": 5.1462,
   "KWD": 165.668,
-  "QAR": 14.4533,
-  "AZN": 30.1267,
-  "GEL": 19.6982,
+  "QAR": 14.451,
+  "AZN": 30.124,
+  "GEL": 19.6965,
   "BGN": 28.9337,
-  "RON": 10.3198,
-  "KZT": 0.1092
+  "RON": 10.3175,
+  "KZT": 0.1091
  },
  "gold": {
-  "ata": 40782,
+  "ata": 40797,
   "aziz": null,
-  "ceyrek": 9972,
-  "cumhuriyet": 40782,
-  "gram": 6015.95,
-  "gumus": 70.35,
-  "hamit": 40782,
-  "resat": 40782,
-  "resatAlis": 39544.99,
-  "resatSatis": 40319,
-  "tam": 39686,
-  "yarim": 19889,
+  "ceyrek": 9976,
+  "cumhuriyet": 40797,
+  "gram": 6016.72,
+  "gumus": 70.45,
+  "hamit": 40797,
+  "resat": 40797,
+  "resatAlis": 39633.48,
+  "resatSatis": 40334.51,
+  "tam": 39701,
+  "yarim": 19896,
   "resatKaynak": "altin.in",
-  "ayar22": 5703.32,
-  "ayar18": 4875,
-  "ayar14": 4457.61
+  "ayar22": 5705.08,
+  "ayar18": 4880,
+  "ayar14": 4458.83
  },
  "quotes": {
   "abd:LPTH": {
@@ -61,10 +61,10 @@
    "pc": 5.56
   },
   "ppf:KLU": {
-   "p": 5.381286,
+   "p": 5.386516,
    "cur": "TRY",
-   "t": "2026-12-10",
-   "pc": 5.376218,
+   "t": "2026-12-11",
+   "pc": 5.381286,
    "n": "KUVEYT TÜRK PORTFÖY PARA PİYASASI KATILIM (TL) FONU"
   },
   "ppf:ENR": {
@@ -107,10 +107,10 @@
    "pc": 44.23
   },
   "fon:KPA": {
-   "p": 1.355238,
+   "p": 1.346399,
    "cur": "TRY",
-   "t": "2026-12-10",
-   "pc": 1.331902,
+   "t": "2026-12-11",
+   "pc": 1.355238,
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
@@ -138,15 +138,15 @@
    "pc": 9.1
   },
   "kripto:ETH": {
-   "p": 1443.4,
+   "p": 1440.9,
    "cur": "USD",
-   "t": "2026-12-11T06:00:19.000Z",
+   "t": "2026-12-11T06:10:10.000Z",
    "pc": 1447.97
   },
   "kripto:XRP": {
-   "p": 0.7805,
+   "p": 0.7796,
    "cur": "USD",
-   "t": "2026-12-11T06:00:17.000Z",
+   "t": "2026-12-11T06:10:09.000Z",
    "pc": 0.7805
   },
   "abd:SCHG": {
@@ -171,6 +171,6 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "GSP: fon fiyatı alınamadı (fetch failed)"
+  "ZPO: fon fiyatı alınamadı (fetch failed)"
  ]
 }
