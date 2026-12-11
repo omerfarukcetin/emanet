@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-11T21:01:10.496Z",
+ "updatedAt": "2026-12-11T21:10:33.725Z",
  "fx": {
-  "EUR": 55.2688,
-  "USD": 51.2093,
-  "GBP": 66.1919,
-  "CHF": 59.3456,
+  "EUR": 55.2684,
+  "USD": 51.2101,
+  "GBP": 66.1923,
+  "CHF": 59.3396,
   "JPY": 0.317661,
   "RUB": 0.6194,
   "SAR": 13.6444,
-  "AED": 13.9423,
-  "CAD": 35.6189,
-  "AUD": 33.4141,
-  "CNY": 7.6605,
-  "DKK": 7.388,
-  "SEK": 4.9006,
-  "NOK": 5.1361,
+  "AED": 13.9429,
+  "CAD": 35.6163,
+  "AUD": 33.4088,
+  "CNY": 7.6609,
+  "DKK": 7.3877,
+  "SEK": 4.9009,
+  "NOK": 5.1359,
   "KWD": 165.7108,
-  "QAR": 14.5699,
-  "AZN": 30.1231,
-  "GEL": 19.6959,
+  "QAR": 14.5704,
+  "AZN": 30.1236,
+  "GEL": 19.6962,
   "BGN": 28.9337,
-  "RON": 10.3286,
+  "RON": 10.3303,
   "KZT": 0.109
  },
  "gold": {
@@ -28,24 +28,24 @@
   "aziz": null,
   "ceyrek": 10290,
   "cumhuriyet": 42137,
-  "gram": 6126.05,
-  "gumus": 71.89,
+  "gram": 6125,
+  "gumus": 71.84,
   "hamit": 42137,
   "resat": 42137,
-  "resatAlis": 40388.49,
-  "resatSatis": 41032.61,
+  "resatAlis": 40399.45,
+  "resatSatis": 41044.48,
   "tam": 41005,
   "yarim": 20550,
   "resatKaynak": "altin.in",
   "ayar22": 5893.37,
-  "ayar18": 4960,
+  "ayar18": 4965,
   "ayar14": 4589.03
  },
  "quotes": {
   "abd:LPTH": {
    "p": 6.05,
    "cur": "USD",
-   "t": "2026-12-11T21:00:00.000Z",
+   "t": "2026-12-11T21:00:02.000Z",
    "pc": 6.04
   },
   "hisse:SOKE": {
@@ -138,15 +138,15 @@
    "pc": 8.7
   },
   "kripto:ETH": {
-   "p": 1434.76,
+   "p": 1442.39,
    "cur": "USD",
-   "t": "2026-12-11T21:00:16.000Z",
+   "t": "2026-12-11T21:10:17.000Z",
    "pc": 1447.97
   },
   "kripto:XRP": {
-   "p": 0.7681,
+   "p": 0.7712,
    "cur": "USD",
-   "t": "2026-12-11T21:00:15.000Z",
+   "t": "2026-12-11T21:10:16.000Z",
    "pc": 0.7805
   },
   "abd:SCHG": {
@@ -178,6 +178,6 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KTB: fon fiyatı alınamadı (fetch failed)"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
