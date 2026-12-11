@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-11T01:10:35.666Z",
+ "updatedAt": "2026-12-11T01:20:26.665Z",
  "fx": {
-  "EUR": 55.2073,
-  "USD": 51.2114,
-  "GBP": 66.2046,
-  "CHF": 59.2837,
+  "EUR": 55.2035,
+  "USD": 51.2133,
+  "GBP": 66.172,
+  "CHF": 59.2747,
   "JPY": 0.3177,
-  "RUB": 0.622,
-  "SAR": 13.6406,
-  "AED": 13.9484,
-  "CAD": 35.5809,
-  "AUD": 33.3052,
-  "CNY": 7.6638,
-  "DKK": 7.3807,
-  "SEK": 4.8863,
-  "NOK": 5.1536,
+  "RUB": 0.6226,
+  "SAR": 13.6361,
+  "AED": 13.9493,
+  "CAD": 35.5648,
+  "AUD": 33.2682,
+  "CNY": 7.6633,
+  "DKK": 7.3798,
+  "SEK": 4.8844,
+  "NOK": 5.1503,
   "KWD": 165.6698,
-  "QAR": 14.0803,
+  "QAR": 14.0812,
   "AZN": 30.1244,
-  "GEL": 19.6967,
+  "GEL": 19.6974,
   "BGN": 28.9337,
-  "RON": 10.3139,
+  "RON": 10.3128,
   "KZT": 0.1097
  },
  "gold": {
-  "ata": 40933,
+  "ata": 40770,
   "aziz": null,
-  "ceyrek": 10009,
-  "cumhuriyet": 40933,
-  "gram": 6050.21,
-  "gumus": 70.9,
-  "hamit": 40933,
-  "resat": 40933,
-  "resatAlis": 39570.54,
-  "resatSatis": 40419.86,
-  "tam": 39864,
-  "yarim": 19993,
+  "ceyrek": 9969,
+  "cumhuriyet": 40770,
+  "gram": 6026.25,
+  "gumus": 70.56,
+  "hamit": 40770,
+  "resat": 40770,
+  "resatAlis": 39475.21,
+  "resatSatis": 40322.65,
+  "tam": 39705,
+  "yarim": 19913,
   "resatKaynak": "altin.in",
-  "ayar22": 5724.32,
-  "ayar18": 4910,
-  "ayar14": 4472.14
+  "ayar22": 5701.48,
+  "ayar18": 4885,
+  "ayar14": 4456.34
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.1
   },
   "kripto:ETH": {
-   "p": 1460.89,
+   "p": 1460.94,
    "cur": "USD",
-   "t": "2026-12-11T01:10:20.000Z",
+   "t": "2026-12-11T01:20:10.000Z",
    "pc": 1447.97
   },
   "kripto:XRP": {
-   "p": 0.7845,
+   "p": 0.784,
    "cur": "USD",
-   "t": "2026-12-11T01:10:22.000Z",
+   "t": "2026-12-11T01:20:14.000Z",
    "pc": 0.7805
   },
   "abd:SCHG": {
@@ -168,7 +168,7 @@
    "pc": 50.88
   }
  },
- "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)"
  ]
