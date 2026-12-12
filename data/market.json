@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T08:51:52.589Z",
+ "updatedAt": "2026-12-12T09:01:19.503Z",
  "fx": {
   "EUR": 55.2684,
   "USD": 51.2101,
@@ -138,15 +138,15 @@
    "pc": 8.7
   },
   "kripto:ETH": {
-   "p": 1459.63,
+   "p": 1462.77,
    "cur": "USD",
-   "t": "2026-12-12T08:50:09.000Z",
+   "t": "2026-12-12T09:00:16.000Z",
    "pc": 1448.73
   },
   "kripto:XRP": {
-   "p": 0.7786,
+   "p": 0.7787,
    "cur": "USD",
-   "t": "2026-12-12T08:50:07.000Z",
+   "t": "2026-12-12T09:00:15.000Z",
    "pc": 0.7747
   },
   "abd:SCHG": {
@@ -179,8 +179,8 @@
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KLU: fon fiyatı alınamadı (TEFAS bozuk yanıt)",
-  "ENR: fon fiyatı alınamadı (fetch failed)",
-  "ZPO: fon fiyatı alınamadı (fetch failed)",
+  "ENR: fon fiyatı alınamadı (TEFAS bozuk yanıt)",
+  "ZPO: fon fiyatı alınamadı (TEFAS bozuk yanıt)",
   "TEFAS art arda yanıt vermedi; kalan fonlar bu turda atlandı"
  ]
 }
