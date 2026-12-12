@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T05:10:33.919Z",
+ "updatedAt": "2026-12-12T05:21:52.092Z",
  "fx": {
   "EUR": 55.2684,
   "USD": 51.2101,
@@ -138,15 +138,15 @@
    "pc": 8.7
   },
   "kripto:ETH": {
-   "p": 1459.35,
+   "p": 1457.85,
    "cur": "USD",
-   "t": "2026-12-12T05:10:15.000Z",
+   "t": "2026-12-12T05:20:12.000Z",
    "pc": 1448.73
   },
   "kripto:XRP": {
-   "p": 0.7819,
+   "p": 0.7815,
    "cur": "USD",
-   "t": "2026-12-12T05:10:18.000Z",
+   "t": "2026-12-12T05:20:11.000Z",
    "pc": 0.7747
   },
   "abd:SCHG": {
@@ -175,9 +175,12 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
+  "KLU: fon fiyatı alınamadı (TEFAS 503)",
+  "ENR: fon fiyatı alınamadı (fetch failed)",
+  "ZPO: fon fiyatı alınamadı (fetch failed)",
+  "TEFAS art arda yanıt vermedi; kalan fonlar bu turda atlandı"
  ]
 }
