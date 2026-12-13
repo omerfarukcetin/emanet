@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T22:00:34.003Z",
+ "updatedAt": "2026-12-13T22:10:42.974Z",
  "fx": {
   "EUR": 55.3617,
   "USD": 51.2194,
@@ -32,8 +32,8 @@
   "gumus": 72.14,
   "hamit": 41555,
   "resat": 41555,
-  "resatAlis": 40528.05,
-  "resatSatis": 41047.06,
+  "resatAlis": 40523.06,
+  "resatSatis": 41042.06,
   "tam": 40438,
   "yarim": 20266,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 8.7
   },
   "kripto:ETH": {
-   "p": 1475.99,
+   "p": 1472.08,
    "cur": "USD",
-   "t": "2026-12-13T22:00:13.000Z",
+   "t": "2026-12-13T22:10:24.000Z",
    "pc": 1457.68
   },
   "kripto:XRP": {
-   "p": 0.789,
+   "p": 0.7873,
    "cur": "USD",
-   "t": "2026-12-13T22:00:15.000Z",
+   "t": "2026-12-13T22:10:21.000Z",
    "pc": 0.7775
   },
   "abd:SCHG": {
@@ -175,7 +175,7 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
