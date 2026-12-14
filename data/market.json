@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T18:31:25.298Z",
+ "updatedAt": "2026-12-14T18:40:40.156Z",
  "fx": {
   "EUR": 55.0929,
   "USD": 51.2366,
@@ -32,8 +32,8 @@
   "gumus": 69.28,
   "hamit": 40876,
   "resat": 40876,
-  "resatAlis": 39763.49,
-  "resatSatis": 40333.51,
+  "resatAlis": 39787.59,
+  "resatSatis": 40357.57,
   "tam": 39778,
   "yarim": 19935,
   "resatKaynak": "altin.in",
@@ -43,9 +43,9 @@
  },
  "quotes": {
   "abd:LPTH": {
-   "p": 5.91,
+   "p": 5.94,
    "cur": "USD",
-   "t": "2026-12-14T18:30:13.000Z",
+   "t": "2026-12-14T18:40:00.000Z",
    "pc": 6.05
   },
   "hisse:SOKE": {
@@ -89,15 +89,15 @@
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
-   "p": 122.87,
+   "p": 123.08,
    "cur": "USD",
-   "t": "2026-12-14T18:29:48.000Z",
+   "t": "2026-12-14T18:40:20.000Z",
    "pc": 123.04
   },
   "abd:SCHD": {
    "p": 33.75,
    "cur": "USD",
-   "t": "2026-12-14T18:30:15.000Z",
+   "t": "2026-12-14T18:40:19.000Z",
    "pc": 34.02
   },
   "hisse:OPT25": {
@@ -132,39 +132,39 @@
    "pc": 60.65
   },
   "abd:OWL": {
-   "p": 8.84,
+   "p": 8.855,
    "cur": "USD",
-   "t": "2026-12-14T18:30:28.000Z",
+   "t": "2026-12-14T18:40:15.000Z",
    "pc": 8.92
   },
   "kripto:ETH": {
-   "p": 1443.08,
+   "p": 1446.4,
    "cur": "USD",
-   "t": "2026-12-14T18:30:26.000Z",
+   "t": "2026-12-14T18:40:22.000Z",
    "pc": 1469.4
   },
   "kripto:XRP": {
-   "p": 0.7644,
+   "p": 0.7667,
    "cur": "USD",
-   "t": "2026-12-14T18:30:28.000Z",
+   "t": "2026-12-14T18:40:24.000Z",
    "pc": 0.7859
   },
   "abd:SCHG": {
-   "p": 31.49,
+   "p": 31.54,
    "cur": "USD",
-   "t": "2026-12-14T18:30:27.000Z",
+   "t": "2026-12-14T18:40:24.000Z",
    "pc": 31.63
   },
   "abd:VOO": {
-   "p": 645.49,
+   "p": 646.45,
    "cur": "USD",
-   "t": "2026-12-14T18:30:30.000Z",
+   "t": "2026-12-14T18:40:24.000Z",
    "pc": 648.43
   },
   "abd:GPIQ": {
-   "p": 49.73,
+   "p": 49.84,
    "cur": "USD",
-   "t": "2026-12-14T18:29:55.000Z",
+   "t": "2026-12-14T18:40:03.000Z",
    "pc": 49.94
   },
   "fon:KTV": {
@@ -178,7 +178,6 @@
  "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "GSP: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
