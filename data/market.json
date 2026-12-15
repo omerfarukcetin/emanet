@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T09:31:10.694Z",
+ "updatedAt": "2026-12-15T09:41:02.699Z",
  "fx": {
   "EUR": 55.0546,
   "USD": 51.2629,
@@ -32,8 +32,8 @@
   "gumus": 70.42,
   "hamit": 41053,
   "resat": 41053,
-  "resatAlis": 40050.97,
-  "resatSatis": 40732.97,
+  "resatAlis": 40049.03,
+  "resatSatis": 40736.03,
   "tam": 39949,
   "yarim": 20030,
   "resatKaynak": "altin.in",
@@ -49,15 +49,15 @@
    "pc": 6.05
   },
   "hisse:SOKE": {
-   "p": 6.24,
+   "p": 6.25,
    "cur": "TRY",
-   "t": "2026-12-15T09:13:55.000Z",
+   "t": "2026-12-15T09:22:54.000Z",
    "pc": 6.2
   },
   "hisse:BALSU": {
    "p": 5.81,
    "cur": "TRY",
-   "t": "2026-12-15T09:15:20.000Z",
+   "t": "2026-12-15T09:25:21.000Z",
    "pc": 5.85
   },
   "ppf:KLU": {
@@ -101,9 +101,9 @@
    "pc": 34.02
   },
   "hisse:OPT25": {
-   "p": 44.3,
+   "p": 44.29,
    "cur": "TRY",
-   "t": "2026-12-15T09:12:40.000Z",
+   "t": "2026-12-15T09:19:35.000Z",
    "pc": 44.24
   },
   "fon:KPA": {
@@ -114,21 +114,21 @@
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
-   "p": 7.59,
+   "p": 7.56,
    "cur": "TRY",
-   "t": "2026-12-15T09:15:28.000Z",
+   "t": "2026-12-15T09:25:26.000Z",
    "pc": 8.2
   },
   "hisse:BIMAS": {
-   "p": 388.25,
+   "p": 389.25,
    "cur": "TRY",
-   "t": "2026-12-15T09:15:23.000Z",
+   "t": "2026-12-15T09:25:24.000Z",
    "pc": 388
   },
   "hisse:FROTO": {
-   "p": 60.8,
+   "p": 60.85,
    "cur": "TRY",
-   "t": "2026-12-15T09:15:28.000Z",
+   "t": "2026-12-15T09:25:24.000Z",
    "pc": 60.8
   },
   "abd:OWL": {
@@ -138,15 +138,15 @@
    "pc": 8.92
   },
   "kripto:ETH": {
-   "p": 1371.62,
+   "p": 1368.9,
    "cur": "USD",
-   "t": "2026-12-15T09:30:26.000Z",
+   "t": "2026-12-15T09:40:27.000Z",
    "pc": 1383.29
   },
   "kripto:XRP": {
-   "p": 0.7401,
+   "p": 0.74,
    "cur": "USD",
-   "t": "2026-12-15T09:30:26.000Z",
+   "t": "2026-12-15T09:40:16.000Z",
    "pc": 0.745
   },
   "abd:SCHG": {
@@ -178,7 +178,6 @@
  "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KLU: fon fiyatı alınamadı (fetch failed)",
-  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
+  "KTB: fon fiyatı alınamadı (fetch failed)"
  ]
 }
