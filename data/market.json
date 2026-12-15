@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-15T06:01:12.439Z",
+ "updatedAt": "2026-12-15T06:10:48.701Z",
  "fx": {
-  "EUR": 55.0966,
-  "USD": 51.2571,
-  "GBP": 65.905,
-  "CHF": 59.0585,
+  "EUR": 55.093,
+  "USD": 51.2575,
+  "GBP": 65.9136,
+  "CHF": 59.0596,
   "JPY": 0.3175,
   "RUB": 0.6172,
   "SAR": 13.6558,
-  "AED": 13.9612,
-  "CAD": 35.5285,
-  "AUD": 33.0916,
-  "CNY": 7.6495,
-  "DKK": 7.3636,
-  "SEK": 4.8657,
-  "NOK": 5.101,
+  "AED": 13.9616,
+  "CAD": 35.5315,
+  "AUD": 33.1023,
+  "CNY": 7.6508,
+  "DKK": 7.3638,
+  "SEK": 4.866,
+  "NOK": 5.1012,
   "KWD": 165.858,
-  "QAR": 14.5596,
-  "AZN": 30.1512,
-  "GEL": 19.7523,
+  "QAR": 14.56,
+  "AZN": 30.1515,
+  "GEL": 19.7524,
   "BGN": 28.9337,
-  "RON": 10.2991,
+  "RON": 10.3002,
   "KZT": 0.109
  },
  "gold": {
-  "ata": 41136,
+  "ata": 41139,
   "aziz": null,
-  "ceyrek": 10046,
-  "cumhuriyet": 41136,
-  "gram": 6092.59,
+  "ceyrek": 10047,
+  "cumhuriyet": 41139,
+  "gram": 6093.37,
   "gumus": 70.38,
-  "hamit": 41136,
-  "resat": 41136,
-  "resatAlis": 40062.01,
-  "resatSatis": 40759.01,
-  "tam": 40031,
-  "yarim": 20061,
+  "hamit": 41139,
+  "resat": 41139,
+  "resatAlis": 40021.45,
+  "resatSatis": 40711.53,
+  "tam": 40034,
+  "yarim": 20063,
   "resatKaynak": "altin.in",
-  "ayar22": 5752.85,
+  "ayar22": 5753.31,
   "ayar18": 4930,
-  "ayar14": 4491.87
+  "ayar14": 4492.18
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 8.92
   },
   "kripto:ETH": {
-   "p": 1373.81,
+   "p": 1369.07,
    "cur": "USD",
-   "t": "2026-12-15T06:00:17.000Z",
+   "t": "2026-12-15T06:10:27.000Z",
    "pc": 1383.29
   },
   "kripto:XRP": {
-   "p": 0.7373,
+   "p": 0.7351,
    "cur": "USD",
-   "t": "2026-12-15T06:00:15.000Z",
+   "t": "2026-12-15T06:10:31.000Z",
    "pc": 0.745
   },
   "abd:SCHG": {
@@ -175,10 +175,9 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KPA: fon fiyatı alınamadı (fetch failed)",
-  "KTB: fon fiyatı alınamadı (fetch failed)"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
