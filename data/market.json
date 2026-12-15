@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T05:30:39.464Z",
+ "updatedAt": "2026-12-15T05:41:18.602Z",
  "fx": {
   "EUR": 55.088,
   "USD": 51.2642,
@@ -24,22 +24,22 @@
   "KZT": 0.109
  },
  "gold": {
-  "ata": 41286,
+  "ata": 41285,
   "aziz": null,
-  "ceyrek": 10083,
-  "cumhuriyet": 41286,
-  "gram": 6102.6,
+  "ceyrek": 10082,
+  "cumhuriyet": 41285,
+  "gram": 6102.38,
   "gumus": 70.21,
-  "hamit": 41286,
-  "resat": 41286,
-  "resatAlis": 40162.92,
-  "resatSatis": 40738.92,
-  "tam": 40177,
-  "yarim": 20135,
+  "hamit": 41285,
+  "resat": 41285,
+  "resatAlis": 40102.37,
+  "resatSatis": 40747.54,
+  "tam": 40175,
+  "yarim": 20134,
   "resatKaynak": "altin.in",
-  "ayar22": 5773.91,
+  "ayar22": 5773.68,
   "ayar18": 4945,
-  "ayar14": 4506.43
+  "ayar14": 4506.27
  },
  "quotes": {
   "abd:LPTH": {
@@ -61,10 +61,10 @@
    "pc": 5.42
   },
   "ppf:KLU": {
-   "p": 5.40209,
+   "p": 5.407012,
    "cur": "TRY",
-   "t": "2026-12-14",
-   "pc": 5.386516,
+   "t": "2026-12-15",
+   "pc": 5.40209,
    "n": "KUVEYT TÜRK PORTFÖY PARA PİYASASI KATILIM (TL) FONU"
   },
   "ppf:ENR": {
@@ -107,10 +107,10 @@
    "pc": 43.75
   },
   "fon:KPA": {
-   "p": 1.330655,
+   "p": 1.346945,
    "cur": "TRY",
-   "t": "2026-12-14",
-   "pc": 1.346399,
+   "t": "2026-12-15",
+   "pc": 1.330655,
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
@@ -138,15 +138,15 @@
    "pc": 8.92
   },
   "kripto:ETH": {
-   "p": 1374.5,
+   "p": 1372.72,
    "cur": "USD",
-   "t": "2026-12-15T05:30:22.000Z",
+   "t": "2026-12-15T05:40:23.000Z",
    "pc": 1383.29
   },
   "kripto:XRP": {
-   "p": 0.7409,
+   "p": 0.7389,
    "cur": "USD",
-   "t": "2026-12-15T05:30:19.000Z",
+   "t": "2026-12-15T05:40:18.000Z",
    "pc": 0.745
   },
   "abd:SCHG": {
@@ -168,16 +168,17 @@
    "pc": 49.94
   },
   "fon:KTV": {
-   "p": 8.567311,
+   "p": 8.574685,
    "cur": "TRY",
-   "t": "2026-12-14",
-   "pc": 8.543731,
+   "t": "2026-12-15",
+   "pc": 8.567311,
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "ENR: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
