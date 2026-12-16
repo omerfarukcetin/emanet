@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-16T03:20:30.958Z",
+ "updatedAt": "2026-12-16T03:31:15.455Z",
  "fx": {
-  "EUR": 55.1575,
-  "USD": 51.2875,
-  "GBP": 65.8262,
-  "CHF": 59.0054,
+  "EUR": 55.1613,
+  "USD": 51.289,
+  "GBP": 65.8247,
+  "CHF": 59.0079,
   "JPY": 0.3175,
   "RUB": 0.6179,
   "SAR": 13.668,
-  "AED": 13.9691,
-  "CAD": 35.53,
-  "AUD": 32.9573,
-  "CNY": 7.6386,
-  "DKK": 7.372,
-  "SEK": 4.8607,
-  "NOK": 5.0766,
-  "KWD": 165.8744,
-  "QAR": 14.6629,
-  "AZN": 30.1691,
-  "GEL": 19.764,
+  "AED": 13.9703,
+  "CAD": 35.529,
+  "AUD": 32.9638,
+  "CNY": 7.6389,
+  "DKK": 7.3727,
+  "SEK": 4.8612,
+  "NOK": 5.0777,
+  "KWD": 163.6045,
+  "QAR": 14.6641,
+  "AZN": 30.1704,
+  "GEL": 19.7648,
   "BGN": 28.9337,
-  "RON": 10.3095,
-  "KZT": 0.1099
+  "RON": 10.3112,
+  "KZT": 0.11
  },
  "gold": {
-  "ata": 41109,
+  "ata": 41013,
   "aziz": null,
-  "ceyrek": 10041,
-  "cumhuriyet": 41109,
-  "gram": 6084.72,
-  "gumus": 70.35,
-  "hamit": 41109,
-  "resat": 41109,
-  "resatAlis": 39984.52,
-  "resatSatis": 40667.5,
-  "tam": 40004,
-  "yarim": 20057,
+  "ceyrek": 10017,
+  "cumhuriyet": 41013,
+  "gram": 6070.65,
+  "gumus": 70.07,
+  "hamit": 41013,
+  "resat": 41013,
+  "resatAlis": 39893.5,
+  "resatSatis": 40574.47,
+  "tam": 39910,
+  "yarim": 20010,
   "resatKaynak": "altin.in",
-  "ayar22": 5753.37,
-  "ayar18": 4920,
-  "ayar14": 4492.23
+  "ayar22": 5739.61,
+  "ayar18": 4915,
+  "ayar14": 4482.71
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 8.62
   },
   "kripto:ETH": {
-   "p": 1398.54,
+   "p": 1395.84,
    "cur": "USD",
-   "t": "2026-12-16T03:20:12.000Z",
+   "t": "2026-12-16T03:30:07.000Z",
    "pc": 1379.65
   },
   "kripto:XRP": {
-   "p": 0.7455,
+   "p": 0.7432,
    "cur": "USD",
-   "t": "2026-12-16T03:20:10.000Z",
+   "t": "2026-12-16T03:30:10.000Z",
    "pc": 0.7413
   },
   "abd:SCHG": {
@@ -178,6 +178,8 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "ENR: fon fiyatı alınamadı (fetch failed)",
+  "ZPO: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
