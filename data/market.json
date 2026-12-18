@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-18T21:30:35.004Z",
+ "updatedAt": "2026-12-18T21:40:54.814Z",
  "fx": {
   "EUR": 54.8947,
   "USD": 51.4239,
   "GBP": 65.6993,
   "CHF": 59.1555,
-  "JPY": 0.3186,
+  "JPY": 0.3184,
   "RUB": 0.6159,
   "SAR": 13.7095,
   "AED": 14.0056,
@@ -32,8 +32,8 @@
   "gumus": 70.57,
   "hamit": 40927,
   "resat": 40927,
-  "resatAlis": 39970.57,
-  "resatSatis": 40582.55,
+  "resatAlis": 40016.04,
+  "resatSatis": 40629.04,
   "tam": 39868,
   "yarim": 20008,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 8.96
   },
   "kripto:ETH": {
-   "p": 1495.49,
+   "p": 1499.4,
    "cur": "USD",
-   "t": "2026-12-18T21:30:13.000Z",
+   "t": "2026-12-18T21:40:37.000Z",
    "pc": 1435.15
   },
   "kripto:XRP": {
-   "p": 0.7652,
+   "p": 0.7667,
    "cur": "USD",
-   "t": "2026-12-18T21:30:20.000Z",
+   "t": "2026-12-18T21:40:38.000Z",
    "pc": 0.7611
   },
   "abd:SCHG": {
@@ -175,7 +175,7 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
