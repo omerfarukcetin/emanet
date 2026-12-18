@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-18T05:01:31.410Z",
+ "updatedAt": "2026-12-18T05:10:44.687Z",
  "fx": {
-  "EUR": 55.2506,
-  "USD": 51.4225,
-  "GBP": 65.8291,
-  "CHF": 59.3595,
-  "JPY": 0.3199,
+  "EUR": 55.2474,
+  "USD": 51.4232,
+  "GBP": 65.8314,
+  "CHF": 59.3664,
+  "JPY": 0.32,
   "RUB": 0.6164,
   "SAR": 13.7108,
-  "AED": 14.0072,
-  "CAD": 35.661,
-  "AUD": 33.2549,
-  "CNY": 7.6633,
-  "DKK": 7.382,
-  "SEK": 4.8842,
-  "NOK": 5.1431,
+  "AED": 14.0074,
+  "CAD": 35.6635,
+  "AUD": 33.2502,
+  "CNY": 7.6631,
+  "DKK": 7.3832,
+  "SEK": 4.8854,
+  "NOK": 5.1421,
   "KWD": 166.6169,
-  "QAR": 14.761,
-  "AZN": 30.2485,
-  "GEL": 19.7779,
+  "QAR": 14.7613,
+  "AZN": 30.2489,
+  "GEL": 19.7782,
   "BGN": 28.9337,
-  "RON": 10.322,
+  "RON": 10.3222,
   "KZT": 0.1114
  },
  "gold": {
@@ -28,18 +28,18 @@
   "aziz": null,
   "ceyrek": 10042,
   "cumhuriyet": 41085,
-  "gram": 6072.17,
-  "gumus": 70.67,
+  "gram": 6072.06,
+  "gumus": 70.68,
   "hamit": 41085,
   "resat": 41085,
-  "resatAlis": 39982.97,
-  "resatSatis": 40643.97,
+  "resatAlis": 39992.03,
+  "resatSatis": 40653.03,
   "tam": 40047,
   "yarim": 20073,
   "resatKaynak": "altin.in",
-  "ayar22": 5750.83,
+  "ayar22": 5750.77,
   "ayar18": 4910,
-  "ayar14": 4490.47
+  "ayar14": 4490.43
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 8.39
   },
   "kripto:ETH": {
-   "p": 1425.85,
+   "p": 1424.07,
    "cur": "USD",
-   "t": "2026-12-18T05:00:14.000Z",
+   "t": "2026-12-18T05:10:25.000Z",
    "pc": 1435.15
   },
   "kripto:XRP": {
-   "p": 0.7611,
+   "p": 0.7601,
    "cur": "USD",
-   "t": "2026-12-18T05:00:14.000Z",
+   "t": "2026-12-18T05:10:24.000Z",
    "pc": 0.7611
   },
   "abd:SCHG": {
@@ -175,12 +175,9 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "GSP: fon fiyatı alınamadı (fetch failed)",
-  "KPA: fon fiyatı alınamadı (fetch failed)",
-  "KTB: fon fiyatı alınamadı (fetch failed)",
-  "TEFAS art arda yanıt vermedi; kalan fonlar bu turda atlandı"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
