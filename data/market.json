@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-18T06:20:37.700Z",
+ "updatedAt": "2026-12-18T06:31:12.465Z",
  "fx": {
-  "EUR": 55.2934,
-  "USD": 51.4202,
-  "GBP": 65.933,
-  "CHF": 59.441,
-  "JPY": 0.3202,
+  "EUR": 54.9549,
+  "USD": 51.307,
+  "GBP": 65.541248,
+  "CHF": 59.078819,
+  "JPY": 0.318301,
   "RUB": 0.6165,
   "SAR": 13.7102,
   "AED": 14.0077,
-  "CAD": 35.6839,
-  "AUD": 33.296,
-  "CNY": 7.6673,
-  "DKK": 7.3895,
-  "SEK": 4.8888,
-  "NOK": 5.146,
+  "CAD": 35.536085,
+  "AUD": 33.04373,
+  "CNY": 7.651937,
+  "DKK": 7.350994,
+  "SEK": 4.848058,
+  "NOK": 5.107359,
   "KWD": 166.6169,
   "QAR": 14.7616,
   "AZN": 30.2474,
   "GEL": 19.8919,
   "BGN": 28.9337,
-  "RON": 10.334,
+  "RON": 10.273523,
   "KZT": 0.1113
  },
  "gold": {
@@ -138,15 +138,15 @@
    "pc": 8.39
   },
   "kripto:ETH": {
-   "p": 1432.34,
+   "p": 1429.55,
    "cur": "USD",
-   "t": "2026-12-18T06:20:18.000Z",
+   "t": "2026-12-18T06:30:39.000Z",
    "pc": 1435.15
   },
   "kripto:XRP": {
-   "p": 0.7627,
+   "p": 0.7614,
    "cur": "USD",
-   "t": "2026-12-18T06:20:10.000Z",
+   "t": "2026-12-18T06:30:38.000Z",
    "pc": 0.7611
   },
   "abd:SCHG": {
@@ -175,8 +175,9 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
  "errors": [
+  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
