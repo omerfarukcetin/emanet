@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-22T19:50:36.120Z",
+ "updatedAt": "2026-12-22T20:01:00.677Z",
  "fx": {
-  "EUR": 55.1434,
-  "USD": 51.4714,
-  "GBP": 65.8971,
-  "CHF": 59.5261,
-  "JPY": 0.3189,
+  "EUR": 55.0131,
+  "USD": 51.462,
+  "GBP": 65.798087,
+  "CHF": 59.492954,
+  "JPY": 0.318295,
   "RUB": 0.6237,
   "SAR": 13.7232,
   "AED": 14.02,
-  "CAD": 35.8791,
-  "AUD": 33.4775,
-  "CNY": 7.6711,
-  "DKK": 7.3729,
-  "SEK": 4.9008,
-  "NOK": 5.1858,
+  "CAD": 35.84953,
+  "AUD": 33.425565,
+  "CNY": 7.673451,
+  "DKK": 7.358863,
+  "SEK": 4.887644,
+  "NOK": 5.185506,
   "KWD": 166.867,
   "QAR": 14.6472,
   "AZN": 30.2766,
   "GEL": 19.9116,
   "BGN": 28.9337,
-  "RON": 10.305,
+  "RON": 10.284789,
   "KZT": 0.1113
  },
  "gold": {
@@ -43,9 +43,9 @@
  },
  "quotes": {
   "abd:LPTH": {
-   "p": 7.32,
+   "p": 7.315,
    "cur": "USD",
-   "t": "2026-12-22T19:50:13.000Z",
+   "t": "2026-12-22T20:00:34.000Z",
    "pc": 7.52
   },
   "hisse:SOKE": {
@@ -89,15 +89,15 @@
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
-   "p": 127.44,
+   "p": 127.37,
    "cur": "USD",
-   "t": "2026-12-22T19:49:59.000Z",
+   "t": "2026-12-22T20:00:21.000Z",
    "pc": 129.62
   },
   "abd:SCHD": {
-   "p": 34.29,
+   "p": 34.28,
    "cur": "USD",
-   "t": "2026-12-22T19:50:19.000Z",
+   "t": "2026-12-22T20:00:40.000Z",
    "pc": 34.19
   },
   "hisse:OPT25": {
@@ -132,39 +132,39 @@
    "pc": 63.2
   },
   "abd:OWL": {
-   "p": 9.455,
+   "p": 9.475,
    "cur": "USD",
-   "t": "2026-12-22T19:50:15.000Z",
+   "t": "2026-12-22T20:00:34.000Z",
    "pc": 9.42
   },
   "kripto:ETH": {
-   "p": 1475.89,
+   "p": 1481.8,
    "cur": "USD",
-   "t": "2026-12-22T19:50:16.000Z",
+   "t": "2026-12-22T20:00:42.000Z",
    "pc": 1485.65
   },
   "kripto:XRP": {
-   "p": 0.741,
+   "p": 0.7469,
    "cur": "USD",
-   "t": "2026-12-22T19:50:19.000Z",
+   "t": "2026-12-22T20:00:43.000Z",
    "pc": 0.7538
   },
   "abd:SCHG": {
-   "p": 33.16,
+   "p": 33.15,
    "cur": "USD",
-   "t": "2026-12-22T19:50:01.000Z",
+   "t": "2026-12-22T20:00:40.000Z",
    "pc": 33.53
   },
   "abd:VOO": {
-   "p": 668.8,
+   "p": 668.7,
    "cur": "USD",
-   "t": "2026-12-22T19:50:22.000Z",
+   "t": "2026-12-22T20:00:44.000Z",
    "pc": 672.5
   },
   "abd:GPIQ": {
-   "p": 51.96,
+   "p": 51.93,
    "cur": "USD",
-   "t": "2026-12-22T19:50:10.000Z",
+   "t": "2026-12-22T20:00:36.000Z",
    "pc": 52.62
   },
   "fon:KTV": {
@@ -175,8 +175,9 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
  "errors": [
+  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
