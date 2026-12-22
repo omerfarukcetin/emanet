@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-22T07:40:58.528Z",
+ "updatedAt": "2026-12-22T07:51:38.134Z",
  "fx": {
-  "EUR": 55.0399,
-  "USD": 51.4763,
-  "GBP": 65.6818,
-  "CHF": 59.3934,
+  "EUR": 55.024,
+  "USD": 51.4754,
+  "GBP": 65.6597,
+  "CHF": 59.3719,
   "JPY": 0.3192,
   "RUB": 0.6227,
-  "SAR": 13.7243,
-  "AED": 14.021,
-  "CAD": 35.7947,
-  "AUD": 33.4028,
+  "SAR": 13.7245,
+  "AED": 14.0207,
+  "CAD": 35.7941,
+  "AUD": 33.3972,
   "CNY": 7.6676,
-  "DKK": 7.3601,
-  "SEK": 4.8952,
-  "NOK": 5.1661,
+  "DKK": 7.3572,
+  "SEK": 4.8926,
+  "NOK": 5.1609,
   "KWD": 164.8295,
-  "QAR": 14.6203,
-  "AZN": 30.2802,
-  "GEL": 19.9135,
+  "QAR": 14.62,
+  "AZN": 30.2796,
+  "GEL": 19.9131,
   "BGN": 28.9337,
-  "RON": 10.2868,
+  "RON": 10.2832,
   "KZT": 0.1109
  },
  "gold": {
-  "ata": 40365,
+  "ata": 40313,
   "aziz": null,
-  "ceyrek": 9873,
-  "cumhuriyet": 40365,
-  "gram": 5956.05,
-  "gumus": 68.57,
-  "hamit": 40365,
-  "resat": 40365,
-  "resatAlis": 39461.04,
-  "resatSatis": 39935.04,
-  "tam": 39309,
-  "yarim": 19733,
+  "ceyrek": 9860,
+  "cumhuriyet": 40313,
+  "gram": 5947.84,
+  "gumus": 68.32,
+  "hamit": 40313,
+  "resat": 40313,
+  "resatAlis": 39428.41,
+  "resatSatis": 39919.34,
+  "tam": 39259,
+  "yarim": 19708,
   "resatKaynak": "altin.in",
-  "ayar22": 5653.07,
-  "ayar18": 4835,
-  "ayar14": 4422.87
+  "ayar22": 5645.45,
+  "ayar18": 4825,
+  "ayar14": 4417.6
  },
  "quotes": {
   "abd:LPTH": {
@@ -49,15 +49,15 @@
    "pc": 7.27
   },
   "hisse:SOKE": {
-   "p": 6.35,
+   "p": 6.34,
    "cur": "TRY",
-   "t": "2026-12-22T07:25:17.000Z",
+   "t": "2026-12-22T07:35:28.000Z",
    "pc": 6.37
   },
   "hisse:BALSU": {
-   "p": 7.09,
+   "p": 7.07,
    "cur": "TRY",
-   "t": "2026-12-22T07:25:05.000Z",
+   "t": "2026-12-22T07:34:58.000Z",
    "pc": 7.1
   },
   "ppf:KLU": {
@@ -101,9 +101,9 @@
    "pc": 34.19
   },
   "hisse:OPT25": {
-   "p": 45.12,
+   "p": 44.99,
    "cur": "TRY",
-   "t": "2026-12-22T07:24:58.000Z",
+   "t": "2026-12-22T07:31:56.000Z",
    "pc": 45.27
   },
   "fon:KPA": {
@@ -116,19 +116,19 @@
   "hisse:FZLGY": {
    "p": 5.87,
    "cur": "TRY",
-   "t": "2026-12-22T07:25:16.000Z",
+   "t": "2026-12-22T07:35:30.000Z",
    "pc": 5.62
   },
   "hisse:BIMAS": {
-   "p": 396.25,
+   "p": 395.75,
    "cur": "TRY",
-   "t": "2026-12-22T07:25:17.000Z",
+   "t": "2026-12-22T07:35:26.000Z",
    "pc": 397.75
   },
   "hisse:FROTO": {
-   "p": 62.2,
+   "p": 62.1,
    "cur": "TRY",
-   "t": "2026-12-22T07:25:22.000Z",
+   "t": "2026-12-22T07:35:31.000Z",
    "pc": 63.2
   },
   "abd:OWL": {
@@ -138,15 +138,15 @@
    "pc": 9.17
   },
   "kripto:ETH": {
-   "p": 1453.38,
+   "p": 1450.51,
    "cur": "USD",
-   "t": "2026-12-22T07:40:21.000Z",
+   "t": "2026-12-22T07:50:31.000Z",
    "pc": 1485.65
   },
   "kripto:XRP": {
-   "p": 0.7406,
+   "p": 0.7408,
    "cur": "USD",
-   "t": "2026-12-22T07:40:17.000Z",
+   "t": "2026-12-22T07:50:29.000Z",
    "pc": 0.7538
   },
   "abd:SCHG": {
@@ -175,9 +175,11 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KTB: fon fiyatı alınamadı (fetch failed)"
+  "KLU: fon fiyatı alınamadı (fetch failed)",
+  "ZPO: fon fiyatı alınamadı (fetch failed)",
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
