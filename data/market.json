@@ -1,51 +1,51 @@
 {
- "updatedAt": "2026-12-22T20:10:45.750Z",
+ "updatedAt": "2026-12-22T20:20:34.939Z",
  "fx": {
-  "EUR": 55.1391,
-  "USD": 51.469,
-  "GBP": 65.8993,
-  "CHF": 59.516,
+  "EUR": 55.1371,
+  "USD": 51.4688,
+  "GBP": 65.9019,
+  "CHF": 59.5015,
   "JPY": 0.319,
   "RUB": 0.6237,
-  "SAR": 13.7238,
-  "AED": 14.0185,
-  "CAD": 35.8722,
-  "AUD": 33.4763,
+  "SAR": 13.7241,
+  "AED": 14.0194,
+  "CAD": 35.8693,
+  "AUD": 33.465,
   "CNY": 7.6703,
-  "DKK": 7.3715,
-  "SEK": 4.8987,
-  "NOK": 5.1845,
-  "KWD": 166.867,
-  "QAR": 14.6456,
-  "AZN": 30.2761,
-  "GEL": 19.9108,
+  "DKK": 7.3708,
+  "SEK": 4.8981,
+  "NOK": 5.1853,
+  "KWD": 166.8571,
+  "QAR": 14.6466,
+  "AZN": 30.2758,
+  "GEL": 19.9106,
   "BGN": 28.9337,
-  "RON": 10.3042,
+  "RON": 10.3031,
   "KZT": 0.1113
  },
  "gold": {
-  "ata": 40454,
+  "ata": 40406,
   "aziz": null,
-  "ceyrek": 9894,
-  "cumhuriyet": 40454,
-  "gram": 5947.84,
-  "gumus": 68.44,
-  "hamit": 40454,
-  "resat": 40454,
-  "resatAlis": 39451.55,
-  "resatSatis": 39996.53,
-  "tam": 39396,
-  "yarim": 19776,
+  "ceyrek": 9882,
+  "cumhuriyet": 40406,
+  "gram": 5940.98,
+  "gumus": 68.26,
+  "hamit": 40406,
+  "resat": 40406,
+  "resatAlis": 39435.01,
+  "resatSatis": 39979.01,
+  "tam": 39348,
+  "yarim": 19753,
   "resatKaynak": "altin.in",
-  "ayar22": 5665.58,
-  "ayar18": 4845,
-  "ayar14": 4431.52
+  "ayar22": 5659.16,
+  "ayar18": 4835,
+  "ayar14": 4427.08
  },
  "quotes": {
   "abd:LPTH": {
-   "p": 7.275,
+   "p": 7.265,
    "cur": "USD",
-   "t": "2026-12-22T20:09:35.000Z",
+   "t": "2026-12-22T20:19:15.000Z",
    "pc": 7.52
   },
   "hisse:SOKE": {
@@ -89,15 +89,15 @@
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
-   "p": 127.34,
+   "p": 127.2,
    "cur": "USD",
-   "t": "2026-12-22T20:09:39.000Z",
+   "t": "2026-12-22T20:19:32.000Z",
    "pc": 129.62
   },
   "abd:SCHD": {
-   "p": 34.29,
+   "p": 34.32,
    "cur": "USD",
-   "t": "2026-12-22T20:10:23.000Z",
+   "t": "2026-12-22T20:20:15.000Z",
    "pc": 34.19
   },
   "hisse:OPT25": {
@@ -132,39 +132,39 @@
    "pc": 63.2
   },
   "abd:OWL": {
-   "p": 9.435,
+   "p": 9.45,
    "cur": "USD",
-   "t": "2026-12-22T20:10:26.000Z",
+   "t": "2026-12-22T20:20:18.000Z",
    "pc": 9.42
   },
   "kripto:ETH": {
-   "p": 1481.08,
+   "p": 1479.02,
    "cur": "USD",
-   "t": "2026-12-22T20:10:30.000Z",
+   "t": "2026-12-22T20:20:13.000Z",
    "pc": 1485.65
   },
   "kripto:XRP": {
-   "p": 0.7474,
+   "p": 0.747,
    "cur": "USD",
-   "t": "2026-12-22T20:10:27.000Z",
+   "t": "2026-12-22T20:20:16.000Z",
    "pc": 0.7538
   },
   "abd:SCHG": {
-   "p": 33.13,
+   "p": 33.12,
    "cur": "USD",
-   "t": "2026-12-22T20:10:31.000Z",
+   "t": "2026-12-22T20:20:13.000Z",
    "pc": 33.53
   },
   "abd:VOO": {
-   "p": 668.52,
+   "p": 668.44,
    "cur": "USD",
-   "t": "2026-12-22T20:10:30.000Z",
+   "t": "2026-12-22T20:20:20.000Z",
    "pc": 672.5
   },
   "abd:GPIQ": {
-   "p": 51.91,
+   "p": 51.87,
    "cur": "USD",
-   "t": "2026-12-22T20:10:30.000Z",
+   "t": "2026-12-22T20:20:00.000Z",
    "pc": 52.62
   },
   "fon:KTV": {
@@ -175,7 +175,7 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
