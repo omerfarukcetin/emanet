@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-22T06:40:38.630Z",
+ "updatedAt": "2026-12-22T06:51:25.254Z",
  "fx": {
-  "EUR": 55.0298,
-  "USD": 51.4767,
-  "GBP": 65.7046,
-  "CHF": 59.4145,
+  "EUR": 54.994,
+  "USD": 51.4709,
+  "GBP": 65.6567,
+  "CHF": 59.3735,
   "JPY": 0.3191,
-  "RUB": 0.6228,
-  "SAR": 13.7232,
-  "AED": 14.021,
-  "CAD": 35.8323,
-  "AUD": 33.3878,
-  "CNY": 7.6689,
-  "DKK": 7.3583,
-  "SEK": 4.8976,
-  "NOK": 5.1706,
+  "RUB": 0.6229,
+  "SAR": 13.7244,
+  "AED": 14.0194,
+  "CAD": 35.8208,
+  "AUD": 33.3789,
+  "CNY": 7.6672,
+  "DKK": 7.3532,
+  "SEK": 4.8934,
+  "NOK": 5.1649,
   "KWD": 164.8282,
-  "QAR": 14.6203,
-  "AZN": 30.2766,
-  "GEL": 19.9136,
+  "QAR": 14.6187,
+  "AZN": 30.277,
+  "GEL": 19.9114,
   "BGN": 28.9337,
-  "RON": 10.2828,
-  "KZT": 0.1109
+  "RON": 10.2769,
+  "KZT": 0.111
  },
  "gold": {
-  "ata": 40381,
+  "ata": 40294,
   "aziz": null,
-  "ceyrek": 9876,
-  "cumhuriyet": 40381,
-  "gram": 5956.84,
-  "gumus": 68.9,
-  "hamit": 40381,
-  "resat": 40381,
-  "resatAlis": 39449.47,
-  "resatSatis": 39978.53,
-  "tam": 39324,
-  "yarim": 19740,
+  "ceyrek": 9855,
+  "cumhuriyet": 40294,
+  "gram": 5944.43,
+  "gumus": 68.62,
+  "hamit": 40294,
+  "resat": 40294,
+  "resatAlis": 39393.58,
+  "resatSatis": 39897.78,
+  "tam": 39240,
+  "yarim": 19698,
   "resatKaynak": "altin.in",
-  "ayar22": 5655.23,
-  "ayar18": 4840,
-  "ayar14": 4424.36
+  "ayar22": 5643.09,
+  "ayar18": 4825,
+  "ayar14": 4415.96
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.17
   },
   "kripto:ETH": {
-   "p": 1455.42,
+   "p": 1451.56,
    "cur": "USD",
-   "t": "2026-12-22T06:40:16.000Z",
+   "t": "2026-12-22T06:50:17.000Z",
    "pc": 1485.65
   },
   "kripto:XRP": {
-   "p": 0.7388,
+   "p": 0.7385,
    "cur": "USD",
-   "t": "2026-12-22T06:40:13.000Z",
+   "t": "2026-12-22T06:50:13.000Z",
    "pc": 0.7538
   },
   "abd:SCHG": {
@@ -178,6 +178,8 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "ZPO: fon fiyatı alınamadı (fetch failed)",
+  "KPA: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
