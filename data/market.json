@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-24T04:00:37.319Z",
+ "updatedAt": "2026-12-24T04:10:34.301Z",
  "fx": {
-  "EUR": 55.2364,
-  "USD": 51.6376,
-  "GBP": 66.0851,
-  "CHF": 59.7727,
+  "EUR": 55.2353,
+  "USD": 51.6377,
+  "GBP": 66.075,
+  "CHF": 59.7728,
   "JPY": 0.318144,
   "RUB": 0.6214,
   "SAR": 13.7676,
-  "AED": 14.065,
-  "CAD": 35.9744,
-  "AUD": 33.6522,
-  "CNY": 7.7234,
-  "DKK": 7.3832,
-  "SEK": 4.9269,
+  "AED": 14.0649,
+  "CAD": 35.9719,
+  "AUD": 33.6575,
+  "CNY": 7.7229,
+  "DKK": 7.3822,
+  "SEK": 4.9265,
   "NOK": 5.1991,
   "KWD": 167.3975,
-  "QAR": 14.7412,
-  "AZN": 30.3739,
+  "QAR": 14.741,
+  "AZN": 30.3751,
   "GEL": 19.9759,
   "BGN": 28.9337,
-  "RON": 10.3209,
+  "RON": 10.3207,
   "KZT": 0.1121
  },
  "gold": {
-  "ata": 41152,
+  "ata": 41123,
   "aziz": null,
-  "ceyrek": 10065,
-  "cumhuriyet": 41152,
-  "gram": 6034.92,
-  "gumus": 70.09,
-  "hamit": 41152,
-  "resat": 41152,
-  "resatAlis": 40124.81,
-  "resatSatis": 40789.91,
-  "tam": 40088,
-  "yarim": 20118,
+  "ceyrek": 10058,
+  "cumhuriyet": 41123,
+  "gram": 6030.44,
+  "gumus": 69.99,
+  "hamit": 41123,
+  "resat": 41123,
+  "resatAlis": 40117.97,
+  "resatSatis": 40783.96,
+  "tam": 40059,
+  "yarim": 20103,
   "resatKaynak": "altin.in",
-  "ayar22": 5763.77,
+  "ayar22": 5759.61,
   "ayar18": 4930,
-  "ayar14": 4499.41
+  "ayar14": 4496.54
  },
  "quotes": {
   "abd:LPTH": {
@@ -68,24 +68,24 @@
    "n": "KUVEYT TÜRK PORTFÖY PARA PİYASASI KATILIM (TL) FONU"
   },
   "ppf:ENR": {
-   "p": 1.360925,
+   "p": 1.362247,
    "cur": "TRY",
-   "t": "2026-12-23",
-   "pc": 1.359545,
+   "t": "2026-12-24",
+   "pc": 1.360925,
    "n": "QNB PORTFÖY ENPARA PARA PİYASASI (TL) FONU"
   },
   "ppf:ZPO": {
-   "p": 1.178177,
+   "p": 1.179364,
    "cur": "TRY",
-   "t": "2026-12-23",
-   "pc": 1.176975,
+   "t": "2026-12-24",
+   "pc": 1.178177,
    "n": "ZİRAAT PORTFÖY PARA PİYASASI KATILIM FONU"
   },
   "fon:GSP": {
-   "p": 0.51597,
+   "p": 0.515519,
    "cur": "TRY",
-   "t": "2026-12-23",
-   "pc": 0.523491,
+   "t": "2026-12-24",
+   "pc": 0.51597,
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
@@ -138,15 +138,15 @@
    "pc": 9.5
   },
   "kripto:ETH": {
-   "p": 1527.94,
+   "p": 1526.46,
    "cur": "USD",
-   "t": "2026-12-24T04:00:09.000Z",
+   "t": "2026-12-24T04:10:17.000Z",
    "pc": 1524.1
   },
   "kripto:XRP": {
-   "p": 0.7789,
+   "p": 0.7772,
    "cur": "USD",
-   "t": "2026-12-24T04:00:18.000Z",
+   "t": "2026-12-24T04:10:12.000Z",
    "pc": 0.7746
   },
   "abd:SCHG": {
