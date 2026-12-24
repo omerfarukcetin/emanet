@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-24T11:20:46.045Z",
+ "updatedAt": "2026-12-24T11:30:59.622Z",
  "fx": {
-  "EUR": 55.209,
-  "USD": 51.631,
-  "GBP": 66.0554,
-  "CHF": 59.6752,
-  "JPY": 0.3192,
+  "EUR": 54.9525,
+  "USD": 51.463,
+  "GBP": 65.677604,
+  "CHF": 59.414434,
+  "JPY": 0.318144,
   "RUB": 0.6271,
   "SAR": 13.7636,
   "AED": 14.0637,
-  "CAD": 35.9597,
-  "AUD": 33.6582,
-  "CNY": 7.7268,
-  "DKK": 7.381,
-  "SEK": 4.9126,
-  "NOK": 5.1925,
+  "CAD": 35.785411,
+  "AUD": 33.432729,
+  "CNY": 7.677607,
+  "DKK": 7.350912,
+  "SEK": 4.896155,
+  "NOK": 5.171953,
   "KWD": 165.4348,
   "QAR": 14.7398,
   "AZN": 30.3712,
   "GEL": 19.9733,
   "BGN": 28.9337,
-  "RON": 10.3161,
+  "RON": 10.273491,
   "KZT": 0.1126
  },
  "gold": {
@@ -49,15 +49,15 @@
    "pc": 7.31
   },
   "hisse:SOKE": {
-   "p": 6.61,
+   "p": 6.74,
    "cur": "TRY",
-   "t": "2026-12-24T11:05:23.000Z",
+   "t": "2026-12-24T11:15:29.000Z",
    "pc": 6.23
   },
   "hisse:BALSU": {
-   "p": 7.5,
+   "p": 7.47,
    "cur": "TRY",
-   "t": "2026-12-24T11:05:20.000Z",
+   "t": "2026-12-24T11:15:28.000Z",
    "pc": 6.84
   },
   "ppf:KLU": {
@@ -101,9 +101,9 @@
    "pc": 34.34
   },
   "hisse:OPT25": {
-   "p": 45.5,
+   "p": 45.42,
    "cur": "TRY",
-   "t": "2026-12-24T10:55:05.000Z",
+   "t": "2026-12-24T11:08:47.000Z",
    "pc": 44.93
   },
   "fon:KPA": {
@@ -114,21 +114,21 @@
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
-   "p": 5.3,
+   "p": 5.27,
    "cur": "TRY",
-   "t": "2026-12-24T11:05:26.000Z",
+   "t": "2026-12-24T11:15:37.000Z",
    "pc": 5.07
   },
   "hisse:BIMAS": {
    "p": 393.25,
    "cur": "TRY",
-   "t": "2026-12-24T11:05:24.000Z",
+   "t": "2026-12-24T11:15:41.000Z",
    "pc": 390.25
   },
   "hisse:FROTO": {
-   "p": 60.75,
+   "p": 60.8,
    "cur": "TRY",
-   "t": "2026-12-24T11:05:25.000Z",
+   "t": "2026-12-24T11:15:41.000Z",
    "pc": 60.7
   },
   "abd:OWL": {
@@ -138,15 +138,15 @@
    "pc": 9.5
   },
   "kripto:ETH": {
-   "p": 1563.14,
+   "p": 1562.27,
    "cur": "USD",
-   "t": "2026-12-24T11:20:26.000Z",
+   "t": "2026-12-24T11:30:35.000Z",
    "pc": 1524.1
   },
   "kripto:XRP": {
-   "p": 0.7866,
+   "p": 0.788,
    "cur": "USD",
-   "t": "2026-12-24T11:20:26.000Z",
+   "t": "2026-12-24T11:30:40.000Z",
    "pc": 0.7746
   },
   "abd:SCHG": {
@@ -175,8 +175,9 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
  "errors": [
+  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
