@@ -1,39 +1,39 @@
 {
- "updatedAt": "2026-12-25T03:31:33.063Z",
+ "updatedAt": "2026-12-25T03:40:33.713Z",
  "fx": {
   "EUR": 55.2974,
-  "USD": 51.6254,
+  "USD": 51.616,
   "GBP": 66.2484,
-  "CHF": 59.8903,
+  "CHF": 59.8882,
   "JPY": 0.3194,
   "RUB": 0.6305,
   "SAR": 13.7621,
-  "AED": 14.0615,
-  "CAD": 35.9809,
-  "AUD": 33.6546,
-  "CNY": 7.7268,
+  "AED": 14.0589,
+  "CAD": 35.9947,
+  "AUD": 33.6689,
+  "CNY": 7.7275,
   "DKK": 7.3958,
-  "SEK": 4.9317,
-  "NOK": 5.1974,
+  "SEK": 4.9315,
+  "NOK": 5.1971,
   "KWD": 167.3264,
-  "QAR": 14.7312,
-  "AZN": 30.3676,
-  "GEL": 19.9711,
+  "QAR": 14.7285,
+  "AZN": 30.3624,
+  "GEL": 19.9675,
   "BGN": 28.9337,
-  "RON": 10.3339,
-  "KZT": 0.1132
+  "RON": 10.3344,
+  "KZT": 0.1135
  },
  "gold": {
   "ata": 40884,
   "aziz": null,
   "ceyrek": 10001,
   "cumhuriyet": 40884,
-  "gram": 6036.05,
-  "gumus": 70.88,
+  "gram": 6028.3,
+  "gumus": 70.81,
   "hamit": 40884,
   "resat": 40884,
-  "resatAlis": 39827.98,
-  "resatSatis": 40465.98,
+  "resatAlis": 39826.96,
+  "resatSatis": 40464.96,
   "tam": 39833,
   "yarim": 19990,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1560.18,
+   "p": 1563.86,
    "cur": "USD",
-   "t": "2026-12-25T03:30:28.000Z",
+   "t": "2026-12-25T03:40:12.000Z",
    "pc": 1560.1
   },
   "kripto:XRP": {
-   "p": 0.8081,
+   "p": 0.8102,
    "cur": "USD",
-   "t": "2026-12-25T03:30:25.000Z",
+   "t": "2026-12-25T03:40:12.000Z",
    "pc": 0.8122
   },
   "abd:SCHG": {
@@ -175,12 +175,9 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KLU: fon fiyatı alınamadı (fetch failed)",
-  "ENR: fon fiyatı alınamadı (fetch failed)",
-  "ZPO: fon fiyatı alınamadı (fetch failed)",
-  "TEFAS art arda yanıt vermedi; kalan fonlar bu turda atlandı"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
