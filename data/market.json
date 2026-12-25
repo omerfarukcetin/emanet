@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-25T00:01:38.494Z",
+ "updatedAt": "2026-12-25T00:10:34.536Z",
  "fx": {
-  "EUR": 55.2974,
-  "USD": 51.625,
+  "EUR": 55.3253,
+  "USD": 51.6279,
   "GBP": 66.2484,
-  "CHF": 59.8898,
+  "CHF": 59.8793,
   "JPY": 0.3194,
-  "RUB": 0.6303,
-  "SAR": 13.7606,
-  "AED": 14.0614,
-  "CAD": 35.9881,
-  "AUD": 33.6595,
-  "CNY": 7.7352,
-  "DKK": 7.3942,
-  "SEK": 4.9275,
-  "NOK": 5.2007,
+  "RUB": 0.6305,
+  "SAR": 13.7619,
+  "AED": 14.0622,
+  "CAD": 35.9977,
+  "AUD": 33.6769,
+  "CNY": 7.7298,
+  "DKK": 7.3935,
+  "SEK": 4.9259,
+  "NOK": 5.2013,
   "KWD": 167.3264,
-  "QAR": 14.7311,
-  "AZN": 30.3676,
-  "GEL": 19.971,
+  "QAR": 14.7319,
+  "AZN": 30.3694,
+  "GEL": 19.9721,
   "BGN": 28.9337,
-  "RON": 10.338,
+  "RON": 10.339,
   "KZT": 0.1137
  },
  "gold": {
@@ -28,12 +28,12 @@
   "aziz": null,
   "ceyrek": 10001,
   "cumhuriyet": 40884,
-  "gram": 6035.8,
-  "gumus": 70.91,
+  "gram": 6036.11,
+  "gumus": 70.85,
   "hamit": 40884,
   "resat": 40884,
-  "resatAlis": 39796.49,
-  "resatSatis": 40433.51,
+  "resatAlis": 39795.97,
+  "resatSatis": 40432.97,
   "tam": 39833,
   "yarim": 19990,
   "resatKaynak": "altin.in",
@@ -138,16 +138,16 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1558.98,
+   "p": 1556.72,
    "cur": "USD",
-   "t": "2026-12-25T00:00:26.000Z",
-   "pc": 1524.1
+   "t": "2026-12-25T00:10:17.000Z",
+   "pc": 1560.1
   },
   "kripto:XRP": {
-   "p": 0.8108,
+   "p": 0.8095,
    "cur": "USD",
-   "t": "2026-12-25T00:00:27.000Z",
-   "pc": 0.7746
+   "t": "2026-12-25T00:10:16.000Z",
+   "pc": 0.8122
   },
   "abd:SCHG": {
    "p": 33.76,
@@ -178,7 +178,6 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "GSP: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
