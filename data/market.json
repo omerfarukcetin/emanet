@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T05:40:37.295Z",
+ "updatedAt": "2026-12-25T05:51:43.696Z",
  "fx": {
   "EUR": 55.2974,
   "USD": 51.6222,
@@ -32,8 +32,8 @@
   "gumus": 70.85,
   "hamit": 40884,
   "resat": 40884,
-  "resatAlis": 39808.06,
-  "resatSatis": 40448.06,
+  "resatAlis": 39806.06,
+  "resatSatis": 40446.06,
   "tam": 39833,
   "yarim": 19990,
   "resatKaynak": "altin.in",
@@ -82,10 +82,10 @@
    "n": "ZİRAAT PORTFÖY PARA PİYASASI KATILIM FONU"
   },
   "fon:GSP": {
-   "p": 0.515519,
+   "p": 0.519849,
    "cur": "TRY",
-   "t": "2026-12-24",
-   "pc": 0.51597,
+   "t": "2026-12-25",
+   "pc": 0.515519,
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
@@ -138,15 +138,15 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1573.63,
+   "p": 1573.88,
    "cur": "USD",
-   "t": "2026-12-25T05:40:18.000Z",
+   "t": "2026-12-25T05:50:18.000Z",
    "pc": 1560.1
   },
   "kripto:XRP": {
-   "p": 0.8162,
+   "p": 0.8168,
    "cur": "USD",
-   "t": "2026-12-25T05:40:17.000Z",
+   "t": "2026-12-25T05:50:17.000Z",
    "pc": 0.8122
   },
   "abd:SCHG": {
@@ -168,16 +168,18 @@
    "pc": 52.6
   },
   "fon:KTV": {
-   "p": 8.648196,
+   "p": 8.656723,
    "cur": "TRY",
-   "t": "2026-12-24",
-   "pc": 8.640215,
+   "t": "2026-12-25",
+   "pc": 8.648196,
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
+  "KLU: fon fiyatı alınamadı (fetch failed)",
+  "KPA: fon fiyatı alınamadı (fetch failed)",
+  "KTB: fon fiyatı alınamadı (fetch failed)"
  ]
 }
