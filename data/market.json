@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T04:00:46.790Z",
+ "updatedAt": "2026-12-25T04:10:33.619Z",
  "fx": {
   "EUR": 55.2974,
   "USD": 51.6222,
@@ -32,8 +32,8 @@
   "gumus": 70.85,
   "hamit": 40884,
   "resat": 40884,
-  "resatAlis": 39827.09,
-  "resatSatis": 40465.1,
+  "resatAlis": 39827.05,
+  "resatSatis": 40465.05,
   "tam": 39833,
   "yarim": 19990,
   "resatKaynak": "altin.in",
@@ -68,17 +68,17 @@
    "n": "KUVEYT TÜRK PORTFÖY PARA PİYASASI KATILIM (TL) FONU"
   },
   "ppf:ENR": {
-   "p": 1.362247,
+   "p": 1.363663,
    "cur": "TRY",
-   "t": "2026-12-24",
-   "pc": 1.360925,
+   "t": "2026-12-25",
+   "pc": 1.362247,
    "n": "QNB PORTFÖY ENPARA PARA PİYASASI (TL) FONU"
   },
   "ppf:ZPO": {
-   "p": 1.179364,
+   "p": 1.180573,
    "cur": "TRY",
-   "t": "2026-12-24",
-   "pc": 1.178177,
+   "t": "2026-12-25",
+   "pc": 1.179364,
    "n": "ZİRAAT PORTFÖY PARA PİYASASI KATILIM FONU"
   },
   "fon:GSP": {
@@ -138,15 +138,15 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1564.19,
+   "p": 1565.12,
    "cur": "USD",
-   "t": "2026-12-25T04:00:30.000Z",
+   "t": "2026-12-25T04:10:14.000Z",
    "pc": 1560.1
   },
   "kripto:XRP": {
-   "p": 0.8105,
+   "p": 0.8107,
    "cur": "USD",
-   "t": "2026-12-25T04:00:29.000Z",
+   "t": "2026-12-25T04:10:15.000Z",
    "pc": 0.8122
   },
   "abd:SCHG": {
