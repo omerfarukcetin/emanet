@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-25T00:22:13.082Z",
+ "updatedAt": "2026-12-25T00:30:43.653Z",
  "fx": {
-  "EUR": 55.1903,
-  "USD": 51.604,
-  "GBP": 65.924014,
-  "CHF": 59.6716,
-  "JPY": 0.318642,
+  "EUR": 55.2978,
+  "USD": 51.625,
+  "GBP": 66.2484,
+  "CHF": 59.8937,
+  "JPY": 0.3194,
   "RUB": 0.6305,
-  "SAR": 13.7619,
-  "AED": 14.0622,
-  "CAD": 35.925926,
-  "AUD": 33.629195,
-  "CNY": 7.726191,
-  "DKK": 7.383497,
-  "SEK": 4.911065,
-  "NOK": 5.175409,
+  "SAR": 13.7621,
+  "AED": 14.0614,
+  "CAD": 35.9958,
+  "AUD": 33.67,
+  "CNY": 7.7298,
+  "DKK": 7.3941,
+  "SEK": 4.9259,
+  "NOK": 5.201,
   "KWD": 167.3264,
-  "QAR": 14.7319,
-  "AZN": 30.3694,
-  "GEL": 19.9721,
+  "QAR": 14.7311,
+  "AZN": 30.3676,
+  "GEL": 19.971,
   "BGN": 28.9337,
-  "RON": 10.318117,
+  "RON": 10.3383,
   "KZT": 0.1137
  },
  "gold": {
@@ -28,12 +28,12 @@
   "aziz": null,
   "ceyrek": 10001,
   "cumhuriyet": 40884,
-  "gram": 6036.11,
+  "gram": 6036.05,
   "gumus": 70.85,
   "hamit": 40884,
   "resat": 40884,
-  "resatAlis": 39795.97,
-  "resatSatis": 40432.97,
+  "resatAlis": 39827.97,
+  "resatSatis": 40465.97,
   "tam": 39833,
   "yarim": 19990,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1558.18,
+   "p": 1555.83,
    "cur": "USD",
-   "t": "2026-12-25T00:21:50.000Z",
+   "t": "2026-12-25T00:30:24.000Z",
    "pc": 1560.1
   },
   "kripto:XRP": {
-   "p": 0.8089,
+   "p": 0.8079,
    "cur": "USD",
-   "t": "2026-12-25T00:21:52.000Z",
+   "t": "2026-12-25T00:30:24.000Z",
    "pc": 0.8122
   },
   "abd:SCHG": {
@@ -175,9 +175,8 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
