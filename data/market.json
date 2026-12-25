@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T08:55:59.869Z",
+ "updatedAt": "2026-12-25T09:01:37.681Z",
  "fx": {
   "EUR": 55.2974,
   "USD": 51.619,
@@ -9,8 +9,8 @@
   "RUB": 0.6299,
   "SAR": 13.7599,
   "AED": 14.0598,
-  "CAD": 35.9815,
-  "AUD": 33.6556,
+  "CAD": 35.9915,
+  "AUD": 33.6711,
   "CNY": 7.7247,
   "DKK": 7.3917,
   "SEK": 4.9216,
@@ -32,8 +32,8 @@
   "gumus": 70.87,
   "hamit": 40717,
   "resat": 40717,
-  "resatAlis": 39707.03,
-  "resatSatis": 40356.02,
+  "resatAlis": 39706,
+  "resatSatis": 40355.01,
   "tam": 39688,
   "yarim": 19908,
   "resatKaynak": "altin.in",
@@ -51,13 +51,13 @@
   "hisse:SOKE": {
    "p": 6.65,
    "cur": "TRY",
-   "t": "2026-12-25T08:40:31.000Z",
+   "t": "2026-12-25T08:45:01.000Z",
    "pc": 6.73
   },
   "hisse:BALSU": {
-   "p": 7.31,
+   "p": 7.32,
    "cur": "TRY",
-   "t": "2026-12-25T08:40:28.000Z",
+   "t": "2026-12-25T08:44:44.000Z",
    "pc": 7.5
   },
   "ppf:KLU": {
@@ -103,7 +103,7 @@
   "hisse:OPT25": {
    "p": 45.44,
    "cur": "TRY",
-   "t": "2026-12-25T08:37:38.000Z",
+   "t": "2026-12-25T08:43:32.000Z",
    "pc": 45.51
   },
   "fon:KPA": {
@@ -114,21 +114,21 @@
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
-   "p": 5.57,
+   "p": 5.6,
    "cur": "TRY",
-   "t": "2026-12-25T08:40:39.000Z",
+   "t": "2026-12-25T08:45:33.000Z",
    "pc": 5.57
   },
   "hisse:BIMAS": {
-   "p": 393.25,
+   "p": 393.5,
    "cur": "TRY",
-   "t": "2026-12-25T08:40:41.000Z",
+   "t": "2026-12-25T08:45:30.000Z",
    "pc": 394.75
   },
   "hisse:FROTO": {
    "p": 60.5,
    "cur": "TRY",
-   "t": "2026-12-25T08:40:42.000Z",
+   "t": "2026-12-25T08:45:27.000Z",
    "pc": 61
   },
   "abd:OWL": {
@@ -138,15 +138,15 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1594.81,
+   "p": 1591.89,
    "cur": "USD",
-   "t": "2026-12-25T08:55:38.000Z",
+   "t": "2026-12-25T09:00:32.000Z",
    "pc": 1560.1
   },
   "kripto:XRP": {
-   "p": 0.821,
+   "p": 0.8195,
    "cur": "USD",
-   "t": "2026-12-25T08:55:37.000Z",
+   "t": "2026-12-25T09:00:36.000Z",
    "pc": 0.8122
   },
   "abd:SCHG": {
@@ -178,6 +178,7 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "GSP: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
