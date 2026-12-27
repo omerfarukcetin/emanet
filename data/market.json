@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T00:01:13.996Z",
+ "updatedAt": "2026-12-27T00:10:37.472Z",
  "fx": {
   "EUR": 55.2974,
   "USD": 51.6242,
@@ -138,16 +138,16 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1577.36,
+   "p": 1578.54,
    "cur": "USD",
-   "t": "2026-12-27T00:00:13.000Z",
-   "pc": 1587.89
+   "t": "2026-12-27T00:10:19.000Z",
+   "pc": 1578.08
   },
   "kripto:XRP": {
-   "p": 0.8039,
+   "p": 0.8041,
    "cur": "USD",
-   "t": "2026-12-27T00:00:14.000Z",
-   "pc": 0.8189
+   "t": "2026-12-27T00:10:19.000Z",
+   "pc": 0.8039
   },
   "abd:SCHG": {
    "p": 33.76,
@@ -178,7 +178,6 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KTB: fon fiyatı alınamadı (fetch failed)",
-  "KTV: fon fiyatı alınamadı (fetch failed)"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
