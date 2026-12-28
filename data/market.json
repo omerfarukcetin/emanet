@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-28T09:42:19.684Z",
+ "updatedAt": "2026-12-28T09:51:28.561Z",
  "fx": {
-  "EUR": 55.2452,
-  "USD": 51.658,
-  "GBP": 65.9919,
-  "CHF": 59.7271,
+  "EUR": 55.2393,
+  "USD": 51.6592,
+  "GBP": 65.962,
+  "CHF": 59.7354,
   "JPY": 0.3178,
-  "RUB": 0.6291,
-  "SAR": 13.7648,
-  "AED": 14.0703,
-  "CAD": 35.9836,
-  "AUD": 33.5415,
+  "RUB": 0.6297,
+  "SAR": 13.766,
+  "AED": 14.0709,
+  "CAD": 35.9794,
+  "AUD": 33.5423,
   "CNY": 7.7292,
   "DKK": 7.386,
-  "SEK": 4.9105,
-  "NOK": 5.1927,
+  "SEK": 4.9134,
+  "NOK": 5.1925,
   "KWD": 165.226,
-  "QAR": 14.7404,
-  "AZN": 30.3871,
-  "GEL": 19.9838,
+  "QAR": 14.741,
+  "AZN": 30.3878,
+  "GEL": 19.9842,
   "BGN": 28.9337,
-  "RON": 10.3233,
+  "RON": 10.3223,
   "KZT": 0.1132
  },
  "gold": {
-  "ata": 40330,
+  "ata": 40367,
   "aziz": null,
-  "ceyrek": 9861,
-  "cumhuriyet": 40330,
-  "gram": 5980.15,
-  "gumus": 69.33,
-  "hamit": 40330,
-  "resat": 40330,
-  "resatAlis": 39313.81,
-  "resatSatis": 39894.85,
-  "tam": 39311,
-  "yarim": 19722,
+  "ceyrek": 9870,
+  "cumhuriyet": 40367,
+  "gram": 5985.19,
+  "gumus": 69.4,
+  "hamit": 40367,
+  "resat": 40367,
+  "resatAlis": 39350.21,
+  "resatSatis": 39962.28,
+  "tam": 39347,
+  "yarim": 19740,
   "resatKaynak": "altin.in",
-  "ayar22": 5646.42,
-  "ayar18": 4825,
-  "ayar14": 4418.27
+  "ayar22": 5651.64,
+  "ayar18": 4835,
+  "ayar14": 4421.88
  },
  "quotes": {
   "abd:LPTH": {
@@ -51,13 +51,13 @@
   "hisse:SOKE": {
    "p": 6.62,
    "cur": "TRY",
-   "t": "2026-12-28T09:26:47.000Z",
+   "t": "2026-12-28T09:34:49.000Z",
    "pc": 6.9
   },
   "hisse:BALSU": {
-   "p": 7.63,
+   "p": 7.59,
    "cur": "TRY",
-   "t": "2026-12-28T09:26:52.000Z",
+   "t": "2026-12-28T09:34:50.000Z",
    "pc": 7.7
   },
   "ppf:KLU": {
@@ -114,21 +114,21 @@
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
-   "p": 5.46,
+   "p": 5.47,
    "cur": "TRY",
-   "t": "2026-12-28T09:27:00.000Z",
+   "t": "2026-12-28T09:35:03.000Z",
    "pc": 5.52
   },
   "hisse:BIMAS": {
-   "p": 392.75,
+   "p": 392.5,
    "cur": "TRY",
-   "t": "2026-12-28T09:26:59.000Z",
+   "t": "2026-12-28T09:35:18.000Z",
    "pc": 393
   },
   "hisse:FROTO": {
    "p": 60.95,
    "cur": "TRY",
-   "t": "2026-12-28T09:27:00.000Z",
+   "t": "2026-12-28T09:35:20.000Z",
    "pc": 60.4
   },
   "abd:OWL": {
@@ -138,15 +138,15 @@
    "pc": 9.48
   },
   "kripto:ETH": {
-   "p": 1534.37,
+   "p": 1535.92,
    "cur": "USD",
-   "t": "2026-12-28T09:41:46.000Z",
+   "t": "2026-12-28T09:50:12.000Z",
    "pc": 1577.65
   },
   "kripto:XRP": {
-   "p": 0.7681,
+   "p": 0.7694,
    "cur": "USD",
-   "t": "2026-12-28T09:42:04.000Z",
+   "t": "2026-12-28T09:50:21.000Z",
    "pc": 0.7893
   },
   "abd:SCHG": {
@@ -178,6 +178,8 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "ENR: fon fiyatı alınamadı (fetch failed)",
+  "GSP: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
