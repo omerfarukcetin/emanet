@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-29T05:01:30.909Z",
+ "updatedAt": "2026-12-29T05:10:42.796Z",
  "fx": {
-  "EUR": 55.1868,
-  "USD": 51.6836,
-  "GBP": 66.1237,
-  "CHF": 59.7391,
+  "EUR": 55.2029,
+  "USD": 51.678,
+  "GBP": 66.1092,
+  "CHF": 59.7157,
   "JPY": 0.3197,
   "RUB": 0.631,
-  "SAR": 13.7794,
-  "AED": 14.0794,
-  "CAD": 35.9948,
-  "AUD": 33.6568,
-  "CNY": 7.745,
-  "DKK": 7.3777,
-  "SEK": 4.9172,
-  "NOK": 5.2086,
+  "SAR": 13.7823,
+  "AED": 14.0758,
+  "CAD": 35.9799,
+  "AUD": 33.6527,
+  "CNY": 7.7424,
+  "DKK": 7.3753,
+  "SEK": 4.9142,
+  "NOK": 5.2031,
   "KWD": 167.5609,
-  "QAR": 14.7474,
-  "AZN": 30.4055,
-  "GEL": 19.9969,
+  "QAR": 14.7437,
+  "AZN": 30.3988,
+  "GEL": 19.9915,
   "BGN": 28.9337,
-  "RON": 10.3118,
+  "RON": 10.3086,
   "KZT": 0.1137
  },
  "gold": {
-  "ata": 40601,
+  "ata": 40595,
   "aziz": null,
-  "ceyrek": 9927,
-  "cumhuriyet": 40601,
-  "gram": 5990.58,
-  "gumus": 70.62,
-  "hamit": 40601,
-  "resat": 40601,
-  "resatAlis": 39453.05,
-  "resatSatis": 40116.05,
-  "tam": 39587,
-  "yarim": 19854,
+  "ceyrek": 9926,
+  "cumhuriyet": 40595,
+  "gram": 5990.28,
+  "gumus": 70.61,
+  "hamit": 40598,
+  "resat": 40598,
+  "resatAlis": 39453.68,
+  "resatSatis": 40115.66,
+  "tam": 39582,
+  "yarim": 19852,
   "resatKaynak": "altin.in",
-  "ayar22": 5684.51,
+  "ayar22": 5684.62,
   "ayar18": 4855,
-  "ayar14": 4444.61
+  "ayar14": 4444.68
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.6
   },
   "kripto:ETH": {
-   "p": 1578.93,
+   "p": 1580.5,
    "cur": "USD",
-   "t": "2026-12-29T05:00:11.000Z",
+   "t": "2026-12-29T05:10:21.000Z",
    "pc": 1572.85
   },
   "kripto:XRP": {
-   "p": 0.7706,
+   "p": 0.7698,
    "cur": "USD",
-   "t": "2026-12-29T05:00:09.000Z",
+   "t": "2026-12-29T05:10:13.000Z",
    "pc": 0.7722
   },
   "abd:SCHG": {
@@ -178,9 +178,6 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "GSP: fon fiyatı alınamadı (fetch failed)",
-  "KPA: fon fiyatı alınamadı (fetch failed)",
-  "KTB: fon fiyatı alınamadı (fetch failed)",
-  "TEFAS art arda yanıt vermedi; kalan fonlar bu turda atlandı"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
