@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-29T04:20:39.340Z",
+ "updatedAt": "2026-12-29T04:31:17.835Z",
  "fx": {
-  "EUR": 55.1786,
-  "USD": 51.68,
-  "GBP": 66.1134,
-  "CHF": 59.7146,
+  "EUR": 55.1799,
+  "USD": 51.6814,
+  "GBP": 66.1061,
+  "CHF": 59.7128,
   "JPY": 0.3197,
   "RUB": 0.631,
   "SAR": 13.7747,
-  "AED": 14.0764,
-  "CAD": 35.9889,
-  "AUD": 33.6487,
-  "CNY": 7.7426,
-  "DKK": 7.3766,
-  "SEK": 4.9151,
-  "NOK": 5.206,
+  "AED": 14.0768,
+  "CAD": 35.9873,
+  "AUD": 33.6394,
+  "CNY": 7.7427,
+  "DKK": 7.3758,
+  "SEK": 4.9149,
+  "NOK": 5.2049,
   "KWD": 167.5609,
-  "QAR": 14.7443,
-  "AZN": 30.4051,
-  "GEL": 19.9923,
+  "QAR": 14.7446,
+  "AZN": 30.4008,
+  "GEL": 19.9928,
   "BGN": 28.9337,
-  "RON": 10.3107,
+  "RON": 10.309,
   "KZT": 0.1137
  },
  "gold": {
-  "ata": 40668,
+  "ata": 40641,
   "aziz": null,
-  "ceyrek": 9943,
-  "cumhuriyet": 40668,
-  "gram": 6000.16,
-  "gumus": 70.62,
-  "hamit": 40668,
-  "resat": 40668,
-  "resatAlis": 39515.01,
-  "resatSatis": 40179.01,
-  "tam": 39652,
-  "yarim": 19887,
+  "ceyrek": 9937,
+  "cumhuriyet": 40641,
+  "gram": 5996.59,
+  "gumus": 70.52,
+  "hamit": 40641,
+  "resat": 40641,
+  "resatAlis": 39486.02,
+  "resatSatis": 40149.01,
+  "tam": 39627,
+  "yarim": 19874,
   "resatKaynak": "altin.in",
-  "ayar22": 5693.56,
+  "ayar22": 5690.17,
   "ayar18": 4860,
-  "ayar14": 4450.87
+  "ayar14": 4448.52
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.6
   },
   "kripto:ETH": {
-   "p": 1580.6,
+   "p": 1580.12,
    "cur": "USD",
-   "t": "2026-12-29T04:20:20.000Z",
+   "t": "2026-12-29T04:30:32.000Z",
    "pc": 1572.85
   },
   "kripto:XRP": {
-   "p": 0.7726,
+   "p": 0.7718,
    "cur": "USD",
-   "t": "2026-12-29T04:20:14.000Z",
+   "t": "2026-12-29T04:30:32.000Z",
    "pc": 0.7722
   },
   "abd:SCHG": {
@@ -178,6 +178,7 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)",
+  "KTV: fon fiyatı alınamadı (fetch failed)"
  ]
 }
