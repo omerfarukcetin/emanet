@@ -1,45 +1,45 @@
 {
- "updatedAt": "2026-12-30T23:03:49.427Z",
+ "updatedAt": "2026-12-30T23:13:27.553Z",
  "fx": {
-  "EUR": 55.0226,
-  "USD": 51.837,
-  "GBP": 65.9882,
-  "CHF": 59.7456,
-  "JPY": 0.3204,
+  "EUR": 55.0249,
+  "USD": 51.8397,
+  "GBP": 65.9872,
+  "CHF": 59.7438,
+  "JPY": 0.3201,
   "RUB": 0.6223,
   "SAR": 13.8107,
-  "AED": 14.1192,
-  "CAD": 35.9485,
-  "AUD": 33.5672,
+  "AED": 14.1199,
+  "CAD": 35.9474,
+  "AUD": 33.5662,
   "CNY": 7.785,
-  "DKK": 7.3515,
-  "SEK": 4.8988,
-  "NOK": 5.1846,
+  "DKK": 7.3518,
+  "SEK": 4.8983,
+  "NOK": 5.1857,
   "KWD": 168.0341,
-  "QAR": 14.7963,
-  "AZN": 30.4949,
-  "GEL": 20.0547,
+  "QAR": 14.797,
+  "AZN": 30.4939,
+  "GEL": 20.054,
   "BGN": 28.9337,
-  "RON": 10.276,
+  "RON": 10.2755,
   "KZT": 0.1144
  },
  "gold": {
-  "ata": 39801,
+  "ata": 39816,
   "aziz": null,
-  "ceyrek": 9735,
-  "cumhuriyet": 39801,
-  "gram": 5871,
+  "ceyrek": 9738,
+  "cumhuriyet": 39816,
+  "gram": 5871.03,
   "gumus": 67.47,
-  "hamit": 39801,
-  "resat": 39801,
-  "resatAlis": 38901.04,
-  "resatSatis": 39534.04,
-  "tam": 38789,
-  "yarim": 19457,
+  "hamit": 39816,
+  "resat": 39816,
+  "resatAlis": 38740.68,
+  "resatSatis": 39371.66,
+  "tam": 38804,
+  "yarim": 19465,
   "resatKaynak": "altin.in",
-  "ayar22": 5573.73,
+  "ayar22": 5575.86,
   "ayar18": 4775,
-  "ayar14": 4368.01
+  "ayar14": 4369.48
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,15 +138,15 @@
    "pc": 9.54
   },
   "kripto:ETH": {
-   "p": 1582.78,
+   "p": 1581.69,
    "cur": "USD",
-   "t": "2026-12-30T23:00:50.000Z",
+   "t": "2026-12-30T23:10:27.000Z",
    "pc": 1536.27
   },
   "kripto:XRP": {
-   "p": 0.7544,
+   "p": 0.7547,
    "cur": "USD",
-   "t": "2026-12-30T23:00:50.000Z",
+   "t": "2026-12-30T23:10:25.000Z",
    "pc": 0.7495
   },
   "abd:SCHG": {
@@ -175,7 +175,7 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KLU: fon fiyatı alınamadı (fetch failed)",
