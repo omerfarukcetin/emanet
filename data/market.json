@@ -1,26 +1,26 @@
 {
- "updatedAt": "2026-12-31T00:03:33.567Z",
+ "updatedAt": "2026-12-31T00:13:31.892Z",
  "fx": {
-  "EUR": 54.9562,
-  "USD": 51.8422,
-  "GBP": 65.9312,
-  "CHF": 59.6489,
-  "JPY": 0.3201,
+  "EUR": 54.9808,
+  "USD": 51.8288,
+  "GBP": 65.9325,
+  "CHF": 59.6488,
+  "JPY": 0.32,
   "RUB": 0.6223,
   "SAR": 13.8264,
-  "AED": 14.1194,
-  "CAD": 35.9416,
-  "AUD": 33.5523,
+  "AED": 14.1114,
+  "CAD": 35.9298,
+  "AUD": 33.5488,
   "CNY": 7.785,
   "DKK": 7.3479,
-  "SEK": 4.8976,
-  "NOK": 5.1826,
+  "SEK": 4.896,
+  "NOK": 5.1812,
   "KWD": 167.8585,
-  "QAR": 14.7964,
-  "AZN": 30.4964,
-  "GEL": 20.055,
+  "QAR": 14.7881,
+  "AZN": 30.4875,
+  "GEL": 20.0498,
   "BGN": 28.9337,
-  "RON": 10.2675,
+  "RON": 10.2708,
   "KZT": 0.1144
  },
  "gold": {
@@ -28,18 +28,18 @@
   "aziz": null,
   "ceyrek": 9720,
   "cumhuriyet": 39740,
-  "gram": 5864.42,
+  "gram": 5864.12,
   "gumus": 67.39,
   "hamit": 39740,
   "resat": 39740,
-  "resatAlis": 38741.49,
-  "resatSatis": 39372.58,
+  "resatAlis": 38725.5,
+  "resatSatis": 39355.59,
   "tam": 38730,
   "yarim": 19427,
   "resatKaynak": "altin.in",
-  "ayar22": 5565.19,
+  "ayar22": 5565.13,
   "ayar18": 4770,
-  "ayar14": 4362.1
+  "ayar14": 4362.06
  },
  "quotes": {
   "abd:LPTH": {
@@ -138,16 +138,16 @@
    "pc": 9.54
   },
   "kripto:ETH": {
-   "p": 1597.14,
+   "p": 1598.41,
    "cur": "USD",
-   "t": "2026-12-31T00:00:30.000Z",
-   "pc": 1536.27
+   "t": "2026-12-31T00:10:31.000Z",
+   "pc": 1594.54
   },
   "kripto:XRP": {
-   "p": 0.7571,
+   "p": 0.7559,
    "cur": "USD",
-   "t": "2026-12-31T00:00:32.000Z",
-   "pc": 0.7495
+   "t": "2026-12-31T00:10:31.000Z",
+   "pc": 0.7569
   },
   "abd:SCHG": {
    "p": 33.16,
@@ -175,7 +175,7 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KLU: fon fiyatı alınamadı (fetch failed)",
