@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-31T14:30:38.270Z",
+ "updatedAt": "2026-12-31T14:40:40.923Z",
  "fx": {
   "EUR": 54.8573,
   "USD": 51.8423,
   "GBP": 65.8484,
   "CHF": 59.5615,
-  "JPY": 0.3193,
+  "JPY": 0.3192,
   "RUB": 0.6219,
   "SAR": 13.8121,
   "AED": 14.1209,
@@ -24,40 +24,40 @@
   "KZT": 0.1142
  },
  "gold": {
-  "ata": 40541,
+  "ata": 40517,
   "aziz": null,
-  "ceyrek": 9916,
-  "cumhuriyet": 40541,
-  "gram": 5975.45,
-  "gumus": 71.75,
-  "hamit": 40541,
-  "resat": 40541,
-  "resatAlis": 39524.68,
-  "resatSatis": 40132.76,
-  "tam": 39510,
-  "yarim": 19819,
+  "ceyrek": 9910,
+  "cumhuriyet": 40517,
+  "gram": 5971.14,
+  "gumus": 71.66,
+  "hamit": 40517,
+  "resat": 40517,
+  "resatAlis": 39515.93,
+  "resatSatis": 40126.83,
+  "tam": 39487,
+  "yarim": 19807,
   "resatKaynak": "altin.in",
-  "ayar22": 5677.78,
-  "ayar18": 4860,
-  "ayar14": 4439.95
+  "ayar22": 5674.36,
+  "ayar18": 4855,
+  "ayar14": 4437.59
  },
  "quotes": {
   "abd:LPTH": {
-   "p": 6.71,
+   "p": 6.715,
    "cur": "USD",
-   "t": "2026-12-31T14:30:00.000Z",
+   "t": "2026-12-31T14:40:16.000Z",
    "pc": 6.78
   },
   "hisse:SOKE": {
    "p": 6.74,
    "cur": "TRY",
-   "t": "2026-12-31T14:15:05.000Z",
+   "t": "2026-12-31T14:24:40.000Z",
    "pc": 6.75
   },
   "hisse:BALSU": {
-   "p": 8.2,
+   "p": 8.09,
    "cur": "TRY",
-   "t": "2026-12-31T14:15:14.000Z",
+   "t": "2026-12-31T14:25:18.000Z",
    "pc": 7.9
   },
   "ppf:KLU": {
@@ -89,21 +89,21 @@
    "n": "AZİMUT PYŞ KAR PAYI ÖDEYEN HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "abd:SPMO": {
-   "p": 126.73,
+   "p": 126.36,
    "cur": "USD",
-   "t": "2026-12-31T14:30:00.000Z",
+   "t": "2026-12-31T14:39:59.000Z",
    "pc": 127.09
   },
   "abd:SCHD": {
-   "p": 34.7,
+   "p": 34.56,
    "cur": "USD",
-   "t": "2026-12-31T14:30:07.000Z",
+   "t": "2026-12-31T14:40:24.000Z",
    "pc": 34.7
   },
   "hisse:OPT25": {
-   "p": 47.22,
+   "p": 47.25,
    "cur": "TRY",
-   "t": "2026-12-31T13:36:18.000Z",
+   "t": "2026-12-31T14:20:54.000Z",
    "pc": 46.92
   },
   "fon:KPA": {
@@ -114,57 +114,57 @@
    "n": "KUVEYT TÜRK PORTFÖY KAR PAYI ÖDEYEN KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)"
   },
   "hisse:FZLGY": {
-   "p": 6.3,
+   "p": 6.28,
    "cur": "TRY",
-   "t": "2026-12-31T14:15:16.000Z",
+   "t": "2026-12-31T14:25:23.000Z",
    "pc": 5.84
   },
   "hisse:BIMAS": {
-   "p": 413.5,
+   "p": 415.25,
    "cur": "TRY",
-   "t": "2026-12-31T14:15:21.000Z",
+   "t": "2026-12-31T14:25:24.000Z",
    "pc": 408.75
   },
   "hisse:FROTO": {
-   "p": 62.65,
+   "p": 62.7,
    "cur": "TRY",
-   "t": "2026-12-31T14:15:17.000Z",
+   "t": "2026-12-31T14:25:24.000Z",
    "pc": 61.85
   },
   "abd:OWL": {
-   "p": 9.19,
+   "p": 9.105,
    "cur": "USD",
-   "t": "2026-12-31T14:30:14.000Z",
+   "t": "2026-12-31T14:40:19.000Z",
    "pc": 9.28
   },
   "kripto:ETH": {
-   "p": 1646.51,
+   "p": 1646.55,
    "cur": "USD",
-   "t": "2026-12-31T14:30:17.000Z",
+   "t": "2026-12-31T14:40:19.000Z",
    "pc": 1594.54
   },
   "kripto:XRP": {
-   "p": 0.7587,
+   "p": 0.7572,
    "cur": "USD",
-   "t": "2026-12-31T14:30:20.000Z",
+   "t": "2026-12-31T14:40:22.000Z",
    "pc": 0.7569
   },
   "abd:SCHG": {
-   "p": 33.08,
+   "p": 32.97,
    "cur": "USD",
-   "t": "2026-12-31T14:30:08.000Z",
+   "t": "2026-12-31T14:40:24.000Z",
    "pc": 33.16
   },
   "abd:VOO": {
-   "p": 670.25,
+   "p": 667.53,
    "cur": "USD",
-   "t": "2026-12-31T14:30:13.000Z",
+   "t": "2026-12-31T14:40:24.000Z",
    "pc": 671
   },
   "abd:GPIQ": {
-   "p": 52.08,
+   "p": 51.88,
    "cur": "USD",
-   "t": "2026-12-31T14:30:00.000Z",
+   "t": "2026-12-31T14:40:13.000Z",
    "pc": 52.15
   },
   "fon:KTV": {
@@ -175,7 +175,7 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
