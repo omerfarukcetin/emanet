@@ -1,26 +1,26 @@
 {
- "updatedAt": "2027-01-01T03:00:52.894Z",
+ "updatedAt": "2027-01-01T03:10:31.544Z",
  "fx": {
-  "EUR": 54.8707,
-  "USD": 51.838,
-  "GBP": 65.871201,
-  "CHF": 59.583908,
+  "EUR": 55.2974,
+  "USD": 51.8418,
+  "GBP": 65.9623,
+  "CHF": 59.3767,
   "JPY": 0.318807,
   "RUB": 0.6243,
   "SAR": 13.8151,
-  "AED": 14.1228,
-  "CAD": 35.913815,
-  "AUD": 33.602126,
-  "CNY": 7.775894,
-  "DKK": 7.339894,
-  "SEK": 4.88715,
-  "NOK": 5.179863,
+  "AED": 14.1204,
+  "CAD": 35.9813,
+  "AUD": 33.6505,
+  "CNY": 7.773,
+  "DKK": 7.311,
+  "SEK": 4.8638,
+  "NOK": 5.1647,
   "KWD": 168.0206,
-  "QAR": 14.7407,
-  "AZN": 30.5003,
-  "GEL": 20.0582,
+  "QAR": 14.7383,
+  "AZN": 30.4952,
+  "GEL": 20.0549,
   "BGN": 28.9337,
-  "RON": 10.258044,
+  "RON": 10.2359,
   "KZT": 0.1141
  },
  "gold": {
@@ -28,12 +28,12 @@
   "aziz": null,
   "ceyrek": 9907,
   "cumhuriyet": 40505,
-  "gram": 5964.18,
-  "gumus": 70.57,
+  "gram": 5963.58,
+  "gumus": 70.54,
   "hamit": 40505,
   "resat": 40505,
-  "resatAlis": 39429.8,
-  "resatSatis": 40040.85,
+  "resatAlis": 39429.49,
+  "resatSatis": 40039.52,
   "tam": 39475,
   "yarim": 19801,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 9.27
   },
   "kripto:ETH": {
-   "p": 1593.01,
+   "p": 1593.75,
    "cur": "USD",
-   "t": "2027-01-01T03:00:32.000Z",
+   "t": "2027-01-01T03:10:11.000Z",
    "pc": 1597.62
   },
   "kripto:XRP": {
-   "p": 0.7411,
+   "p": 0.7418,
    "cur": "USD",
-   "t": "2027-01-01T03:00:32.000Z",
+   "t": "2027-01-01T03:10:08.000Z",
    "pc": 0.7391
   },
   "abd:SCHG": {
@@ -175,9 +175,8 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "frankfurter.dev (yalnızca döviz), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
-  "Altın fiyatları alınamadı, önceki değerler korundu (finans.truncgil.com: fetch failed; finans.truncgil.com (v3): fetch failed; altin.in: sayfa okunamadı)",
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
