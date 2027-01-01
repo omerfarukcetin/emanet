@@ -1,24 +1,24 @@
 {
- "updatedAt": "2027-01-01T08:50:32.554Z",
+ "updatedAt": "2027-01-01T09:01:07.702Z",
  "fx": {
   "EUR": 55.2974,
-  "USD": 51.8397,
+  "USD": 51.8408,
   "GBP": 65.9623,
-  "CHF": 59.3722,
+  "CHF": 59.3756,
   "JPY": 0.3188,
   "RUB": 0.6243,
   "SAR": 13.8151,
-  "AED": 14.1199,
-  "CAD": 36.1252,
-  "AUD": 33.7787,
+  "AED": 14.1202,
+  "CAD": 36.1361,
+  "AUD": 33.795,
   "CNY": 7.7751,
   "DKK": 7.3109,
   "SEK": 4.8637,
   "NOK": 5.1647,
   "KWD": 168.0206,
-  "QAR": 14.7377,
-  "AZN": 30.4939,
-  "GEL": 20.054,
+  "QAR": 14.738,
+  "AZN": 30.4946,
+  "GEL": 20.0545,
   "BGN": 28.9337,
   "RON": 10.2359,
   "KZT": 0.1141
@@ -28,12 +28,12 @@
   "aziz": null,
   "ceyrek": 9907,
   "cumhuriyet": 40505,
-  "gram": 5963.59,
-  "gumus": 70.54,
+  "gram": 5963.83,
+  "gumus": 70.56,
   "hamit": 40505,
   "resat": 40505,
-  "resatAlis": 39438.92,
-  "resatSatis": 40048.92,
+  "resatAlis": 39445.98,
+  "resatSatis": 40055.98,
   "tam": 39475,
   "yarim": 19801,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 9.27
   },
   "kripto:ETH": {
-   "p": 1599.81,
+   "p": 1599.36,
    "cur": "USD",
-   "t": "2027-01-01T08:50:14.000Z",
+   "t": "2027-01-01T09:00:25.000Z",
    "pc": 1597.62
   },
   "kripto:XRP": {
-   "p": 0.7428,
+   "p": 0.7429,
    "cur": "USD",
-   "t": "2027-01-01T08:50:14.000Z",
+   "t": "2027-01-01T09:00:24.000Z",
    "pc": 0.7391
   },
   "abd:SCHG": {
@@ -175,9 +175,10 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
+  "KLU: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
