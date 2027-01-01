@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T00:00:32.621Z",
+ "updatedAt": "2027-01-01T00:10:43.512Z",
  "fx": {
   "EUR": 55.2974,
   "USD": 51.8408,
@@ -9,8 +9,8 @@
   "RUB": 0.6208,
   "SAR": 13.8151,
   "AED": 14.1202,
-  "CAD": 36.0181,
-  "AUD": 33.7069,
+  "CAD": 36.121,
+  "AUD": 33.7691,
   "CNY": 7.7719,
   "DKK": 7.311,
   "SEK": 4.8645,
@@ -32,8 +32,8 @@
   "gumus": 70.54,
   "hamit": 40505,
   "resat": 40505,
-  "resatAlis": 39426.03,
-  "resatSatis": 40037.03,
+  "resatAlis": 39427,
+  "resatSatis": 40037,
   "tam": 39475,
   "yarim": 19801,
   "resatKaynak": "altin.in",
@@ -138,16 +138,16 @@
    "pc": 9.27
   },
   "kripto:ETH": {
-   "p": 1598.16,
+   "p": 1601.36,
    "cur": "USD",
-   "t": "2027-01-01T00:00:14.000Z",
-   "pc": 1594.54
+   "t": "2027-01-01T00:10:27.000Z",
+   "pc": 1597.62
   },
   "kripto:XRP": {
-   "p": 0.7388,
+   "p": 0.7398,
    "cur": "USD",
-   "t": "2027-01-01T00:00:13.000Z",
-   "pc": 0.7569
+   "t": "2027-01-01T00:10:27.000Z",
+   "pc": 0.7391
   },
   "abd:SCHG": {
    "p": 32.81,
@@ -175,7 +175,7 @@
    "n": "KUVEYT TÜRK PORTFÖY KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU"
   }
  },
- "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
+ "source": "finans.truncgil.com (v3), altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
