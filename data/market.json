@@ -1,24 +1,24 @@
 {
- "updatedAt": "2027-01-01T19:30:57.116Z",
+ "updatedAt": "2027-01-01T19:40:32.812Z",
  "fx": {
   "EUR": 55.2974,
-  "USD": 51.842,
+  "USD": 51.8422,
   "GBP": 65.9623,
   "CHF": 59.3769,
   "JPY": 0.3188,
   "RUB": 0.6243,
   "SAR": 13.8151,
-  "AED": 14.1205,
-  "CAD": 36.069,
-  "AUD": 33.744,
+  "AED": 14.1206,
+  "CAD": 36.1345,
+  "AUD": 33.7856,
   "CNY": 7.7735,
   "DKK": 7.3113,
   "SEK": 4.864,
   "NOK": 5.1647,
   "KWD": 168.0206,
-  "QAR": 14.7383,
-  "AZN": 30.4953,
-  "GEL": 20.0549,
+  "QAR": 14.7384,
+  "AZN": 30.4954,
+  "GEL": 20.055,
   "BGN": 28.9337,
   "RON": 10.2359,
   "KZT": 0.1141
@@ -28,12 +28,12 @@
   "aziz": null,
   "ceyrek": 9907,
   "cumhuriyet": 40505,
-  "gram": 5963.88,
+  "gram": 5963.84,
   "gumus": 70.55,
   "hamit": 40505,
   "resat": 40505,
-  "resatAlis": 39427.06,
-  "resatSatis": 40038.06,
+  "resatAlis": 39439,
+  "resatSatis": 40049,
   "tam": 39475,
   "yarim": 19801,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 9.27
   },
   "kripto:ETH": {
-   "p": 1610.1,
+   "p": 1612.51,
    "cur": "USD",
-   "t": "2027-01-01T19:30:07.000Z",
+   "t": "2027-01-01T19:40:15.000Z",
    "pc": 1597.62
   },
   "kripto:XRP": {
-   "p": 0.7503,
+   "p": 0.7519,
    "cur": "USD",
-   "t": "2027-01-01T19:30:07.000Z",
+   "t": "2027-01-01T19:40:11.000Z",
    "pc": 0.7391
   },
   "abd:SCHG": {
@@ -178,7 +178,6 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "ZPO: fon fiyatı alınamadı (fetch failed)",
   "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
