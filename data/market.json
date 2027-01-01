@@ -1,16 +1,16 @@
 {
- "updatedAt": "2027-01-01T06:32:07.199Z",
+ "updatedAt": "2027-01-01T06:40:28.910Z",
  "fx": {
   "EUR": 55.2974,
-  "USD": 51.8418,
+  "USD": 51.8419,
   "GBP": 65.9623,
-  "CHF": 59.3767,
+  "CHF": 59.3768,
   "JPY": 0.318807,
   "RUB": 0.6243,
   "SAR": 13.8151,
-  "AED": 14.1204,
-  "CAD": 35.899,
-  "AUD": 33.5987,
+  "AED": 14.1205,
+  "CAD": 35.9863,
+  "AUD": 33.6558,
   "CNY": 7.7751,
   "DKK": 7.3112,
   "SEK": 4.8639,
@@ -32,8 +32,8 @@
   "gumus": 70.56,
   "hamit": 40505,
   "resat": 40505,
-  "resatAlis": 39459.02,
-  "resatSatis": 40070.02,
+  "resatAlis": 39437.03,
+  "resatSatis": 40048.03,
   "tam": 39475,
   "yarim": 19801,
   "resatKaynak": "altin.in",
@@ -138,15 +138,15 @@
    "pc": 9.27
   },
   "kripto:ETH": {
-   "p": 1600.36,
+   "p": 1600.76,
    "cur": "USD",
-   "t": "2027-01-01T06:30:31.000Z",
+   "t": "2027-01-01T06:40:07.000Z",
    "pc": 1597.62
   },
   "kripto:XRP": {
-   "p": 0.7419,
+   "p": 0.7426,
    "cur": "USD",
-   "t": "2027-01-01T06:30:32.000Z",
+   "t": "2027-01-01T06:40:10.000Z",
    "pc": 0.7391
   },
   "abd:SCHG": {
@@ -178,10 +178,6 @@
  "source": "finans.truncgil.com, altin.in (Reşat alış), Yahoo Finance, TEFAS",
  "errors": [
   "SPMP: fiyat alınamadı (query2.finance.yahoo.com 404)",
-  "KLU: fon fiyatı alınamadı (fetch failed)",
-  "GSP: fon fiyatı alınamadı (fetch failed)",
-  "KPA: fon fiyatı alınamadı (fetch failed)",
-  "KTB: fon fiyatı alınamadı (fetch failed)",
-  "TEFAS art arda yanıt vermedi; kalan fonlar bu turda atlandı"
+  "KTB: fon fiyatı alınamadı (fon bulunamadı)"
  ]
 }
